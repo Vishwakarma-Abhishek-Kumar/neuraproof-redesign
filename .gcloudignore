@@ -1,0 +1,28 @@
+# Files NOT uploaded by `gcloud app deploy` (same syntax as .gitignore).
+# Only app.yaml and the built site in dist/ are needed: build first with `npm run build`.
+# Paths start with "/" so they match at the project root only (dist/index.html must still upload).
+
+.gcloudignore
+.git
+.gitignore
+.claude/
+
+# Secrets: the EmailJS keys are baked into the build, never uploaded as files.
+/.env
+/.env.*
+
+# Sources, tooling and working files
+/node_modules/
+/src/
+/public/
+/scripts/
+/assets-src/
+/docs/
+/preview/
+/index.html
+/*.md
+/package.json
+/package-lock.json
+/tsconfig.json
+/tsconfig.tsbuildinfo
+/vite.config.ts

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- The loader: an ice cube that frosts solid while the page loads. Shown only when JavaScript runs;
+         the page stays hidden under it until the app and its fonts are ready (src/lib/loader.ts). -->
+    <style>
+      #np-loader { display: none; }
+      .np-loading #root { visibility: hidden; }
+      .np-loading #np-loader, .np-reveal #np-loader {
+        --s: min(28vw, 7.5rem);
+        display: grid; place-items: center; position: fixed; inset: 0; z-index: 200;
+        background: #050403 radial-gradient(42% 34% at 50% 47%, rgba(200, 129, 58, 0.2), transparent 70%);
+      }
+      .np-col { display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 0.42); }
+      .np-drop { transition: transform 0.7s cubic-bezier(0.55, 0, 0.75, 0.35); }
+      .np-stage { width: var(--s); height: var(--s); perspective: calc(var(--s) * 6); }
+      .np-cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: np-turn 6s linear infinite; }
+      .np-face {
+        position: absolute; inset: 0; overflow: hidden; border-radius: 17%;
+        border: 1.5px solid rgba(239, 232, 221, 0.5);
+        background: linear-gradient(140deg, rgba(191, 230, 242, 0.3), rgba(191, 230, 242, 0.05) 52%, rgba(255, 255, 255, 0.16));
+        box-shadow: inset 0 0 calc(var(--s) * 0.16) rgba(191, 230, 242, 0.2);
+      }
+      /* Frost rising inside each side as the page loads (--np-p goes 0 to 1) */
+      .np-face::after {
+        content: ""; position: absolute; inset: auto 0 0; height: calc(var(--np-p, 0) * 100%);
+        background: linear-gradient(0deg, rgba(236, 247, 251, 0.6), rgba(205, 234, 245, 0.24));
+        transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .np-f1 { transform: translateZ(calc(var(--s) / 2)); }
+      .np-f2 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+      .np-f3 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+      .np-f4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+      .np-f5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+      .np-f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+      .np-f5::after { inset: 0; height: auto; opacity: calc(var(--np-p, 0) * var(--np-p, 0)); transition: opacity 0.7s ease; }
+      .np-f6::after { inset: 0; height: auto; opacity: 0.5; }
+      .np-shadow {
+        width: calc(var(--s) * 1.1); height: calc(var(--s) * 0.14); border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(191, 230, 242, 0.22), transparent);
+        transition: opacity 0.3s ease;
+      }
+      .np-mark { display: block; width: calc(var(--s) * 1.25); height: auto; opacity: 0.85; transition: opacity 0.25s ease; }
+      .np-reveal .np-mark { opacity: 0; }
+      .np-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      @keyframes np-turn {
+        from { transform: rotateX(-22deg) rotateY(0deg); }
+        to { transform: rotateX(-22deg) rotateY(360deg); }
+      }
+      /* Ready: the cube drops out of the frame and the overlay clears over the page. */
+      .np-reveal #np-loader { opacity: 0; pointer-events: none; transition: opacity 0.4s ease 0.38s; }
+      .np-reveal .np-drop {
+        transform: translateY(62vh) rotate(26deg); opacity: 0;
+        transition: transform 0.5s cubic-bezier(0.55, 0, 0.75, 0.35), opacity 0.18s ease-in 0.26s;
+      }
+      .np-reveal .np-shadow { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .np-cube { animation: none; transform: rotateX(-22deg) rotateY(36deg); }
+        .np-reveal .np-drop { transform: none; }
+      }
+    </style>
+    <script>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add("np-loading");
+        d.style.setProperty("--np-p", "0.12");
+        // If the app never starts, lift the loader and show the plain page underneath.
+        setTimeout(function () {
+          if (!window.__npApp) d.classList.remove("np-loading");
+        }, 8000);
+      })();
+    </script>
+
+    <!-- Primary meta (carried over from the current neuraproof.ai) -->
+    <title>NeuraProof — We help Bars tell their story</title>
+    <meta name="title" content="NeuraProof — We help Bars tell their story" />
+    <meta
+      name="description"
+      content="NeuraProof is a premium hospitality tech venture helping world-class bars tell their story. We bridge the gap between guests and cocktail programs, supporting the craft and hospitality."
+    />
+    <meta name="author" content="NeuraProof" />
+    <meta
+      name="keywords"
+      content="NeuraProof, neuraproof, NeuraProof AI, AceRoute, bar technology, hospitality tech, cocktail discovery, smart menu, bar analytics, bar stories, bar software, San Francisco Bay Area tech, restaurant companion"
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://www.neuraproof.ai/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.neuraproof.ai/" />
+    <meta property="og:title" content="NeuraProof — We help Bars tell their story" />
+    <meta
+      property="og:description"
+      content="Premium hospitality tech venture helping world-class bars tell their story. A better bridge between the guest and the drink."
+    />
+    <meta property="og:image" content="https://www.neuraproof.ai/brand/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NeuraProof — We help Bars tell their story" />
+    <meta property="og:site_name" content="NeuraProof" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NeuraProof — We help Bars tell their story" />
+    <meta
+      name="twitter:description"
+      content="Premium hospitality tech venture helping world-class bars tell their story. A better bridge between the guest and the drink."
+    />
+    <meta name="twitter:image" content="https://www.neuraproof.ai/brand/og-image.jpg" />
+
+    <!-- Theme & icons -->
+    <meta name="theme-color" content="#050403" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/svg+xml" href="/brand/icon.svg" />
+    <!-- Phones and tablets: the hero's ice-cube still is the largest thing on screen, so fetch it
+         alongside the code instead of after it (sizes match the <img> in Hero.tsx). -->
+    <link rel="preload" as="image" type="image/webp" href="/ice/hero-640.webp" imagesrcset="/ice/hero-320.webp 320w, /ice/hero-640.webp 640w" imagesizes="calc(2.1 * clamp(6.5rem, 28vw, 10rem))" media="(max-width: 1023px)" fetchpriority="high" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+
+
+    <!-- Structured data (carried over) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "NeuraProof",
+        "alternateName": "NeuraProof AI",
+        "url": "https://www.neuraproof.ai",
+        "logo": "https://www.neuraproof.ai/brand/logo.svg",
+        "description": "Building a better bar experience. Launching with a small group of world-class bars.",
+        "foundingDate": "2024",
+        "parentOrganization": { "@type": "Organization", "name": "AceRoute" },
+        "address": { "@type": "PostalAddress", "addressRegion": "CA", "addressCountry": "US" },
+        "contactPoint": { "@type": "ContactPoint", "contactType": "General", "email": "hello@NeuraProof.ai" }
+      }
+    </script>
+    <script type="application/ld+json">
+      { "@context": "https://schema.org", "@type": "WebSite", "name": "NeuraProof", "url": "https://www.neuraproof.ai/", "inLanguage": "en-US" }
+    </script>
+  </head>
+
+  <body>
+    <div id="np-loader" role="status">
+      <div class="np-col" aria-hidden="true">
+        <div class="np-drop">
+          <div class="np-stage">
+            <div class="np-cube">
+              <i class="np-face np-f1"></i><i class="np-face np-f2"></i><i class="np-face np-f3"></i>
+              <i class="np-face np-f4"></i><i class="np-face np-f5"></i><i class="np-face np-f6"></i>
+            </div>
+          </div>
+        </div>
+        <div class="np-shadow"></div>
+        <img class="np-mark" src="/brand/logo.svg" alt="" width="445" height="100" />
+      </div>
+      <span class="np-sr">Loading</span>
+    </div>
+    <div id="root">
+      <!-- Semantic fallback for crawlers / no-JS. Replaced by the React app on load. -->
+      <header>
+        <a href="#hero"><img src="/brand/logo-ink.svg" alt="NeuraProof" width="178" height="40" /></a>
+        <nav aria-label="Primary">
+          <a href="#our-story">Our Story</a>
+          <a href="#where-things-break">Where Things Break</a>
+          <a href="#what-we-are-making">What We’re Making</a>
+          <a href="#the-product">The Product</a>
+          <a href="#where-we-are">Where We Are</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <main>
+        <section id="hero"><h1>We help Bars tell their STORY.</h1></section>
+        <section id="our-story">
+          <h2>Our Story</h2>
+          <p>We love bars. Not just cocktails. Not just food. Bars!</p>
+          <p>The places where people meet, talk, laugh, stay too long, and remember the night later.</p>
+          <p>We like the analog world. We like real people, real service, real conversations. We are not trying to replace that with screens. But we also know software can help when it stays in its lane.</p>
+          <p>That is what we are building. A better bridge between the guest and the drink.</p>
+        </section>
+        <section id="where-things-break">
+          <h2>Where Things Break</h2>
+          <p>Bars have never been better. Beautiful rooms. Serious cocktail programs. Great food. Thoughtful service. Months of R&amp;D behind every drink.</p>
+          <p>Then the guest opens the menu. That is where things often break. Menu is hard to read, choices feel overwhelming, unfamiliar ingredients. The bartender is busy and servers have limited time.</p>
+          <p>Guests go with a known safe choice or worse, end up ordering something they do not enjoy. They miss the drink the bar was hoping they would discover. That is a missed moment.</p>
+        </section>
+        <section id="what-we-are-making">
+          <h2>What We’re Making</h2>
+          <p>We are building a better way for guests to find the right drink. The experience should still feel personal. Not robotic.</p>
+          <h3>For Guests</h3><p>It means less guessing and more confidence.</p>
+          <h3>For Staff</h3><p>It means less time decoding the menu from scratch, and more time guiding the conversation.</p>
+          <h3>For Bars</h3><p>It means more of the program gets seen, understood, and ordered.</p>
+          <h3>For Brands</h3><p>It creates a clearer path from awareness to actual trial.</p>
+        </section>
+        <section id="the-product">
+          <h2>Help Guests Discover What to Order.</h2>
+          <p>NeuraProof helps guests explore the menu, understand what’s in a drink, and get guided recommendations—while supporting your bar’s hospitality and showcasing your craft.</p>
+          <h2>Three Ways to Discover A Better Drink Experience.</h2>
+          <h2>Go Deeper Into Every Drink.</h2>
+          <h2>Built for the Way Bars Operate.</h2>
+        </section>
+        <section id="where-we-are">
+          <h2>Where We Are</h2>
+          <p>We’re from Niles, a small town in California where Charlie Chaplin once lived.</p>
+          <p>We are early, but moving fast. We have been traveling, listening, testing, and learning from people who care deeply about craft and hospitality.</p>
+          <p>We are launching with a small group of world-class bars around the world. We want to work with people who care about the guest experience and care about the craft.</p>
+          <p>Are you ready to tell your STORY?</p>
+        </section>
+      </main>
+      <footer id="contact">
+        <h2>Say hello. Cheers.</h2>
+        <p><a href="mailto:hello@NeuraProof.ai">hello@NeuraProof.ai</a></p>
+        <p>© NeuraProof, an AceRoute venture</p>
+      </footer>
+    </div>
+    <noscript>
+      <style>#root{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;color:#EFE8DD;background:#050403}#root a{color:#F2C060}</style>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

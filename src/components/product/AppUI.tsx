@@ -1,0 +1,149 @@
+import { ChevronDown, Heart, Menu, SlidersHorizontal, Sparkles } from "lucide-react";
+import { DEMO } from "../../content/site";
+
+/**
+ * Faithful re-creations of the NeuraProof app screens shown on the live site.
+ * They keep the app's own (blue) interface colours so the product is depicted
+ * as it is — the editorial frame around them changes, the app does not.
+ */
+
+export function AppMark({ className = "size-6" }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`block shrink-0 bg-[#F2C060] ${className}`}
+      style={{ mask: "url(/product/logo-mark.svg) center / contain no-repeat", WebkitMask: "url(/product/logo-mark.svg) center / contain no-repeat" }}
+    />
+  );
+}
+
+export function AppTabs() {
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-app-deep px-3.5 py-1.5 text-[0.9rem] font-semibold text-app">
+        {DEMO.category} <ChevronDown aria-hidden="true" className="size-3" strokeWidth={2.5} />
+      </span>
+      <span aria-hidden="true" className="h-6 w-px bg-white/20" />
+      <span className="border-b-2 border-app-deep pb-0.5 text-[0.82rem] font-medium text-app">{DEMO.tab}</span>
+    </div>
+  );
+}
+
+export function AppChips({ className = "" }: { className?: string }) {
+  return (
+    <div className={`flex gap-1.5 overflow-hidden whitespace-nowrap [mask-image:linear-gradient(90deg,#000_72%,transparent)] ${className}`}>
+      {DEMO.chips.map((c) => (
+        <span key={c} className="shrink-0 rounded-full border border-white/45 px-2.5 py-1 text-[0.7rem] text-[#E8ECF4]">
+          {c}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Small numbered marker used to key callouts on small screens. */
+function Marker({ n }: { n: number }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute z-10 flex size-6 items-center justify-center rounded-full bg-gold text-[0.7rem] font-[750] text-ink shadow lg:hidden"
+      data-marker
+    >
+      {n}
+    </span>
+  );
+}
+
+export function PhoneMockup() {
+  return (
+    <figure
+      className="relative z-[1] mx-auto w-[18.5rem] rounded-[2.9rem] bg-void-2 p-[11px] shadow-[0_0_0_1.5px_rgb(239_232_221/0.16),0_60px_90px_-40px_rgb(0_0_0/0.8)] sm:w-[20.5rem]"
+      aria-label={`NeuraProof menu app showing the ${DEMO.name} cocktail`}
+    >
+      <div className="overflow-hidden rounded-[2.2rem] bg-[#07090d] font-sans text-[#E8ECF4]">
+        <div className="flex items-center justify-between px-5 pb-3 pt-4 text-[0.95rem]">
+          <AppMark className="h-6 w-5" />
+          <span>{DEMO.appName}</span>
+          <Menu aria-hidden="true" className="size-5" strokeWidth={1.7} />
+        </div>
+        <div className="px-4 pb-3">
+          <AppTabs />
+        </div>
+        <AppChips className="border-t border-white/15 px-4 py-2.5" />
+        <div className="flex items-center justify-center gap-5 pb-3 pt-1 text-[0.9rem] font-semibold text-white">
+          <span className="inline-flex items-center gap-2">
+            <SlidersHorizontal aria-hidden="true" className="size-4 text-[#3B6BFF]" /> Tune
+          </span>
+          <span aria-hidden="true" className="h-4 w-px bg-white/20" />
+          <span className="inline-flex items-center gap-2">
+            <Sparkles aria-hidden="true" className="size-4 text-[#3B6BFF]" /> Ask
+          </span>
+        </div>
+
+        <div className="relative isolate mx-2.5 mb-2.5 min-h-[25rem] overflow-hidden rounded-[1.35rem] bg-[#120d0a] px-5 pt-4 sm:min-h-[27rem]">
+          <img
+            src={DEMO.photo}
+            alt={`${DEMO.name} cocktail`}
+            width={720}
+            height={964}
+            loading="lazy"
+            decoding="async"
+            data-callout="drink"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_60%]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,transparent_26%,transparent_72%,rgba(0,0,0,0.6)_100%)]" />
+          <span className="relative block" style={{ left: "52%", top: "9rem" }}>
+            <Marker n={4} />
+          </span>
+
+          <span
+            data-callout="ribbon"
+            className="absolute -right-12 top-7 rotate-45 bg-gradient-to-r from-[#E2A940] to-[#F2C060] px-14 py-1.5 text-[0.65rem] font-extrabold uppercase tracking-[0.16em] text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.25)]"
+          >
+            {DEMO.ribbon}
+          </span>
+          <span className="absolute right-20 top-12">
+            <Marker n={3} />
+          </span>
+
+          <h3 data-callout="name" className="relative pr-12 font-sans text-[1.3rem] font-semibold tracking-normal text-white">
+            <span className="absolute -left-4 top-1">
+              <Marker n={1} />
+            </span>
+            {DEMO.name}
+          </h3>
+          <p className="mt-1 text-[0.9rem] text-white/80">{DEMO.description}</p>
+
+          <Heart aria-hidden="true" className="absolute right-5 top-[57%] size-7 text-white" strokeWidth={1.6} />
+
+          <div className="absolute inset-x-5 bottom-4 flex items-end justify-between">
+            <div>
+              <div data-callout="taste" className="relative border-l-2 border-[#F2C060] pl-2.5 text-[0.9rem] leading-normal">
+                <span className="absolute -left-7 top-2">
+                  <Marker n={2} />
+                </span>
+                {DEMO.tasteCues.map((t) => (
+                  <span key={t} className="block">
+                    {t}
+                  </span>
+                ))}
+              </div>
+              <div data-callout="spirit" className="relative mt-3 text-[0.95rem] font-bold uppercase tracking-[0.04em]">
+                {DEMO.spirit}
+                <span className="absolute -right-7 top-0">
+                  <Marker n={6} />
+                </span>
+              </div>
+            </div>
+            <span data-callout="price" className="relative text-lg font-semibold">
+              <span className="absolute -left-7 top-0.5">
+                <Marker n={5} />
+              </span>
+              {DEMO.price}
+            </span>
+          </div>
+        </div>
+      </div>
+    </figure>
+  );
+}

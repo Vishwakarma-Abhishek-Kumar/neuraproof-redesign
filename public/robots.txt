@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Host: www.neuraproof.ai
+
+Sitemap: https://www.neuraproof.ai/sitemap.xml

@@ -1,0 +1,69 @@
+# Google App Engine (standard) config for neuraproof.ai.
+# A static site: every request is answered from dist/, so run `npm run build`
+# first. No instance code runs. Modelled on the current site's app.yaml, with
+# handlers added for the new file types (webp, avif, woff2) and image folders.
+runtime: python312
+instance_class: F1
+
+handlers:
+  # Build output (JS, CSS, fonts). Every file name carries a content hash, so a year of caching is safe.
+  - url: /assets/(.*)
+    static_files: dist/assets/\1
+    upload: dist/assets/.*
+    expiration: "365d"
+    secure: always
+
+  # Images: photos (avif/webp), the rendered ice-cube stills, product shots and brand marks.
+  - url: /(images|ice|product|brand)/(.*)
+    static_files: dist/\1/\2
+    upload: dist/(images|ice|product|brand)/.*
+    expiration: "7d"
+    secure: always
+
+  # SEO crawl files, served as themselves so bots never receive the page HTML instead.
+  - url: /robots.txt
+    static_files: dist/robots.txt
+    upload: dist/robots.txt
+    secure: always
+
+  - url: /sitemap.xml
+    static_files: dist/sitemap.xml
+    upload: dist/sitemap.xml
+    secure: always
+
+  # Verification files dropped into public/ (e.g. Google Search Console).
+  - url: /(google[\w-]+\.html)
+    static_files: dist/\1
+    upload: dist/google[\w-]+\.html
+    secure: always
+
+  # Plain-text files read by crawlers and ad platforms.
+  - url: /(ads\.txt|security\.txt)
+    static_files: dist/\1
+    upload: dist/(ads\.txt|security\.txt)
+    secure: always
+
+  # Any other image or font at the root.
+  - url: /(.*\.(png|svg|jpg|jpeg|gif|ico|webp|avif|woff2))
+    static_files: dist/\1
+    upload: dist/.*\.(png|svg|jpg|jpeg|gif|ico|webp|avif|woff2)$
+    secure: always
+
+  # The page itself. Not cached, so a new deploy shows at once (everything it loads is hashed).
+  - url: /
+    static_files: dist/index.html
+    upload: dist/index.html
+    expiration: "0s"
+    secure: always
+
+  # Every other path gets the page too: it is one page, and sections are reached by #hash or ?section=.
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
+    expiration: "0s"
+    secure: always
+
+automatic_scaling:
+  target_cpu_utilization: 0.9
+  max_instances: 50
+  min_instances: 0
