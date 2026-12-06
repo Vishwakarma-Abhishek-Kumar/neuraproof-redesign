@@ -131,7 +131,7 @@ export function Hero() {
       style={{ backgroundImage: glowCss(GLOWS) }}
     >
       <div className="container-page relative flex min-h-[100svh] flex-col pb-8 pt-28 md:pt-32 lg:pb-10 lg:pt-24">
-        <motion.p className="pill h-auto min-h-10 w-fit whitespace-normal py-2 leading-snug text-frost sm:whitespace-nowrap" {...fadeIn(reduce ? 0 : 0.1, revealed)}>
+        <motion.p className="pill h-auto min-h-10 w-fit gap-2 whitespace-normal px-3.5 py-2 text-[clamp(0.8125rem,3.6vw,0.9375rem)] leading-snug text-frost sm:gap-[0.6rem] sm:whitespace-nowrap sm:px-4" {...fadeIn(reduce ? 0 : 0.1, revealed)}>
           <span aria-hidden="true" className="size-2 rounded-full bg-gold" />
           {HERO.eyebrow}
         </motion.p>

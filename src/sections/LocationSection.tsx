@@ -176,10 +176,10 @@ export function LocationSection() {
   });
 
   return (
-    <section id="where-we-are" aria-labelledby="where-title" className="relative isolate bg-void pt-[clamp(4rem,8vw,7rem)] text-bone">
+    <section id="where-we-are" aria-labelledby="where-title" className="relative isolate bg-void pt-[clamp(3rem,8vw,7rem)] text-bone">
       <div className="container-page">
         <ChapterHead n="05" title={LOCATION.title} id="where-title" />
-        <div className="mt-10 grid gap-12 md:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <div className="mt-7 grid gap-8 md:mt-14 md:gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
           <motion.p
             className="display-md max-w-[17ch] lg:col-span-7"
             variants={fadeUp}
@@ -195,18 +195,18 @@ export function LocationSection() {
             name="location-bar"
             alt="A curved wooden bar counter with empty stools before service"
             sizes="(min-width: 1024px) 34vw, 92vw"
-            className="aspect-[4/5] rounded-[1.25rem] sm:aspect-[3/2] lg:col-span-5 lg:aspect-[4/3] lg:rounded-[1.75rem]"
+            className="aspect-[4/3] rounded-[1.25rem] sm:aspect-[3/2] lg:col-span-5 lg:aspect-[4/3] lg:rounded-[1.75rem]"
           />
         </div>
       </div>
 
       {/* The melt */}
-      <div ref={track} data-track="melt" className="relative mt-16 md:mt-24 lg:h-[250svh]">
+      <div ref={track} data-track="melt" className="relative mt-12 md:mt-24 lg:h-[250svh]">
         <div ref={stage} className="relative lg:sticky lg:top-0 lg:h-[100svh] lg:overflow-hidden" style={{ backgroundImage: glowCss(GLOWS) }}>
-          <div className="container-page relative z-20 py-10 lg:absolute lg:inset-x-0 lg:top-[12svh] lg:py-0">
+          <div className="container-page relative z-20 py-6 md:py-10 lg:absolute lg:inset-x-0 lg:top-[12svh] lg:py-0">
             <div className="lg:ml-auto lg:w-[52%]">
               <Rise className="display-lg" parts={[LOCATION.early]} />
-              <motion.p className="lead mt-6 max-w-[34ch] text-frost" variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={VIEWPORT}>
+              <motion.p className="lead mt-5 max-w-[34ch] text-frost md:mt-6" variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={VIEWPORT}>
                 {LOCATION.journey}
               </motion.p>
             </div>
@@ -265,21 +265,21 @@ export function LocationSection() {
           )}
 
           {/* Phones and tablets: the cube melts beside the four steps, and its meltwater runs down past them. */}
-          <div ref={phone} aria-hidden="true" className="container-page grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-5 overflow-x-clip pb-6 sm:grid-cols-2 lg:hidden">
+          <div ref={phone} aria-hidden="true" className="container-page grid grid-cols-[minmax(0,11fr)_minmax(0,13fr)] gap-x-4 overflow-x-clip pb-8 pt-2 sm:grid-cols-2 sm:gap-x-5 lg:hidden">
             <div className="flex flex-col items-center">
-              <div className="relative mt-4 aspect-square w-[min(78%,9.5rem)]">
+              <div className="relative mt-6 aspect-square w-[min(84%,11.5rem)]">
                 {/* The puddle: shallow water, lit at its rim, spreading as the cube melts */}
                 <motion.span
                   className="absolute left-1/2 top-full block h-[30%] w-[125%] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-ice/45 bg-[radial-gradient(closest-side,rgba(191,230,242,0.34),rgba(191,230,242,0.14)_60%,rgba(191,230,242,0.06))]"
                   style={{ scale: phonePuddle }}
                 />
-                <MeltStill melt={phoneMelt} sizes="min(30vw, 9.5rem)" />
+                <MeltStill melt={phoneMelt} sizes="min(38vw, 11.5rem)" />
               </div>
-              <span className="relative mt-5 w-[2px] flex-1 rounded-full bg-ice/12">
+              <span className="relative mt-7 w-[2px] flex-1 rounded-full bg-ice/12">
                 <motion.span className="absolute inset-0 origin-top rounded-full bg-ice" style={{ scaleY: phoneFlow }} />
               </span>
             </div>
-            <ol className="grid gap-5">
+            <ol className="grid gap-4 sm:gap-5">
               {LOCATION.journeySteps.map((s, i) => {
                 const on = i < phoneReached;
                 return (
@@ -294,7 +294,7 @@ export function LocationSection() {
         </div>
       </div>
 
-      <div className="container-page grid gap-6 border-t-[1.5px] border-line pb-[clamp(5rem,10vw,9rem)] pt-10 md:grid-cols-2 md:gap-10 lg:mt-0">
+      <div className="container-page grid gap-5 border-t-[1.5px] border-line pb-[clamp(3.5rem,10vw,9rem)] pt-8 md:grid-cols-2 md:gap-10 md:pt-10 lg:mt-0">
         <motion.p className="lead font-[600]" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
           {LOCATION.launching}
         </motion.p>

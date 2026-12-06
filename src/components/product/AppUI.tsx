@@ -57,7 +57,7 @@ function Marker({ n }: { n: number }) {
 export function PhoneMockup() {
   return (
     <figure
-      className="relative z-[1] mx-auto w-[18.5rem] rounded-[2.9rem] bg-void-2 p-[11px] shadow-[0_0_0_1.5px_rgb(239_232_221/0.16),0_60px_90px_-40px_rgb(0_0_0/0.8)] sm:w-[20.5rem]"
+      className="relative z-[1] mx-auto w-[min(18.5rem,100%)] rounded-[2.9rem] bg-void-2 p-[11px] shadow-[0_0_0_1.5px_rgb(239_232_221/0.16),0_60px_90px_-40px_rgb(0_0_0/0.8)] sm:w-[20.5rem]"
       aria-label={`NeuraProof menu app showing the ${DEMO.name} cocktail`}
     >
       <div className="overflow-hidden rounded-[2.2rem] bg-[#07090d] font-sans text-[#E8ECF4]">
@@ -80,7 +80,7 @@ export function PhoneMockup() {
           </span>
         </div>
 
-        <div className="relative isolate mx-2.5 mb-2.5 min-h-[25rem] overflow-hidden rounded-[1.35rem] bg-[#120d0a] px-5 pt-4 sm:min-h-[27rem]">
+        <div className="relative isolate mx-2.5 mb-2.5 min-h-[22rem] overflow-hidden rounded-[1.35rem] bg-[#120d0a] px-5 pt-4 sm:min-h-[27rem]">
           <img
             src={DEMO.photo}
             alt={`${DEMO.name} cocktail`}

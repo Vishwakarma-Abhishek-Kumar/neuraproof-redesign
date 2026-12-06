@@ -105,7 +105,7 @@ function StillGlass({ reduce }: { reduce: boolean }) {
 function Bridge() {
   const reduce = useReducedMotion();
   return (
-    <div aria-hidden="true" className="relative mt-12 flex items-center gap-4 md:mt-16 md:gap-6">
+    <div aria-hidden="true" className="relative mt-10 flex items-center gap-4 md:mt-16 md:gap-6">
       <span className="chapter shrink-0 text-[1.1rem] text-frost">Guest</span>
       <span className="relative h-px flex-1">
         <motion.span
@@ -217,16 +217,16 @@ export function Story() {
   });
 
   return (
-    <section id="our-story" aria-labelledby="our-story-title" className="relative isolate bg-void pb-[clamp(5rem,10vw,10rem)] text-bone">
+    <section id="our-story" aria-labelledby="our-story-title" className="relative isolate bg-void pb-[clamp(3.5rem,10vw,10rem)] text-bone">
       {/* The opening and the glass */}
       <div
         ref={stage}
-        className="container-page relative grid min-h-[min(54rem,96svh)] items-center gap-10 pt-[clamp(4rem,8vw,7rem)] lg:grid-cols-12"
+        className="container-page relative grid items-center gap-6 pt-[clamp(3rem,8vw,7rem)] md:gap-10 lg:min-h-[min(54rem,96svh)] lg:grid-cols-12"
         style={{ backgroundImage: glowCss(GLOWS) }}
       >
         <div className="relative z-20 lg:col-span-7">
           <ChapterHead n="01" title={STORY.title} id="our-story-title" />
-          <p className="display-lg mt-10 max-w-[13ch] md:mt-14">
+          <p className="display-lg mt-7 max-w-[13ch] md:mt-14">
             <Rise as="span" stagger={0.05} parts={[STORY.opening]} />{" "}
             <Freeze text={STORY.openingAccent} className="text-[1.15em]" delay={0.7} />
           </p>
@@ -242,7 +242,7 @@ export function Story() {
 
       <div className="container-page">
         {/* Two photos and the line about what bars are for */}
-        <div className="mt-16 grid gap-6 md:mt-24 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-10 grid gap-6 md:mt-24 lg:grid-cols-12 lg:gap-8">
           <Thaw
             name="story-service"
             alt="A bartender hands a drink across the bar to a smiling guest"
@@ -250,7 +250,7 @@ export function Story() {
             position="50% 40%"
             className="aspect-[4/3] rounded-[1.25rem] lg:col-span-7 lg:aspect-[7/5] lg:rounded-[1.75rem]"
           />
-          <div className="flex flex-col justify-between gap-8 lg:col-span-5 lg:gap-10 lg:py-2">
+          <div className="flex flex-col justify-between gap-6 lg:col-span-5 lg:gap-10 lg:py-2">
             <motion.p className="display-sm max-w-[18ch] text-bone" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
               {STORY.places}
             </motion.p>
@@ -266,7 +266,7 @@ export function Story() {
         </div>
 
         {/* The analog world */}
-        <div className="mt-20 grid md:mt-32 lg:grid-cols-12">
+        <div className="mt-14 grid md:mt-32 lg:grid-cols-12">
           <motion.p
             className="text-[clamp(1.35rem,2.3vw,2.2rem)] font-[520] leading-[1.28] tracking-[-0.02em] text-frost lg:col-span-8 lg:col-start-5"
             variants={fadeUp}
@@ -279,12 +279,12 @@ export function Story() {
         </div>
 
         {/* The bridge */}
-        <div className="mt-24 md:mt-36 lg:grid lg:grid-cols-12">
+        <div className="mt-16 md:mt-36 lg:grid lg:grid-cols-12">
           <div className="lg:col-span-9">
             <motion.p className="chapter text-[1.1rem] text-ice" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
               {STORY.building}
             </motion.p>
-            <Rise className="display-lg mt-6 max-w-[16ch]" parts={[STORY.bridge]} />
+            <Rise className="display-lg mt-5 max-w-[16ch] md:mt-6" parts={[STORY.bridge]} />
             <Bridge />
           </div>
         </div>

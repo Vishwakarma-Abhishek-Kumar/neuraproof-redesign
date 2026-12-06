@@ -13,14 +13,14 @@ export function Footer() {
   const reduce = useReducedMotion();
   const year = new Date().getFullYear();
   return (
-    <footer id="contact" aria-labelledby="footer-title" className="relative isolate overflow-x-clip border-t-[1.5px] border-line bg-void-2 pt-[clamp(4rem,9vw,8rem)] text-bone">
+    <footer id="contact" aria-labelledby="footer-title" className="relative isolate overflow-x-clip border-t-[1.5px] border-line bg-void-2 pt-[clamp(3.5rem,9vw,8rem)] text-bone">
       <div className="container-page">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
+        <div className="grid gap-10 md:gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <Logo tone="gold" className="h-8 md:h-10" />
-            <Rise as="h2" id="footer-title" className="display-lg mt-10" parts={[CONTACT.heading]} />
+            <Rise as="h2" id="footer-title" className="display-lg mt-8 md:mt-10" parts={[CONTACT.heading]} />
             <motion.div
-              className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8"
+              className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8 md:mt-10"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VIEWPORT}
@@ -63,7 +63,7 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-20 flex flex-col-reverse items-start gap-5 border-t-[1.5px] border-line py-7 text-[0.9375rem] font-[550] text-frost md:mt-28 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col-reverse items-start gap-5 border-t-[1.5px] border-line py-7 text-[0.9375rem] font-[550] text-frost md:mt-28 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {COMPANY.venture}
           </p>

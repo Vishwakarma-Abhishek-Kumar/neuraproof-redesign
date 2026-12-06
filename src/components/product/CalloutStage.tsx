@@ -130,8 +130,8 @@ export function CalloutStage() {
   };
 
   return (
-    <div className="mt-14 lg:mt-20">
-      <div ref={stage} className="relative mx-auto max-w-5xl py-10 lg:pb-28 lg:pt-14" style={{ backgroundImage: ice ? glowCss(GLOWS) : undefined }}>
+    <div className="mt-8 md:mt-14 lg:mt-20">
+      <div ref={stage} className="relative mx-auto max-w-5xl py-4 md:py-10 lg:pb-28 lg:pt-14" style={{ backgroundImage: ice ? glowCss(GLOWS) : undefined }}>
         <PhoneMockup />
         {points.length > 0 && (
           <>
@@ -186,7 +186,7 @@ export function CalloutStage() {
       </div>
 
       {/* Accessible list (always present for assistive tech; visible on small screens) */}
-      <ol className="mx-auto mt-10 grid max-w-md gap-x-6 gap-y-3 sm:grid-cols-2 lg:sr-only">
+      <ol className="mx-auto mt-8 grid max-w-md gap-x-6 gap-y-3 sm:grid-cols-2 md:mt-10 lg:sr-only">
         {PRODUCT.callouts.map((c, i) => (
           <li key={c.target} className="flex items-baseline gap-3 border-b-[1.5px] border-line pb-3 font-[550]">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-[30%] bg-gold text-[0.7rem] font-[750] text-ink">{i + 1}</span>

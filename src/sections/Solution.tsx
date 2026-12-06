@@ -11,6 +11,7 @@ import { Freeze, Rise } from "../components/AnimatedText";
 import { Picture } from "../components/Picture";
 import { Thaw } from "../components/Thaw";
 import { IceStill } from "../components/IceStill";
+import { useIsDesktop } from "../hooks/useMediaQuery";
 
 type AudienceKey = (typeof MAKING.audiences)[number]["key"];
 
@@ -38,7 +39,7 @@ function ReformStill({ progress, reduce, sizes }: { progress: MotionValue<number
     <motion.div className="absolute inset-0" style={{ rotate, scale }}>
       <div className={reduce ? "absolute inset-0" : "ice-bob"}>
         <IceStill name="split" sizes={sizes} style={{ opacity: split }} />
-        <IceStill name="etched" sizes={sizes} style={{ opacity: etched }} />
+        <IceStill name="etched" sizes={sizes} style={{ opacity: etched, filter: "brightness(1.55) contrast(1.08)" }} />
       </div>
     </motion.div>
   );
@@ -57,6 +58,8 @@ export function Solution() {
   const items = useRef<(HTMLLIElement | null)[]>([]);
   const ice = useIce();
   const reduce = !!useReducedMotion();
+  // Below lg the audiences are a row of cards you swipe: all lit, none "active".
+  const wide = useIsDesktop();
   // Without the live cube, the re-forming still follows the scroll: on a phone as it comes up the
   // screen; on a wide screen with the chapter, as the live cube would (re-formed by 0.22 of the pass).
   const phoneCube = useRef<HTMLDivElement>(null);
@@ -115,31 +118,42 @@ export function Solution() {
   });
 
   return (
-    <section id="what-we-are-making" aria-labelledby="making-title" className="relative isolate bg-void pt-[clamp(4rem,8vw,7rem)] text-bone">
+    <section id="what-we-are-making" aria-labelledby="making-title" className="relative isolate bg-void pb-10 pt-[clamp(3rem,8vw,7rem)] text-bone md:pb-20 lg:pb-0">
       <div className="container-page">
         <ChapterHead n="03" title={MAKING.title} id="making-title" />
-        <div className="mt-10 grid gap-10 md:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <div className="mt-7 grid gap-6 md:mt-14 md:gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
           <Rise className="display-lg lg:col-span-8" stagger={0.05} parts={[MAKING.intro]} />
           <motion.p className="lead text-frost lg:col-span-4 lg:pb-3" variants={fadeUp} custom={2} initial="hidden" whileInView="show" viewport={VIEWPORT}>
             {MAKING.personal}{" "}
-            <Freeze text={MAKING.personalAccent} className="mt-2 block text-[clamp(2.4rem,3.6vw,3.8rem)] leading-none" color="#bfe6f2" delay={0.4} />
+            <span className="mt-2 block">
+              <Freeze text={MAKING.personalAccent} className="text-[clamp(2.4rem,3.6vw,3.8rem)] leading-none" color="#bfe6f2" delay={0.4} />
+            </span>
           </motion.p>
         </div>
         {/* No live cube (phones, tablets): the broken cube re-forms, an audience etched on its face. */}
         {!ice && (
-          <div aria-hidden="true" className="flex justify-end overflow-x-clip py-16 sm:py-20 lg:hidden">
-            <div ref={phoneCube} className="relative mr-[8%] size-[clamp(7rem,32vw,10rem)]">
-              <ReformStill progress={phoneReform} reduce={reduce} sizes="clamp(7rem, 32vw, 10rem)" />
+          <div aria-hidden="true" className="flex justify-center overflow-x-clip pb-12 pt-16 sm:py-16 lg:hidden">
+            <div ref={phoneCube} className="relative size-[clamp(9rem,42vw,13rem)]">
+              <div className="absolute inset-[-45%] rounded-full bg-[radial-gradient(closest-side,rgba(242,192,96,0.2),rgba(200,129,58,0.08)_55%,transparent)]" />
+              <ReformStill progress={phoneReform} reduce={reduce} sizes="clamp(9rem, 42vw, 13rem)" />
             </div>
           </div>
         )}
       </div>
 
-      <div ref={track} className="container-page relative mt-14 grid md:mt-20 lg:grid-cols-12 lg:gap-8">
-        <ol className="lg:col-span-6" aria-label="Who it is for">
+      <div ref={track} className="container-page relative grid lg:mt-20 lg:grid-cols-12 lg:gap-8">
+        <motion.ol
+          aria-label="Who it is for"
+          tabIndex={wide ? undefined : 0}
+          className="-mx-[clamp(1.25rem,4.5vw,4.5rem)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.25rem,4.5vw,4.5rem)] pb-2 [scrollbar-width:none] lg:col-span-6 lg:mx-0 lg:block lg:overflow-visible lg:px-0 lg:pb-0"
+          initial={wide ? false : { opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.9, ease: EASE_SILK }}
+        >
           {MAKING.audiences.map((a, i) => {
             const look = PHOTO[a.key];
-            const on = i === active;
+            const on = i === active || !wide;
             return (
               <li
                 key={a.key}
@@ -149,24 +163,24 @@ export function Solution() {
                 data-i={i}
                 onPointerEnter={() => setPointed(i)}
                 onPointerLeave={() => setPointed(null)}
-                className="group relative border-t-[1.5px] border-line py-10 last:border-b-[1.5px] lg:flex lg:min-h-[62svh] lg:items-center lg:py-0"
+                className="group relative w-[80%] shrink-0 snap-center sm:w-[46%] max-lg:rounded-[1.5rem] max-lg:border-[1.5px] max-lg:border-line max-lg:bg-void-2 max-lg:p-4 lg:flex lg:min-h-[62svh] lg:w-auto lg:items-center lg:border-t-[1.5px] lg:border-line lg:last:border-b-[1.5px]"
               >
                 <motion.div
-                  className="grid gap-5"
-                  initial={{ opacity: 0, y: 30 }}
+                  className="grid gap-3 lg:gap-5"
+                  initial={wide ? { opacity: 0, y: 30 } : false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.9, ease: EASE_SILK }}
                 >
                   <span className={`chapter text-[1.1rem] transition-colors duration-500 ${on ? "text-gold" : "text-frost"}`}>0{i + 1}</span>
                   <h3 className={`display-md transition-[color,font-weight] duration-700 ${on ? "font-[850] text-bone" : "font-[600] text-bone/70"}`}>For {a.who}</h3>
-                  <p className="max-w-md text-[1.075rem] leading-relaxed text-frost">{a.line}</p>
-                  <Thaw name={look.image} alt={look.alt} sizes="92vw" position={look.position} className="mt-2 aspect-[16/10] rounded-[1.25rem] lg:hidden" />
+                  <p className="max-w-md text-[1.075rem] leading-relaxed text-frost max-lg:pb-1">{a.line}</p>
+                  <Thaw name={look.image} alt={look.alt} sizes="(min-width: 640px) 44vw, 76vw" position={look.position} amount={0.05} className="order-first mb-2 aspect-[3/2] rounded-[1rem] lg:hidden" />
                 </motion.div>
               </li>
             );
           })}
-        </ol>
+        </motion.ol>
 
         {/* The stage: the active audience's photo, and the cube */}
         <div className="hidden lg:col-span-6 lg:block">

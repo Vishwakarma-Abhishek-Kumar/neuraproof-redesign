@@ -42,11 +42,11 @@ function CrackStill({ stage, reduce }: { stage: number; reduce: boolean }) {
     void animate(scope.current, { x: [0, -9, 8, -5, 3, 0], rotate: [0, -3, 2.5, -1, 0] }, { duration: 0.5, ease: "easeOut" });
   }, [stage, reduce, animate, scope]);
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-10 aspect-square w-[min(48%,17rem)] -translate-x-1/2 -translate-y-1/2">
-      <div className="absolute inset-[-35%] rounded-full bg-[radial-gradient(closest-side,rgba(191,230,242,0.14),transparent)]" />
+    <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 z-10 aspect-square w-[min(40%,11.5rem)] -translate-x-1/2 -translate-y-1/2 sm:w-[min(44%,15rem)] lg:w-[min(48%,17rem)]">
+      <div className="absolute inset-[-35%] rounded-full bg-[radial-gradient(closest-side,rgba(191,230,242,0.2),transparent)] lg:bg-[radial-gradient(closest-side,rgba(191,230,242,0.14),transparent)]" />
       <div ref={scope} className="absolute inset-0">
         {CRACKS.map((n, i) => (
-          <IceStill key={n} name={n} sizes="min(44vw, 17rem)" style={{ opacity: i === stage ? 1 : 0, transition: reduce ? "none" : "opacity 0.3s ease-out" }} />
+          <IceStill key={n} name={n} sizes="min(40vw, 17rem)" style={{ opacity: i === stage ? 1 : 0, transition: reduce ? "none" : "opacity 0.3s ease-out" }} />
         ))}
       </div>
       {flash > 0 && (
@@ -132,11 +132,11 @@ export function Problem() {
   return (
     <section ref={track} id="where-things-break" aria-labelledby="problem-title" className="relative bg-void text-bone lg:h-[640svh]">
       <div ref={stage} className="relative lg:sticky lg:top-0 lg:h-[100svh] lg:overflow-hidden" style={{ backgroundImage: glowCss(GLOWS) }}>
-        <div className="container-page relative grid h-full gap-12 py-[clamp(5rem,10vw,8rem)] lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-0">
+        <div className="container-page relative grid h-full gap-8 py-[clamp(3.5rem,10vw,8rem)] md:gap-12 lg:grid-cols-12 lg:items-center lg:gap-8 lg:py-0">
           {/* The story */}
           <div className="relative z-20 lg:col-span-5">
             <ChapterHead n="02" title={PROBLEM.title} id="problem-title" />
-            <ol className="mt-10 space-y-5 lg:mt-12 lg:space-y-[clamp(0.5rem,1.4vh,1.1rem)]">
+            <ol className="mt-7 space-y-4 md:mt-10 md:space-y-5 lg:mt-12 lg:space-y-[clamp(0.5rem,1.4vh,1.1rem)]">
               {PROBLEM.beats.map((b, i) => {
                 const now = i === beat;
                 const past = i < beat;
@@ -154,7 +154,7 @@ export function Problem() {
                     ) : b.emphasis ? (
                       <p className="font-display text-[clamp(1.9rem,2.7vw,3rem)] font-[780] leading-[0.95]">{b.text}</p>
                     ) : (
-                      <p className="max-w-md text-[1.05rem] leading-relaxed text-frost lg:text-[clamp(0.98rem,1.1vw,1.1rem)]">{b.text}</p>
+                      <p className="max-w-md text-[1.0625rem] leading-relaxed text-frost lg:text-[clamp(0.98rem,1.1vw,1.1rem)]">{b.text}</p>
                     )}
                   </li>
                 );
@@ -163,17 +163,17 @@ export function Problem() {
           </div>
 
           {/* The guest's menu, and the cube cracking in front of it */}
-          <div ref={block} className="relative h-[28rem] sm:h-[34rem] lg:col-span-7 lg:h-[78svh]">
+          <div ref={block} className="relative h-[21rem] sm:h-[32rem] lg:col-span-7 lg:h-[78svh]">
             <div
               ref={photo}
-              className={`absolute inset-[6%] overflow-hidden rounded-[1.5rem] transition-opacity duration-700 ${menuOn || !ice ? "opacity-100" : "opacity-0"}`}
+              className={`absolute inset-y-[4%] inset-x-0 overflow-hidden rounded-[1.25rem] sm:inset-[6%] sm:rounded-[1.5rem] transition-opacity duration-700 ${menuOn || !ice ? "opacity-100" : "opacity-0"}`}
             >
               <Picture
                 name="problem-menu"
                 alt=""
                 sizes="(min-width: 1024px) 50vw, 92vw"
                 className="block h-full w-full"
-                imgClassName="h-full w-full object-cover brightness-[0.55] saturate-[0.7]"
+                imgClassName="h-full w-full object-cover brightness-[0.72] saturate-[0.8] lg:brightness-[0.55] lg:saturate-[0.7]"
               />
             </div>
             <div ref={cubeBox} aria-hidden="true" className="absolute inset-0" />

@@ -93,21 +93,21 @@
 @utility display-xl {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3.6rem, 11vw, 13rem);
+  font-size: clamp(3rem, max(min(14.8vw, 3.6rem), 11vw), 13rem);
   line-height: 1.02;
   letter-spacing: -0.005em;
 }
 @utility display-lg {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(3rem, 7.4vw, 9rem);
+  font-size: clamp(2.6rem, 7.4vw, 9rem);
   line-height: 1.02;
   letter-spacing: -0.004em;
 }
 @utility display-md {
   font-family: var(--font-display);
   font-weight: 780;
-  font-size: clamp(2.3rem, 4.6vw, 5.4rem);
+  font-size: clamp(2rem, 4.6vw, 5.4rem);
   line-height: 1.04;
 }
 @utility display-sm {

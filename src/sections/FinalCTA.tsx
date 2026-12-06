@@ -103,7 +103,7 @@ export function FinalCTA() {
 
   return (
     <section aria-labelledby="final-cta-title" className="relative isolate overflow-x-clip bg-void text-bone">
-      <div ref={stage} className="relative isolate flex min-h-[100svh] items-center py-[clamp(6rem,12vw,10rem)]" style={{ backgroundImage: glowCss(GLOWS) }}>
+      <div ref={stage} className="relative isolate flex min-h-[86svh] items-center py-[clamp(4.5rem,12vw,10rem)] md:min-h-[100svh]" style={{ backgroundImage: glowCss(GLOWS) }}>
         {wide && (
           <div ref={wideBox} aria-hidden="true" className="pointer-events-none absolute hidden lg:block" style={{ left: wide.x - wide.size / 2, top: wide.y - wide.size / 2, width: wide.size, height: wide.size }}>
             <motion.div className="relative size-full" style={wideFall}>
@@ -116,7 +116,7 @@ export function FinalCTA() {
         <div className="container-page relative z-10 w-full">
           {/* No live cube (phones, tablets): a fresh one drops in above the question. */}
           {!ice && (
-            <div ref={phoneBox} aria-hidden="true" className="mb-12 flex justify-end lg:hidden">
+            <div ref={phoneBox} aria-hidden="true" className="mb-8 flex justify-end md:mb-12 lg:hidden">
               <motion.div className="relative mr-[11%] size-[clamp(6rem,27vw,9.5rem)]" style={phoneFall}>
                 <div className="ice-bob">
                   <IceStill name="hero" sizes="clamp(6rem, 27vw, 9.5rem)" />
@@ -132,7 +132,7 @@ export function FinalCTA() {
             </span>
           </h2>
           <motion.div
-            className="mt-12 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8"
+            className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8 md:mt-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT}
