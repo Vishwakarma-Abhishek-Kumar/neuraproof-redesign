@@ -4,14 +4,8 @@
     {
       "name": "neuraproof-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--port", "5299", "--strictPort"],
+      "runtimeArgs": ["--prefix", "neuraproof-redesign", "run", "dev", "--", "--port", "5299", "--strictPort"],
       "port": 5299
-    },
-    {
-      "name": "neuraproof-preview",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "preview", "--", "--port", "4174", "--strictPort"],
-      "port": 4174
     }
   ]
 }

@@ -1,7 +1,7 @@
 /**
  * The page loader (markup and styles inline in index.html, so it shows before
- * any JavaScript). The cube frosts as the page loads; once the app has rendered
- * and its two web fonts are in, it drops away and the page is revealed. The
+ * any JavaScript). A thin gold line fills as the page loads; once the film's
+ * first frame is drawn and the two web fonts are in, it lifts and the page is revealed. The
  * page stays hidden until then, so nothing on it shifts as the fonts swap in.
  */
 import { useSyncExternalStore } from "react";
@@ -15,7 +15,7 @@ const subscribers = new Set<() => void>();
 
 const wait = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
 
-/** How frosted the loader's cube is (0 to 1). */
+/** How full the loader's line is (0 to 1). */
 export function setLoadProgress(p: number) {
   html.style.setProperty("--np-p", String(p));
 }
@@ -49,7 +49,7 @@ export function finishLoading({ min = 450, max = 2500 } = {}) {
     : Promise.resolve();
   void Promise.race([Promise.all([fonts, wait(min - performance.now())]), wait(max)]).then(async () => {
     setLoadProgress(1);
-    // Let the last of the frost rise before it drops away.
+    // Let the line finish filling before the loader lifts.
     await wait(160);
     reveal();
   });

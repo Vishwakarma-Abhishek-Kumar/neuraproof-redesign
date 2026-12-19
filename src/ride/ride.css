@@ -1,0 +1,825 @@
+/* ─── The ride: a night at The Night Shelf ─────────────────────────────── */
+
+.ride {
+  position: relative;
+  height: calc(var(--screens, 18) * 100svh);
+  background: #050403;
+}
+.ride-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ride-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-silk);
+}
+.ride.is-ready .ride-canvas {
+  opacity: 1;
+}
+
+/* Before the first frame: the street at night, so nothing ever shows black. */
+.ride-poster {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40% 30% at 50% 38%, rgb(255 154 74 / 0.22), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, rgb(255 154 74 / 0.08), transparent 70%),
+    linear-gradient(#06070c, #0b0a0e 60%, #050403);
+}
+
+/* Film finish over the canvas: soft bands top and bottom so the navbar, the words and the controls always read. */
+.ride-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(to bottom, rgb(5 4 3 / 0.72), transparent 16%),
+    linear-gradient(to top, rgb(5 4 3 / 0.78), transparent 34%);
+}
+
+.ride-skip {
+  position: absolute;
+  left: 1rem;
+  top: 5.5rem;
+  z-index: 6;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  background: var(--color-bone);
+  color: var(--color-ink);
+  font-weight: 650;
+  transform: translateY(-200%);
+  opacity: 0;
+}
+.ride-skip:focus-visible {
+  transform: none;
+  opacity: 1;
+}
+
+/* ─── Words on screen ──────────────────────────────────────────────────── */
+
+.ride-cues {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.cue {
+  position: absolute;
+  max-width: min(48rem, 86vw);
+  color: var(--color-bone);
+  text-shadow:
+    0 2px 18px rgb(5 4 3 / 0.75),
+    0 0 2px rgb(5 4 3 / 0.6);
+}
+.cue[data-pos="left"] {
+  left: clamp(1.25rem, 6vw, 6.5rem);
+  bottom: clamp(7.5rem, 20vh, 13rem);
+}
+.cue[data-pos="right"] {
+  right: clamp(1.25rem, 6vw, 6.5rem);
+  bottom: clamp(7.5rem, 20vh, 13rem);
+  max-width: min(30rem, 86vw);
+  text-align: right;
+}
+.cue[data-pos="center"] {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: max-content;
+}
+.cue[data-pos="low"] {
+  left: 50%;
+  bottom: clamp(7.5rem, 18vh, 12rem);
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+}
+.cue[data-pos="top"] {
+  left: 50%;
+  top: clamp(5.5rem, 15vh, 9rem);
+  transform: translateX(-50%);
+  width: max-content;
+}
+
+.cue .w {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  filter: blur(10px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.5s var(--ease-silk),
+    filter 0.45s ease;
+  transition-delay: calc(var(--i, 0) * 12ms);
+}
+.cue[data-on] .w {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-duration: 1s, 1.2s, 1s;
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+.tone-gold {
+  color: var(--color-gold);
+}
+.tone-beet {
+  color: var(--color-gold);
+}
+
+.cue-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(3.2rem, 9.5vw, 10rem);
+  line-height: 0.98;
+  letter-spacing: -0.005em;
+  max-width: 11ch;
+}
+.cue-line {
+  font-family: var(--font-display);
+  font-weight: 780;
+  font-size: clamp(2.2rem, 5.4vw, 5.6rem);
+  line-height: 1.02;
+  max-width: 16ch;
+}
+.cue[data-pos="center"] .cue-line,
+.cue[data-pos="low"] .cue-line {
+  max-width: 18ch;
+  margin-inline: auto;
+}
+.cue-small {
+  font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+  line-height: 1.4;
+  font-weight: 520;
+  letter-spacing: -0.01em;
+  max-width: 34ch;
+  color: #f4ead9;
+}
+.cue-sub {
+  margin-top: 0.9rem;
+}
+.cue[data-on] .cue-sub .w {
+  transition-delay: calc(1.1s + var(--i, 0) * 40ms);
+}
+.cue[data-pos="center"] .cue-small {
+  max-width: 26ch;
+}
+
+/* Explore · Tune · Ask */
+.cue-ways {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.8s var(--ease-silk);
+}
+.cue[data-on] .cue-ways {
+  opacity: 1;
+  transform: none;
+}
+.cue-ways li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid rgb(239 232 221 / 0.18);
+  background: rgb(5 4 3 / 0.55);
+  backdrop-filter: blur(10px);
+  text-shadow: none;
+  transition:
+    background-color 0.5s,
+    border-color 0.5s,
+    color 0.5s,
+    transform 0.6s var(--ease-clink);
+}
+.cue-ways .n {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-gold);
+  font-size: 1rem;
+}
+.cue-ways .t {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.cue-ways .s {
+  font-size: 0.875rem;
+  color: var(--color-fog);
+}
+.cue-ways li[data-active] {
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-ink);
+  transform: translateY(-3px) scale(1.04);
+}
+.cue-ways li[data-active] .n,
+.cue-ways li[data-active] .s {
+  color: rgb(5 4 3 / 0.7);
+}
+
+/* The question, typed into the night like the app's Ask field */
+.cue-ask {
+  width: min(26rem, 84vw);
+  padding: 1.4rem 1.4rem 1.2rem;
+  border-radius: 1.4rem;
+  background: rgb(7 9 14 / 0.72);
+  border: 1px solid rgb(91 147 255 / 0.35);
+  backdrop-filter: blur(14px);
+  text-shadow: none;
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 0.6s ease,
+    transform 0.9s var(--ease-silk);
+}
+.cue[data-on] .cue-ask {
+  opacity: 1;
+  transform: none;
+}
+.cue-ask .q {
+  font-size: 1.6rem;
+  font-weight: 650;
+  line-height: 1.05;
+  color: #fff;
+  text-align: center;
+}
+.cue-ask .hint {
+  margin-top: 1rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-app);
+}
+.cue-ask .field {
+  margin-top: 0.45rem;
+  min-height: 3rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--color-app-deep);
+  background: rgb(10 18 40 / 0.85);
+  color: #e8ecf4;
+  font-size: 0.95rem;
+  text-align: left;
+}
+.cue-ask .caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.15em;
+  background: var(--color-app);
+  animation: ride-caret 1s steps(2) infinite;
+}
+@keyframes ride-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The drink, as the app shows it */
+.cue-drink {
+  text-align: left;
+  opacity: 0;
+  transform: translateX(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 1s var(--ease-silk);
+}
+.cue[data-on] .cue-drink {
+  opacity: 1;
+  transform: none;
+}
+.cue-drink .eyebrow {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  margin-bottom: 1rem;
+  max-width: 12ch;
+}
+.cue-drink .card {
+  position: relative;
+  width: min(21rem, 80vw);
+  padding: 1.2rem 1.2rem 1rem;
+  border-radius: 1.2rem;
+  background: rgb(7 9 14 / 0.75);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(14px);
+  text-shadow: none;
+  color: #e8ecf4;
+}
+.cue-drink .ribbon {
+  position: absolute;
+  top: -0.7rem;
+  left: 1rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.cue-drink .name {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.cue-drink .desc {
+  margin-top: 0.1rem;
+  font-style: italic;
+  color: rgb(232 236 244 / 0.8);
+}
+.cue-drink .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+}
+.cue-drink .chip {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+}
+.cue-drink .spirit {
+  margin-left: auto;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-app);
+}
+.cue-drink .price {
+  font-weight: 750;
+  font-size: 1rem;
+  color: #fff;
+}
+
+/* ─── The end of the night ─────────────────────────────────────────────── */
+
+.ride-end {
+  position: absolute;
+  inset: auto 0 clamp(5.5rem, 12vh, 7.5rem);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding-inline: 1.25rem;
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s ease,
+    transform 1s var(--ease-silk);
+  pointer-events: none;
+}
+.ride-end.is-on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.ride-end-line {
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  font-weight: 560;
+  color: #f4ead9;
+  text-shadow: 0 2px 14px rgb(5 4 3 / 0.8);
+  text-align: center;
+}
+.ride-end-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ride-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3.5rem;
+  padding-inline: 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid rgb(239 232 221 / 0.35);
+  background: rgb(5 4 3 / 0.5);
+  backdrop-filter: blur(10px);
+  color: var(--color-bone);
+  font-weight: 620;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+.ride-btn:hover {
+  border-color: var(--color-bone);
+}
+.ride-btn.ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-fog);
+}
+.ride-btn.ghost:hover {
+  color: var(--color-gold);
+}
+
+.ride-fallback {
+  position: absolute;
+  left: clamp(1.25rem, 6vw, 6.5rem);
+  bottom: clamp(12rem, 28vh, 18rem);
+  z-index: 3;
+}
+
+/* ─── Controls: a glass film bar ──────────────────────────────────────────
+   Play, then the chapter you are in (number, name, what the film is doing)
+   over a timeline of its chapters, each as long as it runs and filling in
+   gold as the film passes, then the sound. */
+
+.ride-bar {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.1rem, env(safe-area-inset-bottom));
+  z-index: 5;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(46rem, calc(100% - 2rem));
+  padding: 0.5rem 0.55rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(28 24 20 / 0.62), rgb(8 7 6 / 0.74));
+  border: 1px solid rgb(239 232 221 / 0.1);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 24px 60px -24px rgb(0 0 0 / 0.9);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  color: var(--color-bone);
+}
+
+/* Play: gold while paused (the thing to press), quiet glass while playing. */
+.ride-play {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: var(--color-ink);
+  transition:
+    background-color 0.35s,
+    color 0.35s,
+    box-shadow 0.35s,
+    transform 0.5s var(--ease-clink);
+}
+.ride-play:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 6px rgb(242 192 96 / 0.14);
+}
+.ride-play:active {
+  transform: scale(0.95);
+}
+.ride-bar[data-state="playing"] .ride-play,
+.ride-bar[data-state="steering"] .ride-play {
+  background: rgb(239 232 221 / 0.1);
+  color: var(--color-bone);
+}
+.ride-bar[data-state="playing"] .ride-play:hover,
+.ride-bar[data-state="steering"] .ride-play:hover {
+  background: rgb(239 232 221 / 0.18);
+  box-shadow: none;
+}
+
+.ride-chapters {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.1rem;
+}
+.ride-now-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+.ride-now {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.ride-cur,
+.ride-peek {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-width: 0;
+  white-space: nowrap;
+  transition:
+    opacity 0.25s,
+    transform 0.35s var(--ease-silk);
+}
+.ride-now .n {
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+}
+.ride-now .of {
+  margin-left: -0.2rem;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: rgb(239 232 221 / 0.38);
+}
+.ride-now .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding-left: 0.15rem;
+}
+/* Pointing at a chapter shows its name in place of the current one. */
+.ride-peek {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.ride-peek .name {
+  color: var(--color-gold);
+}
+.ride-bar[data-peek] .ride-cur {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+.ride-bar[data-peek] .ride-peek {
+  opacity: 1;
+  transform: none;
+}
+
+.ride-status {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-fog);
+}
+.ride-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgb(239 232 221 / 0.35);
+}
+.ride-bar[data-state="playing"] .ride-status::before {
+  background: var(--color-gold);
+  animation: ride-pulse 2s ease-out infinite;
+}
+.ride-bar[data-state="steering"] .ride-status::before {
+  background: var(--color-amber);
+}
+@keyframes ride-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(242 192 96 / 0.55);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 6px rgb(242 192 96 / 0);
+  }
+}
+
+/* The timeline: one segment per chapter, as long as the chapter runs. */
+.ride-segs {
+  display: flex;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ride-segs li {
+  flex-basis: 0;
+  min-width: 6px;
+}
+.ride-segs button {
+  display: block;
+  width: 100%;
+  /* A finger-sized target around a hairline. */
+  padding-block: 7px;
+  margin-block: -7px;
+  cursor: pointer;
+}
+.ride-segs button:focus-visible {
+  outline: none;
+}
+.seg {
+  position: relative;
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: rgb(239 232 221 / 0.16);
+  transform: scaleY(0.6);
+  transition:
+    transform 0.35s var(--ease-silk),
+    background-color 0.3s;
+}
+.ride-segs:hover .seg {
+  transform: none;
+}
+.ride-segs button:hover .seg,
+.ride-segs button:focus-visible .seg {
+  background: rgb(239 232 221 / 0.34);
+}
+.ride-segs button:focus-visible .seg {
+  transform: none;
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+.seg-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--color-amber), var(--color-gold));
+}
+.ride-segs button[aria-current] .seg-fill {
+  box-shadow: 0 0 10px rgb(242 192 96 / 0.6);
+}
+
+/* Sound: a little equaliser moves while it is on. */
+.ride-sound {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding-inline: 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-fog);
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+.ride-sound::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: 28%;
+  bottom: 28%;
+  width: 1px;
+  background: rgb(239 232 221 / 0.1);
+}
+.ride-sound:hover {
+  background: rgb(239 232 221 / 0.08);
+  color: var(--color-bone);
+}
+.ride-sound[aria-pressed="true"] {
+  color: var(--color-gold);
+}
+.ride-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  width: 1rem;
+  height: 0.9rem;
+}
+.ride-eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: ride-eq 1s ease-in-out infinite;
+}
+.ride-eq i:nth-child(2) {
+  animation-duration: 0.8s;
+  animation-delay: -0.4s;
+}
+.ride-eq i:nth-child(3) {
+  animation-duration: 1.2s;
+  animation-delay: -0.7s;
+}
+@keyframes ride-eq {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.ride-play:focus-visible,
+.ride-sound:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.ride-hint {
+  position: absolute;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: 6.2rem;
+  z-index: 3;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgb(239 232 221 / 0.7);
+  opacity: 0;
+  transition: opacity 1s ease 0.5s;
+}
+.ride-hint.is-on {
+  opacity: 1;
+  animation: ride-hint-out 1s ease 12s forwards;
+}
+@keyframes ride-hint-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .ride-status,
+  .ride-sound-label,
+  .ride-sound::before {
+    display: none;
+  }
+  .ride-bar {
+    gap: 0.6rem;
+    width: calc(100% - 1.5rem);
+  }
+  .ride-sound {
+    width: 2.75rem;
+    padding: 0;
+    justify-content: center;
+  }
+  .cue-ways {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cue-ways li {
+    padding: 0.5rem 0.85rem;
+  }
+  .cue[data-pos="right"] {
+    left: 1.25rem;
+    right: auto;
+    text-align: left;
+  }
+  .ride-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cue .w,
+  .cue[data-on] .w {
+    transform: none;
+    filter: none;
+    transition: opacity 0.3s ease;
+    transition-delay: 0s;
+  }
+  .cue-ask .caret {
+    animation: none;
+  }
+  .ride-eq i,
+  .ride-bar[data-state="playing"] .ride-status::before {
+    animation: none;
+  }
+  .ride-eq i:nth-child(1) {
+    transform: scaleY(0.55);
+  }
+  .ride-eq i:nth-child(3) {
+    transform: scaleY(0.75);
+  }
+}

@@ -6,7 +6,7 @@ import { CONTACT, EMAIL } from "../content/site";
 import { useContact } from "./ContactContext";
 import { useDialog } from "../hooks/useDialog";
 import { EASE_SILK } from "../lib/motion";
-import { CubeMark } from "./Chapter";
+import { BottleMark } from "./Chapter";
 
 type Fields = { name: string; phone: string; email: string; instagram: string; message: string };
 const EMPTY: Fields = { name: "", phone: "", email: "", instagram: "", message: "" };
@@ -139,7 +139,7 @@ export function ContactModal() {
             placeholder={CONTACT.fields[k].placeholder}
             aria-invalid={invalid || undefined}
             aria-describedby={errors[k] ? errId : undefined}
-            className="w-full resize-none rounded-[1.1rem] border-[1.5px] border-line bg-bone/[0.04] px-4 py-3 text-[1.0625rem] leading-relaxed text-bone outline-none transition-colors placeholder:text-bone/40 focus:border-ice/70 focus:bg-bone/[0.07] aria-[invalid]:border-error"
+            className="w-full resize-none rounded-[1.1rem] border-[1.5px] border-line bg-bone/[0.04] px-4 py-3 text-[1.0625rem] leading-relaxed text-bone outline-none transition-colors placeholder:text-bone/40 focus:border-gold/70 focus:bg-bone/[0.07] aria-[invalid]:border-error [@media(max-height:800px)]:h-24"
           />
         ) : (
           <input
@@ -153,7 +153,7 @@ export function ContactModal() {
             placeholder={CONTACT.fields[k].placeholder}
             aria-invalid={invalid || undefined}
             aria-describedby={[errors[k] ? errId : "", errors.contact && k !== "name" ? "contact-error" : ""].filter(Boolean).join(" ") || undefined}
-            className="h-12 w-full rounded-[0.9rem] border-[1.5px] border-line bg-bone/[0.04] px-4 text-[1.0625rem] text-bone outline-none transition-colors placeholder:text-bone/40 focus:border-ice/70 focus:bg-bone/[0.07] aria-[invalid]:border-error"
+            className="h-12 w-full rounded-[0.9rem] border-[1.5px] border-line bg-bone/[0.04] px-4 text-[1.0625rem] text-bone outline-none transition-colors placeholder:text-bone/40 focus:border-gold/70 focus:bg-bone/[0.07] aria-[invalid]:border-error"
           />
         )}
         {errors[k] && (
@@ -187,7 +187,8 @@ export function ContactModal() {
             aria-modal="true"
             aria-labelledby={titleId}
             aria-describedby={descId}
-            className="frost relative max-h-[calc(100svh-1rem)] w-full max-w-xl overflow-y-auto rounded-t-[2rem] bg-void-2/95 px-6 pb-8 pt-7 text-bone shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)] ring-1 ring-inset ring-bone/12 backdrop-blur-xl sm:max-h-[calc(100svh-3rem)] sm:rounded-[2rem] sm:px-10 sm:pb-10 sm:pt-9"
+            data-lenis-prevent=""
+            className="grain relative max-h-[calc(100svh-1rem)] w-full max-w-xl overflow-y-auto rounded-t-[2rem] bg-void-2/95 px-6 pb-8 pt-7 text-bone shadow-[0_40px_120px_-30px_rgb(0_0_0/0.8)] ring-1 ring-inset ring-bone/12 backdrop-blur-xl sm:max-h-[calc(100svh-3rem)] sm:rounded-[2rem] sm:px-10 sm:pb-10 sm:pt-9 sm:[@media(max-height:940px)]:pb-8 sm:[@media(max-height:940px)]:pt-7 overscroll-contain [scrollbar-color:rgb(255_255_255/0.16)_transparent] [scrollbar-width:thin]"
             initial={reduce ? { opacity: 0 } : { y: 50, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={reduce ? { opacity: 0 } : { y: 40, opacity: 0 }}
@@ -197,7 +198,7 @@ export function ContactModal() {
               type="button"
               onClick={close}
               aria-label="Close contact form"
-              className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-[0.9rem] bg-bone/[0.07] transition-[background-color,color,transform] duration-500 ease-[var(--ease-clink)] hover:rotate-90 hover:bg-bone hover:text-ink sm:right-6 sm:top-6"
+              className="absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-bone/[0.07] transition-[background-color,color,transform] duration-500 ease-[var(--ease-silk)] hover:rotate-90 hover:bg-bone hover:text-ink sm:right-6 sm:top-6"
             >
               <X aria-hidden="true" className="size-5" strokeWidth={1.5} />
             </button>
@@ -210,7 +211,7 @@ export function ContactModal() {
                 <h2 id={titleId} className="display-md mb-3">
                   {CONTACT.successTitle}
                 </h2>
-                <p id={descId} className="mb-8 text-frost">
+                <p id={descId} className="mb-8 text-fog">
                   {CONTACT.successText}
                 </p>
                 <button type="button" onClick={close} className="h-12 rounded-full bg-gold px-8 font-[650] text-ink transition-colors hover:bg-bone">
@@ -219,13 +220,15 @@ export function ContactModal() {
               </div>
             ) : (
               <>
-                <div className="mb-8 flex items-center gap-3">
-                  <span className="flex size-11 items-center justify-center rounded-[30%] border-[1.5px] border-ice/35"><CubeMark className="size-5 text-ice" /></span>
+                <div className="mb-8 flex items-center gap-3 [@media(max-height:940px)]:mb-5 [@media(max-height:800px)]:hidden">
+                  <span aria-hidden="true" className="flex size-11 items-center justify-center rounded-full border-[1.5px] border-gold/35">
+                    <BottleMark className="h-5 w-auto text-gold" />
+                  </span>
                 </div>
                 <h2 id={titleId} className="display-md mb-3">
                   {CONTACT.modalTitle}
                 </h2>
-                <p id={descId} className="mb-8 text-frost">
+                <p id={descId} className="mb-8 text-fog [@media(max-height:940px)]:mb-6">
                   {CONTACT.modalSub}
                 </p>
 
@@ -237,9 +240,9 @@ export function ContactModal() {
                   )}
                 </div>
 
-                <form noValidate onSubmit={onSubmit} className="flex flex-col gap-5">
+                <form noValidate onSubmit={onSubmit} className="flex flex-col gap-5 [@media(max-height:940px)]:gap-4">
                   {field("name", { autoComplete: "name" })}
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-5 sm:grid-cols-2 [@media(max-height:940px)]:gap-4">
                     {field("phone", { type: "tel", autoComplete: "tel", inputMode: "tel" })}
                     {field("email", { type: "email", autoComplete: "email", inputMode: "email" })}
                   </div>

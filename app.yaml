@@ -20,6 +20,21 @@ handlers:
     expiration: "7d"
     secure: always
 
+  # The film's people (3D models, built by scripts/people.mjs). Their names carry no hash,
+  # so a day of caching: a rebuilt cast reaches everyone by the next day.
+  - url: /people/(.*\.glb)
+    static_files: dist/people/\1
+    upload: dist/people/.*\.glb
+    mime_type: model/gltf-binary
+    expiration: "1d"
+    secure: always
+
+  # Their license (MIT, Microsoft Rocketbox), served beside them.
+  - url: /people/LICENSE.txt
+    static_files: dist/people/LICENSE.txt
+    upload: dist/people/LICENSE.txt
+    secure: always
+
   # SEO crawl files, served as themselves so bots never receive the page HTML instead.
   - url: /robots.txt
     static_files: dist/robots.txt

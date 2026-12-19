@@ -9,3 +9,6 @@ Thumbs.db
 
 # Original, unoptimised photos (see CREDITS.md; regenerate public/images with `npm run images`)
 assets-src/photos/*.jpg
+
+# Rocketbox source files (MIT; ~360 MB). Fetch with `npm run people -- --fetch` (the list, files.txt, is kept); the web-ready people are in public/people
+assets-src/people/raw/

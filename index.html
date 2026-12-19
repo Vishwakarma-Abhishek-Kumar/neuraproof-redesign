@@ -4,63 +4,28 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
-    <!-- The loader: an ice cube that frosts solid while the page loads. Shown only when JavaScript runs;
-         the page stays hidden under it until the app and its fonts are ready (src/lib/loader.ts). -->
+    <!-- The loader: the house lights coming up. A thin line of light fills under the logo while the
+         page and the ride's first frame get ready; the page stays hidden until then (src/lib/loader.ts). -->
     <style>
       #np-loader { display: none; }
       .np-loading #root { visibility: hidden; }
       .np-loading #np-loader, .np-reveal #np-loader {
-        --s: min(28vw, 7.5rem);
         display: grid; place-items: center; position: fixed; inset: 0; z-index: 200;
-        background: #050403 radial-gradient(42% 34% at 50% 47%, rgba(200, 129, 58, 0.2), transparent 70%);
+        background: #050403 radial-gradient(38% 30% at 50% 50%, rgba(255, 154, 74, 0.14), transparent 70%);
       }
-      .np-col { display: flex; flex-direction: column; align-items: center; gap: calc(var(--s) * 0.42); }
-      .np-drop { transition: transform 0.7s cubic-bezier(0.55, 0, 0.75, 0.35); }
-      .np-stage { width: var(--s); height: var(--s); perspective: calc(var(--s) * 6); }
-      .np-cube { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; animation: np-turn 6s linear infinite; }
-      .np-face {
-        position: absolute; inset: 0; overflow: hidden; border-radius: 17%;
-        border: 1.5px solid rgba(239, 232, 221, 0.5);
-        background: linear-gradient(140deg, rgba(191, 230, 242, 0.3), rgba(191, 230, 242, 0.05) 52%, rgba(255, 255, 255, 0.16));
-        box-shadow: inset 0 0 calc(var(--s) * 0.16) rgba(191, 230, 242, 0.2);
+      .np-col { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; }
+      .np-mark { display: block; width: min(52vw, 13rem); height: auto; opacity: 0.92; animation: np-hum 2.6s ease-in-out infinite; }
+      .np-line { position: relative; width: min(52vw, 13rem); height: 2px; border-radius: 2px; background: rgba(239, 232, 221, 0.12); overflow: hidden; }
+      .np-line::after {
+        content: ""; position: absolute; inset: 0; transform-origin: left; transform: scaleX(var(--np-p, 0));
+        background: linear-gradient(90deg, #c8813a, #f2c060); box-shadow: 0 0 12px rgba(242, 192, 96, 0.8);
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      /* Frost rising inside each side as the page loads (--np-p goes 0 to 1) */
-      .np-face::after {
-        content: ""; position: absolute; inset: auto 0 0; height: calc(var(--np-p, 0) * 100%);
-        background: linear-gradient(0deg, rgba(236, 247, 251, 0.6), rgba(205, 234, 245, 0.24));
-        transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      .np-f1 { transform: translateZ(calc(var(--s) / 2)); }
-      .np-f2 { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
-      .np-f3 { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
-      .np-f4 { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
-      .np-f5 { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
-      .np-f6 { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
-      .np-f5::after { inset: 0; height: auto; opacity: calc(var(--np-p, 0) * var(--np-p, 0)); transition: opacity 0.7s ease; }
-      .np-f6::after { inset: 0; height: auto; opacity: 0.5; }
-      .np-shadow {
-        width: calc(var(--s) * 1.1); height: calc(var(--s) * 0.14); border-radius: 50%;
-        background: radial-gradient(closest-side, rgba(191, 230, 242, 0.22), transparent);
-        transition: opacity 0.3s ease;
-      }
-      .np-mark { display: block; width: calc(var(--s) * 1.25); height: auto; opacity: 0.85; transition: opacity 0.25s ease; }
-      .np-reveal .np-mark { opacity: 0; }
       .np-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-      @keyframes np-turn {
-        from { transform: rotateX(-22deg) rotateY(0deg); }
-        to { transform: rotateX(-22deg) rotateY(360deg); }
-      }
-      /* Ready: the cube drops out of the frame and the overlay clears over the page. */
-      .np-reveal #np-loader { opacity: 0; pointer-events: none; transition: opacity 0.4s ease 0.38s; }
-      .np-reveal .np-drop {
-        transform: translateY(62vh) rotate(26deg); opacity: 0;
-        transition: transform 0.5s cubic-bezier(0.55, 0, 0.75, 0.35), opacity 0.18s ease-in 0.26s;
-      }
-      .np-reveal .np-shadow { opacity: 0; }
-      @media (prefers-reduced-motion: reduce) {
-        .np-cube { animation: none; transform: rotateX(-22deg) rotateY(36deg); }
-        .np-reveal .np-drop { transform: none; }
-      }
+      @keyframes np-hum { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.7; } }
+      .np-reveal #np-loader { opacity: 0; pointer-events: none; transition: opacity 0.9s ease 0.1s; }
+      .np-reveal .np-col { transform: scale(0.97); opacity: 0; transition: transform 0.9s ease, opacity 0.5s ease; }
+      @media (prefers-reduced-motion: reduce) { .np-mark { animation: none; } }
     </style>
     <script>
       (function () {
@@ -117,9 +82,6 @@
     <meta name="theme-color" content="#050403" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/svg+xml" href="/brand/icon.svg" />
-    <!-- Phones and tablets: the hero's ice-cube still is the largest thing on screen, so fetch it
-         alongside the code instead of after it (sizes match the <img> in Hero.tsx). -->
-    <link rel="preload" as="image" type="image/webp" href="/ice/hero-640.webp" imagesrcset="/ice/hero-320.webp 320w, /ice/hero-640.webp 640w" imagesizes="calc(2.1 * clamp(6.5rem, 28vw, 10rem))" media="(max-width: 1023px)" fetchpriority="high" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
 
 
@@ -147,16 +109,8 @@
   <body>
     <div id="np-loader" role="status">
       <div class="np-col" aria-hidden="true">
-        <div class="np-drop">
-          <div class="np-stage">
-            <div class="np-cube">
-              <i class="np-face np-f1"></i><i class="np-face np-f2"></i><i class="np-face np-f3"></i>
-              <i class="np-face np-f4"></i><i class="np-face np-f5"></i><i class="np-face np-f6"></i>
-            </div>
-          </div>
-        </div>
-        <div class="np-shadow"></div>
         <img class="np-mark" src="/brand/logo.svg" alt="" width="445" height="100" />
+        <div class="np-line"></div>
       </div>
       <span class="np-sr">Loading</span>
     </div>

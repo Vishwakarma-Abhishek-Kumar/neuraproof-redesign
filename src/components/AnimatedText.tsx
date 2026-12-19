@@ -1,6 +1,6 @@
 import { Fragment, type ComponentType, type ElementType, type ReactNode } from "react";
 import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
-import { EASE_SILK, VIEWPORT, freezeSteps } from "../lib/motion";
+import { EASE_SILK, VIEWPORT } from "../lib/motion";
 
 // motion.create() must not run per render (it would remount the element), so cache per tag.
 type MotionBlock = ComponentType<HTMLMotionProps<"div">>;
@@ -29,8 +29,9 @@ type RiseProps = {
 };
 
 /**
- * Words that rise out of their own line, one after another. The real text stays
- * in the DOM in reading order; with reduced motion it is simply there.
+ * Words that rise quietly out of their own line, one after another, like a menu
+ * being read down the page. The real text stays in the DOM in reading order;
+ * with reduced motion it is simply there.
  */
 export function Rise({ parts, as: Tag = "p", className, id, stagger = 0.06, delay = 0, trigger = "view" }: RiseProps) {
   const reduce = useReducedMotion();
@@ -60,8 +61,8 @@ export function Rise({ parts, as: Tag = "p", className, id, stagger = 0.06, dela
             <motion.span
               className={`inline-block ${cls ?? ""}`}
               variants={{
-                hidden: reduce ? { y: "0%" } : { y: "150%", rotate: 3 },
-                show: { y: "0%", rotate: 0, transition: { duration: 1, ease: EASE_SILK } },
+                hidden: reduce ? { y: "0%" } : { y: "110%", opacity: 0 },
+                show: { y: "0%", opacity: 1, transition: { duration: 1, ease: EASE_SILK } },
               }}
             >
               {w}
@@ -70,58 +71,5 @@ export function Rise({ parts, as: Tag = "p", className, id, stagger = 0.06, dela
         );
       })}
     </MotionTag>
-  );
-}
-
-type FreezeProps = {
-  text: string;
-  className?: string;
-  /** Final weight (Big Shoulders runs 100–900). */
-  weight?: number;
-  /** Colour it settles to. */
-  color?: string;
-  delay?: number;
-  stagger?: number;
-  trigger?: "view" | "mount";
-};
-
-/**
- * Kinetic type: letters set from a hairline to full weight one after another,
- * like water freezing. Uses the variable weight axis of Big Shoulders.
- */
-export function Freeze({ text, className = "", weight = 850, color = "#f2c060", delay = 0, stagger = 0.07, trigger = "view" }: FreezeProps) {
-  const reduce = useReducedMotion();
-  return (
-    <span className={`inline-block font-display ${className}`}>
-      <span className="sr-only">{text}</span>
-      <motion.span
-        aria-hidden="true"
-        className="inline-block whitespace-nowrap"
-        initial="hidden"
-        {...(trigger === "view" ? { whileInView: "show", viewport: VIEWPORT } : { animate: "show" })}
-      >
-        {text.split("").map((ch, i) => (
-          <motion.span
-            key={i}
-            className="inline-block whitespace-pre"
-            variants={{
-              hidden: reduce ? { fontWeight: weight, color } : { fontWeight: 100, color: "#efe8dd", opacity: 0.25 },
-              show: {
-                fontWeight: weight,
-                color,
-                opacity: 1,
-                transition: {
-                  fontWeight: { duration: 1.2, ease: freezeSteps(100, weight), delay: delay + i * stagger },
-                  color: { duration: 1, ease: "easeOut", delay: delay + 0.2 + i * stagger },
-                  opacity: { duration: 0.4, delay: delay + i * stagger },
-                },
-              },
-            }}
-          >
-            {ch}
-          </motion.span>
-        ))}
-      </motion.span>
-    </span>
   );
 }

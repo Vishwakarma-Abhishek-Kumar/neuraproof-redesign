@@ -1,4 +1,5 @@
 import { useEffect, type RefObject } from "react";
+import { holdScroll } from "../lib/smooth";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -15,6 +16,7 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, onC
     const { overflow, paddingRight } = document.body.style;
     document.body.style.overflow = "hidden";
     if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+    holdScroll(true);
 
     const focusFirst = () => {
       const root = ref.current;
@@ -52,6 +54,7 @@ export function useDialog(ref: RefObject<HTMLElement | null>, open: boolean, onC
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = overflow;
       document.body.style.paddingRight = paddingRight;
+      holdScroll(false);
       previouslyFocused?.focus?.({ preventScroll: true });
     };
   }, [open, onClose, ref]);

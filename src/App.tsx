@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
-import { finishLoading } from "./lib/loader";
 import { mountedPieces, startMounting, useMountedCount, type Piece } from "./lib/mount";
+import { startSmoothScroll } from "./lib/smooth";
 import { ContactProvider } from "./components/ContactContext";
 import { ContactModal } from "./components/ContactModal";
-import { Cursor } from "./components/Cursor";
 import { Navbar } from "./components/Navbar";
-import { Hero } from "./sections/Hero";
+import { Ride } from "./ride/Ride";
+import { IceLayer } from "./ice/IceLayer";
 
 /**
  * Everything below the hero, in page order, the footer last. Each is its own
@@ -35,10 +35,11 @@ export default function App() {
   const Footer = shown[SECTIONS];
 
   useEffect(() => {
+    // The wheel glides instead of jumping, everywhere on the page (see lib/smooth).
+    startSmoothScroll();
     // A deep link needs its section at once; otherwise the rest of the page mounts in idle time.
     startMounting(BELOW, Boolean(deepLink()));
-    // Rendered: once laid out (and the fonts are in), the loader lifts.
-    requestAnimationFrame(() => finishLoading());
+    // The loader lifts once the ride's first frame is drawn (see ride/Ride).
   }, []);
 
   useEffect(() => {
@@ -63,7 +64,9 @@ export default function App() {
         </a>
         <Navbar />
         <main id="main">
-          <Hero />
+          {/* The ice cube from the film's drink, under the sections below the hero (see ice/IceLayer). */}
+          <IceLayer />
+          <Ride />
           {shown.slice(0, SECTIONS).map((Section, i) => (
             <Section key={i} />
           ))}
@@ -72,7 +75,6 @@ export default function App() {
         </main>
         {Footer && <Footer />}
         <ContactModal />
-        <Cursor />
       </ContactProvider>
     </MotionConfig>
   );

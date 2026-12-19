@@ -1,31 +1,34 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { Pause, Play } from "lucide-react";
 import { PHILOSOPHY } from "../content/site";
 import { getVelocity, onVelocity } from "../lib/velocity";
-import { CubeMark } from "./Chapter";
+import { BottleMark } from "./Chapter";
 
 /**
- * The live site's philosophy strip, set in tall condensed type between two
- * hairlines. It drifts on its own, runs faster with scroll speed, turns round
- * when you scroll back up, and leans (skews) into the motion. The dividing
- * cubes turn slowly. Animates only while on screen.
+ * The live site's philosophy strip, set like the specials board over a bar:
+ * tall condensed type between double hairlines, a small bottle between lines.
+ * It drifts slowly on its own and a little faster while the page scrolls. It
+ * runs only while on screen, can be paused, and stands still (wrapped) with
+ * reduced motion.
  */
 export function Marquee() {
   const reduce = useReducedMotion();
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const el = track.current;
     const host = section.current;
-    if (reduce || !el || !host) return;
+    if (reduce || paused || !el || !host) return;
     let half = el.scrollWidth / 2;
     const ro = new ResizeObserver(() => (half = el.scrollWidth / 2));
     ro.observe(el);
 
-    let x = 0;
-    let dir = -1;
-    let skew = 0;
+    // Carry on from wherever it was paused.
+    const m = /translate3d\((-?[\d.]+)px/.exec(el.style.transform);
+    let x = m ? Number(m[1]) : 0;
     let raf = 0;
     let last = 0;
     let off: (() => void) | null = null;
@@ -33,14 +36,10 @@ export function Marquee() {
     const tick = (t: number) => {
       const dt = last ? Math.min(48, t - last) : 16.7;
       last = t;
-      const v = getVelocity();
-      if (Math.abs(v) > 0.6) dir = v > 0 ? -1 : 1;
-      const speed = 0.045 + Math.min(Math.abs(v) * 0.045, 1.1);
-      x += dir * speed * dt;
+      const speed = 0.04 + Math.min(Math.abs(getVelocity()) * 0.02, 0.4);
+      x -= speed * dt;
       if (x <= -half) x += half;
-      if (x > 0) x -= half;
-      skew += (Math.max(-10, Math.min(10, -v * 0.32)) - skew) * 0.15;
-      el.style.transform = `translate3d(${x.toFixed(1)}px,0,0) skewX(${skew.toFixed(2)}deg)`;
+      el.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
       raf = requestAnimationFrame(tick);
     };
 
@@ -63,35 +62,54 @@ export function Marquee() {
       cancelAnimationFrame(raf);
       off?.();
     };
-  }, [reduce]);
+  }, [reduce, paused]);
 
   const row = (dup: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={dup || undefined}>
       {PHILOSOPHY.map((item, i) => (
         <li key={item} className="flex items-center whitespace-nowrap">
-          <span className={`px-[clamp(1rem,2vw,2rem)] font-display text-[clamp(2.6rem,7.4vw,7rem)] font-[800] uppercase leading-[1.05] ${i % 3 === 2 ? "text-gold" : ""}`}>{item}</span>
-          <CubeMark className="turn-slow h-[clamp(1.2rem,2.4vw,2.2rem)] w-auto shrink-0 text-ice/70" />
+          <span className={`px-[clamp(1rem,2vw,2rem)] font-display text-[clamp(2.4rem,6.4vw,6rem)] font-[800] uppercase leading-[1.05] ${i % 3 === 2 ? "text-gold" : ""}`}>
+            {item}
+          </span>
+          <BottleMark className="h-[clamp(1.1rem,2vw,1.8rem)] w-auto shrink-0 text-amber/80" />
         </li>
       ))}
     </ul>
   );
 
   return (
-    <section ref={section} aria-label="What we believe" className="relative isolate border-y-[1.5px] border-line bg-void py-[clamp(1.25rem,3vw,2.5rem)] text-bone">
-      {reduce ? (
-        <ul className="container-page flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {PHILOSOPHY.map((item) => (
-            <li key={item} className="font-display text-[clamp(1.75rem,3.8vw,3.4rem)] font-[800] uppercase leading-tight">
-              {item}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="overflow-hidden">
-          <div ref={track} className="flex w-max will-change-transform">
-            {row(false)}
-            {row(true)}
-          </div>
+    <section ref={section} aria-label="What we believe" className="relative isolate py-[clamp(1.5rem,4vw,3.5rem)] text-bone">
+      <div className="border-y border-gold/25 py-1.5">
+        <div className="border-y border-line py-[clamp(0.75rem,2vw,1.75rem)]">
+          {reduce ? (
+            <ul className="container-page flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              {PHILOSOPHY.map((item, i) => (
+                <li key={item} className={`font-display text-[clamp(1.75rem,3.8vw,3.4rem)] font-[800] uppercase leading-tight ${i % 3 === 2 ? "text-gold" : ""}`}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="overflow-hidden">
+              <div ref={track} className="flex w-max will-change-transform">
+                {row(false)}
+                {row(true)}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+      {!reduce && (
+        <div className="container-page mt-3 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-pressed={paused}
+            aria-label="Pause the moving strip"
+            className="flex size-9 items-center justify-center rounded-full text-fog ring-1 ring-inset ring-line transition-colors hover:text-gold hover:ring-gold/40"
+          >
+            {paused ? <Play aria-hidden="true" className="size-3.5" strokeWidth={2} /> : <Pause aria-hidden="true" className="size-3.5" strokeWidth={2} />}
+          </button>
         </div>
       )}
     </section>

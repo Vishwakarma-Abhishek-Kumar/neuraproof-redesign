@@ -25,8 +25,8 @@ const TONE: Record<ButtonTone, string> = {
 
 /**
  * "Say Hello": opens the contact dialog. On hover or keyboard focus a glint runs
- * across it like light across ice and the arrow turns a quarter, like a cube.
- * The giant version is also magnetic.
+ * across it like bar light across a brass rail, and the arrow nudges toward you.
+ * The giant version also leans gently toward the pointer.
  */
 export function SayHelloButton({ variant = "solid", tone = "gold", className = "" }: { variant?: Variant; tone?: ButtonTone; className?: string }) {
   const { open } = useContact();
@@ -51,13 +51,12 @@ export function SayHelloButton({ variant = "solid", tone = "gold", className = "
           ? (e) => {
               const r = ref.current?.getBoundingClientRect();
               if (!r) return;
-              mx.set((e.clientX - (r.left + r.width / 2)) * 0.22);
-              my.set((e.clientY - (r.top + r.height / 2)) * 0.3);
+              mx.set((e.clientX - (r.left + r.width / 2)) * 0.12);
+              my.set((e.clientY - (r.top + r.height / 2)) * 0.18);
             }
           : undefined
       }
       onPointerLeave={magnetic ? () => (mx.set(0), my.set(0)) : undefined}
-      data-cursor={variant === "giant" ? "Cheers" : undefined}
       aria-haspopup="dialog"
       className={`group relative isolate inline-flex shrink-0 items-center justify-between overflow-hidden rounded-full font-[650] tracking-[-0.01em] ${SIZE[variant]} ${TONE[tone]} ${className}`}
     >
@@ -69,9 +68,12 @@ export function SayHelloButton({ variant = "solid", tone = "gold", className = "
       <span className="relative whitespace-nowrap">{FINAL_CTA.action}</span>
       <span
         aria-hidden="true"
-        className={`relative flex shrink-0 items-center justify-center rounded-[30%] bg-ink text-gold transition-[transform,border-radius] duration-500 ease-[var(--ease-clink)] group-hover:rotate-90 group-hover:rounded-[22%] group-focus-visible:rotate-90 ${CHIP[variant]}`}
+        className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink text-gold ${CHIP[variant]}`}
       >
-        <ArrowUpRight className="size-[45%] transition-transform duration-500 ease-[var(--ease-clink)] group-hover:-rotate-90 group-focus-visible:-rotate-90" strokeWidth={2.25} />
+        <ArrowUpRight
+          className="size-[45%] transition-transform duration-500 ease-[var(--ease-silk)] group-hover:-translate-y-[12%] group-hover:translate-x-[12%] group-focus-visible:-translate-y-[12%] group-focus-visible:translate-x-[12%]"
+          strokeWidth={2.25}
+        />
       </span>
     </motion.button>
   );

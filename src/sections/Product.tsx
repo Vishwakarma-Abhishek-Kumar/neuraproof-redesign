@@ -4,7 +4,7 @@ import { ChevronLeft, HeartHandshake, Info, Martini, ScrollText, Star, Users, Za
 import { DEMO, PRODUCT } from "../content/site";
 import { EASE_SILK, VIEWPORT, fadeUp, staggerParent } from "../lib/motion";
 import { useMediaQuery } from "../hooks/useMediaQuery";
-import { ChapterHead } from "../components/Chapter";
+import { BottleMark, ChapterHead } from "../components/Chapter";
 import { Rise } from "../components/AnimatedText";
 import { Logo } from "../components/Logo";
 import { AppChips, AppMark, AppTabs } from "../components/product/AppUI";
@@ -23,46 +23,49 @@ const ICONS: Record<string, LucideIcon> = {
 const SWIPE_ROW =
   "-mx-[clamp(1.25rem,4.5vw,4.5rem)] flex snap-x snap-mandatory gap-4 overflow-x-auto px-[clamp(1.25rem,4.5vw,4.5rem)] pb-4 [scrollbar-width:none] md:mx-0 md:overflow-visible md:px-0 md:pb-0";
 
+/** The menu's sign-off at the foot of a page: — neuraproof.ai — between hairlines. */
 function Signoff() {
   return (
     <div className="mt-12 flex items-center gap-4 md:mt-20 md:gap-6" aria-hidden="true">
-      <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent to-line" />
-      <span className="chapter text-[1rem] text-frost">{PRODUCT.signoff}</span>
-      <span className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent to-line" />
+      <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold/30" />
+      <BottleMark className="h-4 w-auto text-gold/70" />
+      <span className="chapter text-[1rem] normal-case tracking-[0.08em] text-fog">{PRODUCT.signoff}</span>
+      <BottleMark className="h-4 w-auto text-gold/70" />
+      <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/30" />
     </div>
   );
 }
 
-/** Three cards; on hover a glint crosses them and the icon turns like a cube. */
+/**
+ * Three items set like a menu's columns: hairline rules between them, a small
+ * gold icon, the name in display type and the description beneath.
+ */
 function Trio({ items, label }: { items: readonly { icon: string; title: string; line: string }[]; label: string }) {
-  const swipe = useMediaQuery("(max-width: 767.98px)");
   return (
     <motion.ul
       aria-label={label}
-      tabIndex={swipe ? 0 : undefined}
-      className={`${SWIPE_ROW} md:grid md:grid-cols-3 md:gap-5`}
+      className="grid border-y border-line md:grid-cols-3"
       variants={staggerParent(0.1)}
       initial="hidden"
       whileInView="show"
-      viewport={VIEWPORT}
+      viewport={{ once: true, amount: 0.2 }}
     >
-      {items.map((it) => {
+      {items.map((it, i) => {
         const Icon = ICONS[it.icon];
         return (
           <motion.li
             key={it.title}
             variants={fadeUp}
-            className="group relative isolate w-[78%] shrink-0 snap-center overflow-hidden rounded-[1.5rem] border-[1.5px] border-line bg-void-2 p-6 transition-colors duration-500 hover:border-ice/50 sm:w-[55%] md:w-auto md:p-8"
+            custom={i}
+            className="border-line py-8 max-md:border-b max-md:last:border-b-0 md:border-l md:px-6 md:py-10 md:first:border-l-0 md:first:pl-0 md:last:pr-0 lg:px-10"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 -left-1/2 -z-10 w-1/3 -skew-x-[20deg] bg-gradient-to-r from-transparent via-ice/12 to-transparent transition-transform duration-[1100ms] ease-[var(--ease-silk)] group-hover:translate-x-[460%] motion-reduce:hidden"
-            />
-            <span className="mb-7 flex size-12 items-center justify-center rounded-[30%] border-[1.5px] border-ice/35 text-ice transition-transform duration-500 ease-[var(--ease-clink)] group-hover:rotate-90">
-              <Icon aria-hidden="true" className="size-6 transition-transform duration-500 ease-[var(--ease-clink)] group-hover:-rotate-90" strokeWidth={1.6} />
-            </span>
-            <h4 className="display-sm">{it.title}</h4>
-            <p className="mt-3 text-frost">{it.line}</p>
+            <div aria-hidden="true" className="flex items-baseline gap-3 text-gold">
+              <Icon className="size-5 shrink-0 translate-y-[0.2em]" strokeWidth={1.6} />
+              <span className="leader text-[1.1rem]" />
+              <span className="chapter text-[1rem] tabular-nums">0{i + 1}</span>
+            </div>
+            <h4 className="display-sm mt-6">{it.title}</h4>
+            <p className="mt-3 max-w-[34ch] text-[1.0625rem] leading-relaxed text-fog">{it.line}</p>
           </motion.li>
         );
       })}
@@ -74,7 +77,7 @@ function BlockTitle({ title, accent, lede }: { title: string; accent?: string; l
   return (
     <div className="grid gap-5 md:gap-8 lg:grid-cols-12 lg:items-end">
       <Rise as="h3" className="display-md lg:col-span-7" parts={accent ? [title, { br: true }, { text: accent, className: "text-gold" }] : [title]} />
-      <motion.p className="lead text-frost lg:col-span-4 lg:col-start-9" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
+      <motion.p className="lead text-fog lg:col-span-4 lg:col-start-9" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
         {lede}
       </motion.p>
     </div>
@@ -191,7 +194,7 @@ function DiscoveryWays() {
           <motion.article
             key={w.key}
             role="listitem"
-            className="group flex w-[84%] shrink-0 snap-center flex-col gap-5 rounded-[1.75rem] border-[1.5px] border-line bg-void-2 p-5 text-bone transition-[transform,border-color] duration-500 ease-[var(--ease-silk)] hover:-translate-y-2 hover:border-ice/40 sm:w-[60%] md:w-auto md:p-6"
+            className="group flex w-[84%] shrink-0 snap-center flex-col gap-5 rounded-[1.75rem] border-[1.5px] border-line bg-void-2 p-5 text-bone transition-[border-color] duration-500 ease-[var(--ease-silk)] hover:border-gold/40 sm:w-[60%] md:w-auto md:p-6"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
@@ -199,7 +202,7 @@ function DiscoveryWays() {
           >
             <div
               aria-hidden="true"
-              className="relative flex min-h-[13.5rem] flex-col overflow-hidden rounded-[1.35rem] bg-[#07090d] p-4 text-[#E8ECF4] ring-1 ring-white/10 transition-[box-shadow] duration-500 group-hover:ring-ice/50"
+              className="relative flex min-h-[13.5rem] flex-col overflow-hidden rounded-[1.35rem] bg-[#07090d] p-4 text-[#E8ECF4] ring-1 ring-white/10"
             >
               {w.key === "ask" && (
                 <img src={DEMO.photo} alt="" loading="lazy" className="absolute inset-0 h-full w-full scale-125 object-cover blur-[10px] brightness-[0.32]" />
@@ -211,13 +214,15 @@ function DiscoveryWays() {
               </div>
             </div>
             <header className="flex items-center gap-4 px-1">
-              <span className="chapter flex size-11 shrink-0 items-center justify-center rounded-[30%] bg-gold text-[1.05rem] text-ink">0{i + 1}</span>
+              <span aria-hidden="true" className="chapter flex size-11 shrink-0 items-center justify-center rounded-full border-[1.5px] border-gold/50 text-[1.05rem] text-gold">
+                0{i + 1}
+              </span>
               <div>
                 <h4 className="display-sm leading-none">{w.title}</h4>
                 <p className="mt-1.5 text-[0.9375rem] font-[550] text-gold">{w.sub}</p>
               </div>
             </header>
-            <p className="px-1 pb-2 text-frost">{w.line}</p>
+            <p className="px-1 pb-2 text-fog">{w.line}</p>
           </motion.article>
         ))}
       </div>
@@ -345,22 +350,26 @@ function GoDeeper() {
 
 /* ── Section ───────────────────────────────────────────────────────── */
 
-/** 04 · The Product. The cube becomes a clear block of ice holding the app screen; the app keeps its own blue interface. */
+/**
+ * 04 · The Product. The menu frames the app: masthead, the phone with its
+ * features called out, then the ways to discover, the detail and the operations.
+ * The app keeps its own blue interface: it is depicted as it is.
+ */
 export function Product() {
   return (
-    <section id="the-product" aria-labelledby="the-product-title" className="relative isolate bg-void pb-[clamp(3.5rem,11vw,10rem)] pt-[clamp(3rem,8vw,7rem)] text-bone">
+    <section id="the-product" aria-labelledby="the-product-title" className="relative isolate pb-[clamp(3.5rem,11vw,10rem)] pt-[clamp(3rem,8vw,7rem)] text-bone">
       <div className="container-page">
         <ChapterHead n="04" title="The Product" id="the-product-title" />
 
         {/* Masthead */}
-        <div className="mt-8 flex flex-col gap-6 border-b-[1.5px] border-line pb-8 md:mt-12 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-10">
+        <div className="mt-8 flex flex-col gap-6 border-b border-gold/25 pb-8 md:mt-12 md:flex-row md:items-end md:justify-between md:gap-8 md:pb-10">
           <div>
             <Logo tone="gold" className="h-10 md:h-14" />
             <p className="lead mt-5 font-[600]">{PRODUCT.tagline}</p>
           </div>
           <ul className="flex flex-wrap gap-2">
             {PRODUCT.pillars.map((p) => (
-              <li key={p} className="pill border-ice/35 text-ice">
+              <li key={p} className="pill border-gold/35 text-gold">
                 {p}
               </li>
             ))}
@@ -369,7 +378,7 @@ export function Product() {
 
         <div className="mt-10 grid gap-5 md:mt-20 md:gap-8 lg:grid-cols-12 lg:items-end">
           <Rise as="h3" className="display-lg lg:col-span-8" parts={[PRODUCT.title, " ", { text: PRODUCT.titleAccent, className: "text-gold" }]} />
-          <motion.p className="lead text-frost lg:col-span-4" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
+          <motion.p className="lead text-fog lg:col-span-4" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
             {PRODUCT.lede}
           </motion.p>
         </div>
