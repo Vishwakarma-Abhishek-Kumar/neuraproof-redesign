@@ -32,7 +32,8 @@ export const CHAPTERS: Chapter[] = [
 
 export const BEATS = {
   doorOpen: [5, 7],
-  menuOpen: [24.5, 26.5],
+  /** The guest's tablet lights up. */
+  screenOn: [24.3, 25.6],
   lostFlicker: [31.5, 41.5],
   explore: [46, 48.5],
   tune: [48.5, 51],
@@ -79,8 +80,8 @@ export const CUES: Cue[] = [
   { kind: "small", from: 12.4, to: 17.1, pos: "right", text: STORY.places },
   { kind: "line", from: 17.8, to: 20.9, pos: "left", parts: [p[0]] },
   { kind: "small", from: 21.1, to: 24.3, pos: "left", text: p[1] },
-  { kind: "line", from: 24.7, to: 27.4, pos: "left", parts: ["Then the guest opens the menu."] },
-  { kind: "line", from: 27.5, to: 30.3, pos: "left", parts: [{ text: "That is where things often break.", tone: "beet" }] },
+  { kind: "line", from: 24.7, to: 27.4, pos: "right", parts: ["Then the guest opens the menu."] },
+  { kind: "line", from: 27.5, to: 30.3, pos: "right", parts: [{ text: "That is where things often break.", tone: "beet" }] },
   { kind: "small", from: 31.5, to: 34.9, pos: "center", text: p[3].split(". ")[0] + "." },
   { kind: "line", from: 35.1, to: 38.3, pos: "low", parts: [p[5]] },
   { kind: "line", from: 38.5, to: 41.8, pos: "center", parts: [{ text: p[6], tone: "beet" }] },
@@ -89,7 +90,7 @@ export const CUES: Cue[] = [
   { kind: "ask", from: 50.9, to: 54.1, pos: "center" },
   { kind: "small", from: 54.7, to: 59.3, pos: "left", text: PRODUCT.values[0].title },
   { kind: "drink", from: 60.5, to: 65.7, pos: "right" },
-  { kind: "line", from: 66.5, to: 71.3, pos: "left", parts: [{ text: PRODUCT.values[2].title, tone: "gold" }], sub: PRODUCT.values[2].line },
+  { kind: "line", from: 66.5, to: 71.3, pos: "left", parts: [{ text: PRODUCT.values[1].title, tone: "gold" }], sub: PRODUCT.values[1].line },
   { kind: "line", from: 72.3, to: 75.5, pos: "center", parts: [HERO.support] },
   { kind: "end", from: 76.7, to: LENGTH + 1, pos: "low" },
 ];

@@ -9,14 +9,18 @@
  *   glass    Our Story: it is lifted out of the drink, dripping red.
  *   break    Where Things Break: it falls onto the leader that breaks off
  *            short, lands on a corner, chips and cracks.
- *   making   What We're Making: it stands and turns, the crack catching light.
- *   phone    The Product: beside the phone, in its cool light.
+ *   phone    What Your Bar Gains: under the headline, in the phone's cool light.
+ *   team     Further down it, by "A menu that works as hard as your team": it
+ *            stands and turns, the crack catching light.
  *   skyline  Where We Are: it settles on the skyline's hairline and melts.
  *   cheers   Say Hello: what is left of it drops into a fresh drink.
  *
  * Each stop holds while its element crosses a band of the screen; between
- * stops the cube waits in a lane at the side, turning slowly. The page's scroll
- * position is the cube's position, so it scrubs both ways. A few things play
+ * stops the cube waits in a lane at the side, turning slowly. It never passes
+ * under the page's content: when words, a card or a picture come up its lane it
+ * rolls off the side of the screen, and rolls back in where there is room (see
+ * `clearance`, and `guard` for when the page is scrolled fast). The page's
+ * scroll position is the cube's position, so it scrubs both ways. A few things play
  * in real time once their moment is passed (the chips flying off, the splash):
  * the frame only says when that moment is.
  *
@@ -65,6 +69,11 @@ export function toWorld(c: Cam, sx: number, sy: number, z: number): V3 {
   const ndc = 1 - (2 * sy) / c.h;
   return [(sx - c.w / 2) * kAt(c, z), c.e + (ndc - c.e / (c.d * TAN)) * (c.d - z) * TAN, z];
 }
+/** The screen point of a world point: `toWorld` the other way. */
+export function toScreen(c: Cam, [x, y, z]: V3): [number, number] {
+  const ndc = (y - c.e) / ((c.d - z) * TAN) + c.e / (c.d * TAN);
+  return [x / kAt(c, z) + c.w / 2, ((1 - ndc) * c.h) / 2];
+}
 /** The depth at which something `m` metres tall stands `px` CSS pixels tall. */
 export const depthFor = (c: Cam, m: number, px: number) => c.d - (m * c.h) / (2 * TAN * px);
 
@@ -100,34 +109,40 @@ export const SPOTS: Spot[] = [
   {
     // Just past the end of the dotted line, where it breaks off.
     name: "break",
-    win: [0.8, 0.36],
+    win: [0.95, 0.36],
     at: (r, c) => [r.left + 0.58 * r.width + 0.72 * c.cube, r.top + r.height / 2],
   },
   {
-    name: "making",
-    sel: "#making-title",
-    win: [0.74, 0.28],
-    at: (r, c) => (c.wide ? [0.83 * c.w, r.top + r.height / 2 + 0.05 * c.h] : [0.78 * c.w, r.top - 0.06 * c.h]),
-  },
-  {
+    // Wide: in the column to the left of the phone, under the words (there before "See how it works" lands).
+    // Otherwise beside the phone if there is room for it, or not at all.
     name: "phone",
     sel: "#the-product figure",
-    win: [0.78, 0.24],
-    at: (r, c) => (c.wide ? [r.right + (c.w - r.right) * 0.7, r.top + 0.42 * r.height] : [c.w - 0.62 * c.cube, r.top + 0.32 * r.height]),
+    win: [1.15, 0.4],
+    at: (r, c) => (c.wide ? [c.w / 2 - 0.35 * Math.min(c.w, 1600), r.top + 0.93 * r.height] : [c.w - r.right > 1.3 * c.cube ? (r.right + c.w) / 2 : c.w + c.cube, r.top + 0.32 * r.height]),
   },
   {
-    // On the hairline, in front of the short bottle near the right end (viewBox -4..636 by -4..174, line at 172).
+    name: "team",
+    sel: "#team-title",
+    win: [0.74, 0.28],
+    at: (r, c) => (c.wide ? [0.83 * c.w, r.top + r.height / 2] : [0.78 * c.w, r.top - 0.6 * c.cube]),
+  },
+  {
+    // On the clear right end of the hairline, past the last bottle (viewBox -4..636 by -4..174, line at 172).
     name: "skyline",
     win: [0.86, 0.3],
-    at: (r) => [r.left + (581 / 640) * r.width, r.top + (176 / 178) * r.height],
+    at: (r) => [r.left + (578 / 640) * r.width, r.top + (176 / 178) * r.height],
   },
   {
     // Low on the last page, where its warm light is.
     name: "cheers",
     win: [0.98, 0.6],
-    at: (r, c) => (c.wide ? [0.79 * c.w, r.top + 0.86 * r.height] : [0.78 * c.w, r.bottom - 0.02 * c.h]),
+    at: (r, c) => (c.wide ? [0.85 * c.w, r.top + 0.86 * r.height] : [0.78 * c.w, r.bottom - 0.02 * c.h]),
   },
 ];
+
+/** What the cube keeps clear of (see `measure`). */
+const SOLID =
+  "#main > [data-ice-cover], [data-ice=break] svg, #main > section:not(#hero, [data-ice-cover]) :is(.panel, figure, img, [role=img], h2, h3, p, li, button, a, .bg-line)";
 
 /* ── Small maths ───────────────────────────────────────────────────── */
 
@@ -221,7 +236,7 @@ const WET = keys([[0, 1], [1, 1], [2, 0.75], [3, 0.55], [4, 0.5], [5, 0.62], [7,
 const FROST = keys([[IMPACT, 0], [IMPACT + 0.05, 0.4], [5, 0.3], [7, 0.16], [8.6, 0]]);
 const MELT = keys([[0, 0.05], [6, 0.05], [7, 0.1], [8.18, 0.1], [8.86, 0.84], [10, 0.86]]);
 const CRACK = keys([[IMPACT, 0], [IMPACT + 0.35, 1]]);
-const COOL = keys([[6.08, 0], [6.3, 1], [6.8, 1], [7, 0]]);
+const COOL = keys([[4.08, 0], [4.3, 1], [4.8, 1], [5, 0]]);
 const PUDDLE = keys([[8.18, 0], [8.9, 1]]);
 
 /** The cube flat on its bottom face, turned so the chipped corner faces us, a little right. */
@@ -322,13 +337,120 @@ export function createTrack() {
    * It drifts and turns with the scroll (the lanes are long), and breathes a little by itself.
    */
   let px = 0;
-  function lane(_T: number, c: Cam, time: number): V3 {
+  /** How far aside it has rolled: 0 in its lane, 1 off the screen. */
+  let aside = 0;
+  /** The height it leaves and comes back at (screen y): level with the stop it is leaving or coming to. */
+  let level = 0;
+  /** Its roll as it goes: over the way it is heading. */
+  let roll = 0;
+  /** Its lane is on the right, except around the phone, whose free column is on the left. It changes sides out of sight. */
+  const sideAt = (T: number, c: Cam) => (c.wide && T > 3.5 && T < 5.5 ? -1 : 1);
+  const homeAt = (T: number, c: Cam): [number, number] => {
     const x = c.wide ? c.w * (0.87 + 0.014 * Math.sin(px * 0.0013)) : c.w - 0.6 * c.cube;
     const y = c.h * (c.wide ? 0.44 + 0.05 * Math.sin(px * 0.0017 + 1) : 0.4 + 0.035 * Math.sin(px * 0.0017));
-    return add3(toWorld(c, x, y, 0), [0, 0.0012 * Math.sin(time * 1.1), 0]);
+    return [sideAt(T, c) > 0 ? x : c.w - x, y];
+  };
+  function lane(T: number, c: Cam, time: number): V3 {
+    const [x, y] = homeAt(T, c);
+    const out = sideAt(T, c) > 0 ? c.w + 0.95 * c.cube : -0.95 * c.cube;
+    return add3(toWorld(c, lerp(x, out, aside), lerp(y, level, aside), 0), [0, 0.0012 * Math.sin(time * 1.1), 0]);
   }
+
+  /**
+   * Everything on the page the cube must not pass under, in page coordinates: the opaque photo of Our Story,
+   * the headings' hairlines and the bottle at the end of the broken line as well as the words, cards and
+   * pictures. Measured a few times a second (things rise into place as they appear), not every frame.
+   */
+  let boxes: { l: number; r: number; t: number; b: number }[] = [];
+  let measured = -Infinity;
+  let measuredFor = "";
+  function measure(scroll: number, c: Cam, time: number) {
+    const key = `${c.w}|${document.body.scrollHeight}`;
+    if (key === measuredFor && time - measured < 0.2) return;
+    measuredFor = key;
+    measured = time;
+    boxes = [];
+    const range = document.createRange();
+    document.querySelectorAll(SOLID).forEach((el) => {
+      if (el.parentElement?.closest(".panel, figure, [role=img], [aria-hidden=true]:not([data-ice=break])")) return;
+      // Words end where their lines do, not where their block does.
+      let r = el.getBoundingClientRect();
+      if (el.matches("h2, h3, p, li") && !el.matches(".panel")) {
+        range.selectNodeContents(el);
+        r = range.getBoundingClientRect();
+      }
+      // A hairline still being drawn out counts at its full length.
+      const right = el.matches(".bg-line") ? r.left + (el as HTMLElement).offsetWidth : r.right;
+      if (right > r.left && r.height) boxes.push({ l: r.left, r: right, t: r.top + scroll, b: r.bottom + scroll });
+    });
+  }
+
+  /** Works out `aside` and `level` for this frame. It rolls in real time, so it is quick to get out of the way however the page is scrolled. */
+  let last = 0;
+  let dt = 0;
+  function clearance(T: number, c: Cam, scroll: number, time: number, a: [number, number][]) {
+    measure(scroll, c, time);
+    const [x, y] = homeAt(T, c);
+    const half = 0.62 * c.cube;
+    let near = 0;
+    for (const o of boxes) {
+      if (o.r < x - half || o.l > x + half) continue;
+      const gap = Math.max(o.t - scroll - (y + half), y - half - (o.b - scroll));
+      near = Math.max(near, sat(1.6 - gap / (0.7 * c.cube)));
+      if (near === 1) break;
+    }
+    dt = clamp(time - last, 0, 0.1);
+    last = time;
+    aside += (ease(near) - aside) * (1 - Math.exp(-7 * dt));
+    // Changing sides happens off the screen, whatever is there; and it comes to the broken line (and leaves it) and to the phone from the side: cards and words are right above them.
+    aside = Math.max(aside, ...(c.wide ? [2, 2.95, 3.5, 4.05, 5.5] : [2, 2.95, 5.8]).map((s) => ease((0.45 - Math.abs(T - s)) / 0.25)));
+
+    roll = -2.4 * aside * sideAt(T, c);
+
+    const at = (i: number) => {
+      const up = i === 1 ? 0.86 * c.cube : i === 4 ? 0.5 * c.cube : i === 0 || i === 5 ? 1.25 * glassPx(c, i === 5) : 0;
+      return clamp(a[i][1] - up, 0.12 * c.h, 0.88 * c.h);
+    };
+    const b = Math.min(Math.floor(T / 2), SPOTS.length - 1);
+    const h = T - 2 * b;
+    // Coming to a stop, the level is that stop's; leaving it, still; along the lane, on its way to the next one's.
+    level = h <= 1 || b === SPOTS.length - 1 ? at(b) : lerp(at(b), at(b + 1), ease(h - 1));
+  }
+
+  /** How far the guard is holding it off the screen (0..1). */
+  let held = 0;
+  /**
+   * The last word on where it is drawn: wherever the frame has put it, it is
+   * never under the page's content. Rolling aside takes a moment, and a quick
+   * scroll brings a card up sooner than that; then this moves it at once, by
+   * as much as is needed, and lets it come back gently.
+   */
+  function guard(p: V3, floor: number | null, melt: number, T: number, c: Cam, scroll: number, dt: number): V3 {
+    const size = c.cube * (1 - 0.4 * melt);
+    // Turned in perspective, it is wider and taller on screen than its edge.
+    const hw = 0.72 * size;
+    const hh = 0.62 * size;
+    let [x, y] = toScreen(c, p);
+    if (floor !== null) y = Math.min(y, toScreen(c, [p[0], floor, p[2]])[1] - 0.5 * size);
+    let need = 0;
+    for (const o of boxes) {
+      if (o.r <= x - hw || o.l >= x + hw) continue;
+      const gap = Math.max(o.t - scroll - (y + hh), y - hh - (o.b - scroll));
+      need = Math.max(need, sat(1 - gap / (0.12 * c.cube)));
+      if (need === 1) break;
+    }
+    held = Math.max(need, held * Math.exp(-5 * dt));
+    if (held < 0.002) {
+      held = 0;
+      return p;
+    }
+    const out = sideAt(T, c) > 0 ? c.w + 0.95 * c.cube : -0.95 * c.cube;
+    x = held === 1 ? out : lerp(x, out, ease(held));
+    return [(x - c.w / 2) * kAt(c, p[2]), p[1], p[2]];
+  }
+
   const laneQ = (_T: number, time: number) =>
-    qMul(qX(0.22 + 0.1 * Math.sin(px * 0.0009)), qMul(qY(0.85 + px * 0.0011 + 0.12 * Math.sin(time * 0.37)), qZ(0.06 * Math.sin(time * 0.53) + 0.08 * Math.sin(px * 0.0007))));
+    qMul(qZ(roll), qMul(qX(0.22 + 0.1 * Math.sin(px * 0.0009)), qMul(qY(0.85 + px * 0.0011 + 0.12 * Math.sin(time * 0.37)), qZ(0.06 * Math.sin(time * 0.53) + 0.08 * Math.sin(px * 0.0007)))));
 
   /** Reduced motion: one still per stop, at these points of its hold; nothing in between. */
   const STILL = [0.5, 0.6, 0.5, 0.5, 0.7, 0.9];
@@ -344,7 +466,7 @@ export function createTrack() {
       const b = clamp(Math.round((T - 0.5) / 2), 0, SPOTS.length - 1);
       show = T - 2 * b < 1 || b === SPOTS.length - 1;
       T = 2 * b + STILL[b];
-    }
+    } else clearance(T, c, scroll, time, a);
     const b = Math.min(Math.floor(T / 2), SPOTS.length - 1);
     const h = T - 2 * b;
 
@@ -403,7 +525,8 @@ export function createTrack() {
           } else {
             const e = ease((h - 0.78) / 0.22);
             const Ln = lane(T, c, time);
-            p = mix3([L[0], L[1], 0], Ln, e);
+            // Up first, clear of the bottle at the end of the line, then away.
+            p = [lerp(L[0], Ln[0], e), lerp(L[1] + CUBE / 2, Ln[1], ease((h - 0.78) / 0.08)), 0];
             q = qSlerp(Q_FLAT, laneQ(T, time), e);
             if (e > 0.5) floor = null;
           }
@@ -411,7 +534,7 @@ export function createTrack() {
         }
         case 2:
         case 3: {
-          // Making: it stands and turns. The product: the same, beside the phone, in its light.
+          // By the phone, in its light, it stands and turns; then the same by the team's heading.
           const M = toWorld(c, a[b][0], a[b][1], 0);
           M[1] += 0.0008 * Math.sin(time * 0.9);
           const turn = b === 2 ? qTurn(YAW_FLAT + 2.6 * h, 0.17) : qTurn(YAW_FLAT + 2.6 + 1.2 * h, 0.12);
@@ -477,6 +600,8 @@ export function createTrack() {
     }
 
     const melt = MELT(T);
+    // Not once it is over the last glass, or in it.
+    if (!reduce && (b < 5 || h < 0.22)) p = guard(p, floor, melt, T, c, scroll, dt);
     const atSky = toWorld(c, a[4][0], a[4][1], 0);
     const landed = toWorld(c, a[1][0], a[1][1], 0);
     const lastGlass = toWorld(c, a[5][0], a[5][1], depthFor(c, GLASS_H, glassPx(c, true)));

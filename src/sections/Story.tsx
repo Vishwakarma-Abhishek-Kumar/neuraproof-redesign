@@ -1,94 +1,80 @@
-import { motion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import { STORY } from "../content/site";
-import { EASE_SILK, VIEWPORT, fadeUp } from "../lib/motion";
-import { BottleMark, ChapterHead } from "../components/Chapter";
-import { Rise } from "../components/AnimatedText";
+import { ChapterHead } from "../components/Chapter";
+import { goTo } from "../components/Navbar";
+import { SayHelloButton } from "../components/SayHelloButton";
+
+const PHOTO = "/images/cocktail-pour";
+const WIDTHS = [800, 1200, 1600, 2000];
+const srcSet = (ext: string) => WIDTHS.map((w) => `${PHOTO}-${w}.${ext} ${w}w`).join(", ");
+/** Stacked, the photo is cropped to the glass, so it is drawn about twice as wide as the screen. */
+const SIZES = "(min-width: 64rem) and (min-aspect-ratio: 6/5) 100vw, 200vw";
 
 /**
- * The bridge between the guest and the drink, drawn as a menu's dotted leader:
- * it runs out from a small open ring (the guest) to a bottle (the drink).
- */
-function Bridge() {
-  return (
-    <motion.div aria-hidden="true" className="mt-10 flex items-center gap-4 md:mt-14 md:gap-6" initial="hidden" whileInView="show" viewport={VIEWPORT}>
-      <span className="size-3 shrink-0 rounded-full border-[1.5px] border-bone/70 md:size-3.5" />
-      <motion.span
-        className="block h-1 flex-1 bg-[radial-gradient(circle,var(--color-gold)_1.4px,transparent_1.9px)] bg-[length:11px_4px] bg-repeat-x opacity-80"
-        variants={{ hidden: { clipPath: "inset(0 100% 0 0)" }, show: { clipPath: "inset(0 0% 0 0)", transition: { duration: 1.8, ease: EASE_SILK, delay: 0.3 } } }}
-      />
-      <motion.span
-        className="shrink-0"
-        variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_SILK, delay: 1.6 } } }}
-      >
-        <BottleMark className="h-7 w-auto text-beet md:h-9" />
-      </motion.span>
-    </motion.div>
-  );
-}
-
-/**
- * 01 · Our Story. After the ride the house lights come up a little: the first
- * page of the menu, set in large type with plenty of room, read top to bottom.
+ * 01 · Our Story. A drink being poured, sharp and edge to edge, with the words
+ * on its dark left side. Nothing types or rises in: it can all be read at once.
+ * On phones and upright tablets (no `spread`) the glass sits above the words.
+ *
+ * The panel is opaque, so the ice cube waits off the screen until it has gone by
+ * (`data-ice-cover`, see ice/IceLayer and ice/beats).
  */
 export function Story() {
+  const reduce = useReducedMotion() ?? false;
   return (
     <section
       id="our-story"
       aria-labelledby="our-story-title"
-      className="relative isolate pb-[clamp(4rem,11vw,10rem)] pt-[clamp(4rem,10vw,9rem)] text-bone"
+      data-ice-cover=""
+      className="relative isolate -scroll-mt-22 overflow-hidden bg-void text-bone"
     >
-      {/* The house lights, up a little */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[80svh] bg-[radial-gradient(70%_60%_at_50%_0%,rgb(200_129_58/0.14),rgb(200_129_58/0.04)_45%,transparent_75%)]"
-      />
+      <div className="absolute inset-x-0 top-0 -z-10 h-[62svh] bg-void spread:h-full">
+        <picture>
+          <source type="image/avif" srcSet={srcSet("avif")} sizes={SIZES} />
+          <img
+            src={`${PHOTO}-1600.webp`}
+            srcSet={srcSet("webp")}
+            sizes={SIZES}
+            width={2000}
+            height={1336}
+            alt="A cocktail being strained over large clear ice, with a twist of orange on the rim of the glass."
+            className="h-full w-full object-cover object-[76%_50%] spread:object-[70%_45%]"
+          />
+        </picture>
+        {/* Stacked: the photo sinks into the page under the words. Spread: its left side goes a little darker. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 -bottom-px top-0 bg-[linear-gradient(180deg,rgb(5_4_3/0.55),transparent_28%,transparent_48%,var(--color-void)_97%)] spread:bg-[linear-gradient(90deg,rgb(5_4_3/0.86),rgb(5_4_3/0.7)_30%,rgb(5_4_3/0.28)_50%,transparent_64%),linear-gradient(180deg,rgb(5_4_3/0.5),transparent_24%)]"
+        />
+      </div>
 
-      <div className="container-page">
-        <ChapterHead n="01" title={STORY.title} id="our-story-title" />
+      <div className="container-page flex min-h-[100svh] flex-col pb-14 pt-24 spread:min-h-[max(100svh,38rem)] spread:pb-[clamp(3rem,9svh,6rem)] spread:pt-28">
+        <ChapterHead n="01" title={STORY.title} id="our-story-title" className="spread:max-w-[46%]" />
 
-        {/* The opening */}
-        <p data-ice="glass" className="display-lg mt-10 max-w-[13ch] md:mt-16">
-          <Rise as="span" stagger={0.05} parts={[STORY.opening]} />{" "}
-          <Rise as="span" delay={0.55} parts={[{ text: STORY.openingAccent, className: "text-gold" }]} />
-        </p>
-
-        {/* What bars are for, and the analog world */}
-        <div className="mt-14 grid gap-10 md:mt-24 lg:grid-cols-12 lg:gap-8">
-          <motion.p
-            className="display-sm max-w-[20ch] text-bone lg:col-span-5 lg:col-start-2"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={VIEWPORT}
-          >
-            {STORY.places}
-          </motion.p>
-          <motion.p
-            className="max-w-[36ch] text-[clamp(1.2rem,1.6vw,1.5rem)] leading-[1.5] tracking-[-0.01em] text-fog lg:col-span-5 lg:col-start-8 lg:pt-2"
-            variants={fadeUp}
-            custom={1}
-            initial="hidden"
-            whileInView="show"
-            viewport={VIEWPORT}
-          >
-            <span className="text-bone">{STORY.analog[0]}</span> <span className="text-gold">{STORY.analog[1]}</span> {STORY.analog[2]}
-          </motion.p>
-        </div>
-
-        {/* The bridge */}
-        <div className="mt-16 border-t border-line pt-10 md:mt-28 md:pt-14 lg:grid lg:grid-cols-12 lg:gap-8">
-          <motion.p
-            className="chapter text-[1.05rem] text-amber lg:col-span-3 lg:pt-4"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={VIEWPORT}
-          >
-            {STORY.building}
-          </motion.p>
-          <div className="mt-5 lg:col-span-9 lg:mt-0">
-            <Rise className="display-lg max-w-[16ch]" parts={[STORY.bridge]} />
-            <Bridge />
+        <div data-ice="glass" className="mt-auto pt-[34svh] spread:my-auto spread:max-w-[46%] spread:pt-8">
+          <p className="lead font-[600] text-gold">{STORY.brandLine}</p>
+          <h3 className="mt-3 font-display text-[clamp(3.1rem,15.4vw,7.5rem)] font-[800] leading-[0.98] tracking-[-0.005em] spread:mt-4 spread:text-[clamp(4rem,min(7.7vw,17svh),8.5rem)]">
+            {STORY.headline.map((line) => (
+              <span key={line} className="block whitespace-nowrap">
+                {line}{" "}
+              </span>
+            ))}
+          </h3>
+          <p className="lead mt-5 max-w-[36ch] text-bone/85 spread:mt-7">
+            <span className="font-[650] text-bone">{STORY.hook}</span> {STORY.body}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3 spread:mt-10">
+            <a
+              href="#how-it-works"
+              onClick={(e) => (e.preventDefault(), goTo("how-it-works", !reduce))}
+              className="group inline-flex h-14 shrink-0 items-center gap-3 whitespace-nowrap rounded-full bg-gold pl-7 pr-2 text-[1.0625rem] font-[650] tracking-[-0.01em] text-ink"
+            >
+              {STORY.howCta}
+              <span aria-hidden="true" className="flex size-10 items-center justify-center rounded-full bg-ink text-gold">
+                <ArrowDown className="size-[45%] transition-transform duration-500 ease-[var(--ease-silk)] group-hover:translate-y-[14%]" strokeWidth={2.25} />
+              </span>
+            </a>
+            <SayHelloButton tone="glass" label={STORY.helloCta} />
           </div>
         </div>
       </div>

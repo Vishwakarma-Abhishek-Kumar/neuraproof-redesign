@@ -1,14 +1,14 @@
 /**
  * Inside The Night Shelf: oxblood walls, a dark wood floor, a long walnut
  * counter with a brass rail, pendant globes, candlelit high tables and the
- * guest's menu. (The people are in cast.ts, the drink in pour.ts.) The back
+ * guest's tablet. (The people are in cast.ts, the drink in pour.ts.) The back
  * wall glows like a sky behind the bottle city.
  */
 import {
   BoxGeometry,
   Color,
   CylinderGeometry,
-  DoubleSide,
+  ExtrudeGeometry,
   Group,
   HemisphereLight,
   Mesh,
@@ -16,12 +16,17 @@ import {
   MeshStandardMaterial,
   PlaneGeometry,
   PointLight,
+  Shape,
+  ShapeGeometry,
   SphereGeometry,
   type Texture,
 } from "three";
 import { COUNTER, GUEST, ROOM, STOOLS_Z, WINDOW, FACADE_Z, DOOR } from "../layout";
 import { glowSprite } from "./street";
-import { menuCoverTexture, menuTexture, skyTexture, woodTexture } from "./textures";
+import { skyTexture, tabletTexture, woodTexture } from "./textures";
+
+/** The tablet's width, height and depth (metres). */
+export const TABLET = { w: 0.25, h: 0.333, d: 0.006 };
 
 export function buildRoom({ lite, glow }: { lite: boolean; glow: Texture }) {
   const group = new Group();
@@ -145,58 +150,57 @@ export function buildRoom({ lite, glow }: { lite: boolean; glow: Texture }) {
   }
 
   /*
-   * The menu in the guest's hands. Closed, its front cover faces her; it opens
-   * like a book, the cover swinging out towards her and over to the left, so
-   * the page on its inside (face down on the right page while closed) is read
-   * from the cover's back.
+   * The menu in the guest's hands: a tablet with the NeuraProof app on it. Its
+   * space runs from its left edge (x = 0) to its right, the screen facing +z.
    */
-  const pageMat = (map: Texture) => new MeshStandardMaterial({ map, roughness: 0.9, emissive: new Color("#ffffff"), emissiveMap: map, emissiveIntensity: 0.06 });
-  const coverMat = new MeshStandardMaterial({ color: "#2b1810", roughness: 0.6, side: DoubleSide });
   const menu = new Group();
-  const left = new Group();
-  const right = new Group();
-  const pageGeo = new PlaneGeometry(0.24, 0.34).translate(0.12, 0, 0);
-  // Facing -z, its text the right way round from that side.
-  const insideGeo = new PlaneGeometry(0.24, 0.34).rotateY(Math.PI).translate(0.12, 0, 0);
-  const leftPage = new Mesh(insideGeo, pageMat(menuTexture(1)));
-  const frontCover = new Mesh(pageGeo, new MeshStandardMaterial({ map: menuCoverTexture(), roughness: 0.55 }));
-  const rightPage = new Mesh(pageGeo, pageMat(menuTexture(0)));
-  const cover = new Mesh(new PlaneGeometry(0.24, 0.34).translate(0.12, 0, -0.001), coverMat);
-  leftPage.position.z = 0.0015;
-  frontCover.position.z = 0.0025;
-  left.add(leftPage, frontCover);
-  right.add(rightPage, cover);
-
-  menu.add(left, right);
-  menu.position.set(GUEST.x, 1.22, GUEST.z - 0.36);
-  menu.rotation.x = -1.05;
+  const slab = (w: number, h: number, r: number) => {
+    const x = (TABLET.w - w) / 2;
+    const y = -h / 2;
+    const o = new Shape();
+    o.moveTo(x + r, y).lineTo(x + w - r, y).absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false);
+    o.lineTo(x + w, y + h - r).absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false);
+    o.lineTo(x + r, y + h).absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false);
+    o.lineTo(x, y + r).absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
+    return o;
+  };
+  const tablet = new Mesh(new ExtrudeGeometry(slab(TABLET.w, TABLET.h, 0.014), { depth: TABLET.d, bevelEnabled: false, curveSegments: 6 }), [
+    new MeshStandardMaterial({ color: "#08090b", roughness: 0.3, metalness: 0.1 }),
+    new MeshStandardMaterial({ color: "#8d8a86", roughness: 0.35, metalness: 0.7 }),
+  ]);
+  tablet.position.z = -TABLET.d / 2;
+  const sw = TABLET.w - 0.014;
+  const sh = TABLET.h - 0.014;
+  const screenGeo = new ShapeGeometry(slab(sw, sh, 0.008), 6);
+  // The app fills the screen edge to edge.
+  const at = screenGeo.attributes.position;
+  for (let i = 0; i < at.count; i++) screenGeo.attributes.uv.setXY(i, (at.getX(i) - (TABLET.w - sw) / 2) / sw, at.getY(i) / sh + 0.5);
+  const screenMat = new MeshBasicMaterial({ map: tabletTexture() });
+  const screen = new Mesh(screenGeo, screenMat);
+  screen.position.z = TABLET.d / 2 + 0.0004;
+  menu.add(tablet, screen);
   group.add(menu);
 
-  function update(o: { room: number; menuOpen: number; menuAway: boolean; visible: boolean }) {
+  function update(o: { room: number; screenOn: number; menuAway: boolean; visible: boolean }) {
     group.visible = o.visible;
     if (!o.visible) return;
     for (const l of lights) l.intensity = l.userData.base * o.room;
     bulbMat.color.setRGB(1.5, 1.0, 0.55).multiplyScalar(0.25 + 0.75 * o.room);
 
-    // The menu opens; later it is set down, closed, on the counter.
+    // It lights up as she looks at it; later it is set down on the counter, still on.
     if (o.menuAway) {
-      menu.position.set(GUEST.x - 0.36, COUNTER.top + 0.002, COUNTER.front - 0.2);
+      menu.position.set(GUEST.x - 0.36, COUNTER.top + TABLET.d / 2 + 0.001, COUNTER.front - 0.2);
       menu.rotation.set(-Math.PI / 2, 0, 0.3);
-      left.rotation.y = 0;
+      screenMat.color.setScalar(0.4);
     } else {
-      menu.position.set(GUEST.x, 1.22, GUEST.z - 0.36);
+      menu.position.set(GUEST.x - TABLET.w / 2, 1.22, GUEST.z - 0.36);
       menu.rotation.set(-1.05, 0, 0);
-      left.rotation.y = menuLeftAngle(o.menuOpen);
-      menu.position.x = GUEST.x - 0.12 * o.menuOpen;
+      screenMat.color.setScalar(0.3 + 0.7 * o.screenOn);
     }
-
   }
   lights.forEach((l) => (l.userData.base = l.intensity));
 
-  return { group, update, menu: { group: menu, left } };
+  return { group, update, menu };
 }
-
-/** How far (radians, about the spine) the menu's left half has swung, as it goes from closed (0) to open (1). */
-export const menuLeftAngle = (open: number) => -(Math.PI * 0.85 * open + 0.02);
 
 export const easeInOut = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));

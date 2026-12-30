@@ -17,8 +17,8 @@ const BELOW: Piece[] = [
   () => import("./sections/Story").then((m) => m.Story),
   () => import("./components/Marquee").then((m) => m.Marquee),
   () => import("./sections/Problem").then((m) => m.Problem),
-  () => import("./sections/Solution").then((m) => m.Solution),
   () => import("./sections/Product").then((m) => m.Product),
+  () => import("./sections/Room").then((m) => m.Room),
   () => import("./sections/LocationSection").then((m) => m.LocationSection),
   () => import("./sections/FinalCTA").then((m) => m.FinalCTA),
   () => import("./components/Footer").then((m) => m.Footer),
@@ -26,7 +26,11 @@ const BELOW: Piece[] = [
 const SECTIONS = BELOW.length - 1;
 
 /** A deep link (/#the-product or /?section=the-product), read once. */
-const deepLink = () => location.hash.slice(1) || new URLSearchParams(location.search).get("section");
+const deepLink = () => {
+  const id = location.hash.slice(1) || new URLSearchParams(location.search).get("section");
+  // What We're Making is now part of What Your Bar Gains: old links to it land there.
+  return id === "what-we-are-making" ? "the-product" : id;
+};
 
 export default function App() {
   const mounted = useMountedCount();
@@ -63,7 +67,7 @@ export default function App() {
           Skip to content
         </a>
         <Navbar />
-        <main id="main">
+        <main id="main" className="isolate overflow-x-clip">
           {/* The ice cube from the film's drink, under the sections below the hero (see ice/IceLayer). */}
           <IceLayer />
           <Ride />

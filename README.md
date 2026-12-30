@@ -79,11 +79,13 @@ form answers "EmailJS credentials are not configured" (the live site's wording) 
   rain, fewer lights, fewer people (with lighter models), no bloom, lower resolution.
 - **The ice cube** (`src/ice/`). Below the film, one ice cube from the film's drink travels the
   page. `IceLayer.tsx` is a fixed canvas under the content (the sections have no background of
-  their own, so the cube shows between the words; the words are always on top). `beats.ts` is
+  their own, so the cube shows between the words; the words are always on top; Our Story's photo is
+  opaque, so there it travels unseen and comes out from under the photo's lower edge). `beats.ts` is
   its script: six stops, each pinned to an element marked `data-ice="…"` (or found by selector),
-  and a lane at the side of the screen between them. It is lifted out of the drink (Our Story),
-  lands corner first on the broken line and cracks (Where Things Break), rests by the heading
-  (What We're Making), catches the phone's cool light (The Product), melts on the skyline (Where We Are),
+  and a lane at the side of the screen between them; it rolls off the side when content comes up that
+  lane, so it never passes under a card or a line of text. It is lifted out of the drink (Our Story),
+  lands corner first on the broken line and cracks (Where Things Break), catches the phone's cool
+  light and then rests by the second heading (What Your Bar Gains), melts on the skyline (Where We Are),
   and drops into a fresh drink by Say Hello. `cube.ts` draws it: a rounded cube traced through
   in the shader (refraction, total internal reflection, trapped bubbles, a milky core, the crack),
   with bright rounded edges, frost, wet drops, rivulets and a meltwater sheen on top. Where it
@@ -102,7 +104,7 @@ form answers "EmailJS credentials are not configured" (the live site's wording) 
   (`src/lib/mount.ts`).
 - **Content** lives in `src/content/site.ts`; sections are in `src/sections/`.
 - **Accessibility.** Skip link, visible focus, a keyboard-trapped menu and form dialog that close
-  on Escape, a "Skip the ride" link, play/pause on the film bar, and `prefers-reduced-motion`
+  on Escape, a "Skip to content" button on the film, play/pause on the film bar, and `prefers-reduced-motion`
   honoured everywhere (the film does not autoplay; scrolling steps between still frames).
 - **SEO.** Title, description, canonical, Open Graph/Twitter cards and JSON-LD in `index.html`,
   plus a full text fallback inside `#root` for crawlers and visitors without JavaScript.

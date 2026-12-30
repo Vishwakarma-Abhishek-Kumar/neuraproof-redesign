@@ -71,6 +71,8 @@ the meaning; whether to keep or fix a typo is noted per item.
 - *(Commented-out in source, not live: sub-tagline “we think we can make them better.” and hint “Something new is coming” — **not** carried over.)*
 
 ### 5.2 Our Story `#our-story`
+> **Replaced in the redesign** by newer client copy: “We help bars tell their story.” / “The menu that answers back.” / “Guests ask. Your menu knows. NeuraProof guides every guest to a drink they’ll love, even when your bartender is three deep.” Buttons: See how it works · Say hello. The marquee (5.3) now ends at “Less confusion.” The live site’s copy is kept below for reference; its first two lines are still spoken in the film.
+
 - **H2:** Our Story
 - We love bars. Not just cocktails. Not just food. Bars!
 - The places where people meet, talk, laugh, stay too long, and remember the night later.
@@ -81,6 +83,8 @@ the meaning; whether to keep or fix a typo is noted per item.
 Real bars. · Real people. · Real conversations. · Not replacing the bartender. · Supporting the craft. · More discovery. · Better choices. · Less confusion. · The analog world, elevated. · We help Bars tell their story.
 
 ### 5.4 Where Things Break `#where-things-break`
+> **Replaced in the redesign** by newer client copy: the headline, the intro and three gaps (time, menu, money); see `PROBLEM` in `src/content/site.ts`. The live site’s copy is kept below for reference; the film still speaks lines from it.
+
 - **H2:** Where Things Break
 - Bars have never been better.
 - Beautiful rooms. Serious cocktail programs. Great food. Thoughtful service. Months of R&D behind every drink.
@@ -92,6 +96,8 @@ Real bars. · Real people. · Real conversations. · Not replacing the bartender
 - Image: moody cocktail photo (desktop only).
 
 ### 5.5 What We’re Making `#what-we-are-making`
+> **5.5 and 5.6 are replaced in the redesign** by one section, What Your Bar Gains (`#the-product`), with newer client copy; see `GAINS` and `PRODUCT` in `src/content/site.ts`. The demo ribbon is now “Bartender’s Special”. The live site’s copy is kept below for reference.
+
 - **H2:** What We’re Making
 - We are building a better way for guests to find the right drink.
 - The experience should still feel personal. Not robotic.
@@ -142,13 +148,20 @@ Real bars. · Real people. · Real conversations. · Not replacing the bartender
 - **Highlight Items** — Feature specials, signature drinks, or selected items to drive discovery.
 - Sign-off: — neuraproof.ai —
 
+### New in the redesign: Fits Your Room `#your-room`
+Client copy that is not on the live site, between What Your Bar Gains and Where We Are; see `ROOM` in `src/content/site.ts`.
+
 ### 5.7 Where We Are `#where-we-are`
+*The redesign uses newer client copy for this section; see `LOCATION` in `src/content/site.ts`.*
 - **H2:** Where We Are
 - We’re from Niles, a small town in California where Charlie Chaplin once lived.
 - We are early, but moving fast. We have been traveling, listening, testing, and learning from people who care deeply about craft and hospitality.
 - We are launching with a small group of world-class bars around the world.
 - We want to work with people who care about the guest experience and care about the craft.
 - Closing line (oversized): Are you ready to tell your **STORY !** ⚠ *(space before “!”; the brief writes it as “STORY?” — redesign default: “Are you ready to tell your STORY?” per brief; easy to switch back.)*
+
+### New in the redesign: Say Hello `#contact`
+The closing section, with newer client copy; it replaces “Are you ready to tell your STORY?” (which the film still ends on). See `HELLO` in `src/content/site.ts`.
 
 ### 5.8 Footer
 - © {current year} NeuraProof, an AceRoute venture
@@ -171,6 +184,6 @@ Real bars. · Real people. · Real conversations. · Not replacing the bartender
 1. No additional pages exist to audit (single-page SPA; any path renders the homepage).
 2. No social links exist anywhere — none to retain. Footer will carry the email instead (already public in JSON-LD and the SEO fallback).
 3. `apple-touch-icon.png` is referenced but missing — the redesign generates one from the mark.
-4. Adobe Fonts kit `dci3fwy` (chauncy-pro) is domain-locked to the client’s Adobe account; it may not load on localhost/new domains. The redesign does not depend on it.
+4. Adobe Fonts kit `dci3fwy` (chauncy-pro) is domain-locked to the client’s Adobe account; the redesign loads it for the Where We Are headline only (`src/lib/handFont.ts`), and falls back to its own display face if the kit does not load.
 5. Copy quirks flagged ⚠ above (“or worse. end”, “Chief’s Special”, “STORY !”) — meaning preserved; client to confirm final punctuation.
 6. Brief’s section list omitted the product section — **kept** per decision (all content preserved).

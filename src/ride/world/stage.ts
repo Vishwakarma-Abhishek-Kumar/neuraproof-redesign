@@ -5,7 +5,7 @@
  * the bottle, he reaches down the aisle beside it, lifts it clear of the
  * others, turns to the counter with it, tips it over the waiting glass, pours,
  * rights it and sets it down, then leans in to the guest: the one time he
- * turns to her. The guest holds the menu in both hands and opens it, and
+ * turns to her. The guest reads the menu on a tablet held in both hands, and
  * later leans in to take her drink and sits back with it.
  *
  * The bottle's path is written in the world, so it is the same whether or not
@@ -18,7 +18,7 @@ import { GRIP, MOUTH } from "./bottle";
 import { look, type Cast, type Person } from "./cast";
 import { FIST, blendShape, gripRotation, lean, reach, type Hand, type Pose, type Shape } from "./ik";
 import { GRAVITY, POUR_SPEED, fallTime } from "./pour";
-import { menuLeftAngle } from "./room";
+import { TABLET } from "./room";
 
 const UP = new Vector3(0, 1, 0);
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -148,26 +148,19 @@ export const FIT = {
   /** Round the glass's bowl, 9.2 cm across (its stem is too short for a whole hand). */
   bowl: { fingers: [1.8, 1.2, 0.6], thumb: [-0.6, 0, 0], swing: -1.2 } as Shape,
   /**
-   * Behind a page of the open menu, right hand and left: the fingers straight up its back
-   * (bent back a little at the middle joint, so their tips do not curl through it), the thumb
-   * over its edge and 2 cm onto the page. The left page lies at an angle, so its thumb bends differently.
+   * Behind the tablet, right hand and left: the fingers straight up its back (bent back a little
+   * at the middle joint, so their tips do not curl through it), the thumb over its edge onto the glass.
    */
-  page: { fingers: MENU_FINGERS, thumb: [-0.5, 0.9, 0.2], swing: -0.7 } as Shape,
-  pageL: { fingers: MENU_FINGERS, thumb: [0.5, 0.9, 0.2], swing: -0.6 } as Shape,
-  /** The same on the closed menu, the thumbs on its cover (which stands a few millimetres proud of the pages). */
-  cover: { fingers: MENU_FINGERS, thumb: [-0.7, 0.6, 0.2], swing: -0.6 } as Shape,
-  coverL: { fingers: MENU_FINGERS, thumb: [0.1, 0.9, 0.2], swing: -0.7 } as Shape,
-  /** The thumb drawn back off the menu, out past its edge, while the cover swings by. */
-  pageOff: { fingers: MENU_FINGERS, thumb: [-0.4, 0.3, 0.2], swing: 0 } as Shape,
-  /** Her palm on a page, in its own space: across from the spine (just past the open edge, or just past the spine, so the edge sits in the crook of her thumb), and down from its middle. */
-  pageX: 0.245,
-  spineX: -0.005,
+  tabletR: { fingers: MENU_FINGERS, thumb: [-0.7, 0.6, 0.2], swing: -0.6 } as Shape,
+  tabletL: { fingers: MENU_FINGERS, thumb: [0.1, 0.9, 0.2], swing: -0.7 } as Shape,
+  /** Her palms on the tablet, in its own space: this far out past its edges (so each sits in the crook of a thumb), and down from its middle. */
+  edge: 0.005,
   pageY: -0.075,
-  /** The palm's skin this far behind a page. */
+  /** The palm's skin this far behind it. */
   pageGap: 0.0065,
-  /** How far the fingers lean in from straight up the page (as a slope): enough to keep her wrist outside its edge. */
+  /** How far the fingers lean in from straight up it (as a slope): enough to keep her wrist outside its edge. */
   pageInward: 0.35,
-  /** Her hand rolled this far (radians) about its fingers, the heel of the hand off the page. */
+  /** Her hand rolled this far (radians) about its fingers, the heel of the hand off its back. */
   pageRoll: 0.25,
   /** Her palm on the glass: this high up it (glass space), this far out from its middle, and back along her fingers. */
   bowlY: 0.17,
@@ -202,19 +195,16 @@ function mix(a: Pose, b: Pose, t: number): Pose {
 }
 
 /**
- * A hand holding a page of the menu from behind: the palm at (x, y, z) in the
- * page's own space, the fingers up the page and a little in from its edge
- * (`inward`, the page's +x or -x), the thumb round onto the side she reads
- * (`face`, the page's +z or -z).
+ * A hand holding the tablet from behind: the palm at (x, y, z) in the tablet's
+ * own space, the fingers up its back and a little in from its edge (`inward`,
+ * its +x or -x), the thumb round onto the screen (+z).
  */
 const pageQ = new Quaternion();
-/** The menu's left half as it will lie once open. */
-const leftOpen = new Object3D();
-function onPage(h: Hand, page: Object3D, x: number, y: number, z: number, face: 1 | -1, inward: 1 | -1, pole: Vector3, shape: Shape): Pose {
+function onPage(h: Hand, page: Object3D, x: number, y: number, z: number, inward: 1 | -1, pole: Vector3, shape: Shape): Pose {
   page.getWorldQuaternion(pageQ);
-  const N = new Vector3(0, 0, face).applyQuaternion(pageQ);
+  const N = new Vector3(0, 0, 1).applyQuaternion(pageQ);
   const F = new Vector3(FIT.pageInward * inward, 1, 0).normalize().applyQuaternion(pageQ);
-  N.applyAxisAngle(F, FIT.pageRoll * inward * face);
+  N.applyAxisAngle(F, FIT.pageRoll * inward);
   const A = new Vector3().crossVectors(N, F).multiplyScalar(h.s);
   return { palm: new Vector3(x, y, z).applyMatrix4(page.matrixWorld), rotation: gripRotation(h, N, A), pole: pole.clone(), grip: 1, shape, weight: 1 };
 }
@@ -277,7 +267,7 @@ function stageBartender(p: Person, s: number, time: number, bottle: { palm: Vect
 }
 
 /** The guest, second by second. */
-function stageGuest(p: Person, s: number, menu: { group: Object3D; left: Object3D; open: number; away: boolean }, glassAt: Vector3, bartenderHead: Vector3 | null) {
+function stageGuest(p: Person, s: number, menu: { group: Object3D; away: boolean }, glassAt: Vector3, bartenderHead: Vector3 | null) {
   const h = p.hands!;
   p.root.updateMatrixWorld(true);
   const fwd = new Vector3(0, 0, -1);
@@ -293,30 +283,11 @@ function stageGuest(p: Person, s: number, menu: { group: Object3D; left: Object3
   const poleL = shoulderL.clone().add(new Vector3(-0.45, -1, 0.35));
 
   if (!menu.away) {
-    // Both hands behind the menu, thumbs over its edges. The right holds the right-hand edge throughout.
-    const open = menu.open;
+    // Both hands behind the tablet, a thumb over each edge.
     menu.group.updateMatrixWorld(true);
-    // The thumbs come off the cover just before it swings open, and settle on the pages once it has gone by.
-    const lift = ease(clamp01((s - BEATS.menuOpen[0] + 0.35) / 0.4)) * (1 - ease(clamp01((open - 0.55) / 0.3)));
-    // (While the thumb is fully lifted, its resting shape changes from the cover's to the page's.)
-    const rest = open < 0.3 ? FIT.cover : FIT.page;
-    reach(h.R, onPage(h.R, menu.group, FIT.pageX, FIT.pageY, -0.001 - FIT.pageGap, 1, -1, poleR, blendShape(rest, FIT.pageOff, lift)));
-    // The left holds the spine while it is closed. As the cover swings open, it goes round behind the spine to where the
-    // cover will come to rest, on a path the cover never sweeps, and takes it there: the thumb comes over once it has landed.
-    const liftL = ease(clamp01((s - BEATS.menuOpen[0] + 0.35) / 0.4)) * (1 - ease(clamp01((open - 0.97) / 0.03)));
-    // (As her thumb comes off, the heel of her hand comes back off the spine too, out of the cover's way.)
-    const closedL = onPage(h.L, menu.group, FIT.spineX - 0.02 * liftL, FIT.pageY, -0.001 - FIT.pageGap, 1, 1, poleL, FIT.coverL);
-    const e = ease(clamp01((open - 0.3) / 0.65));
-    let l = closedL;
-    if (e > 0) {
-      leftOpen.matrix.makeRotationY(menuLeftAngle(1)).premultiply(menu.group.matrixWorld);
-      leftOpen.matrix.decompose(leftOpen.position, leftOpen.quaternion, leftOpen.scale);
-      leftOpen.updateMatrixWorld(true);
-      const openL = onPage(h.L, leftOpen, FIT.pageX, FIT.pageY, 0.0025 + FIT.pageGap, -1, -1, poleL, FIT.pageL);
-      l = mix(closedL, openL, e);
-      l.palm.add(new Vector3(0, 0, -0.07 * Math.sin(Math.PI * e)).applyQuaternion(menu.group.getWorldQuaternion(new Quaternion())));
-    }
-    reach(h.L, { ...l, shape: blendShape(e < 0.5 ? FIT.coverL : FIT.pageL, FIT.pageOff, liftL) });
+    const back = -TABLET.d / 2 - FIT.pageGap;
+    reach(h.R, onPage(h.R, menu.group, TABLET.w + FIT.edge, FIT.pageY, back, -1, poleR, FIT.tabletR));
+    reach(h.L, onPage(h.L, menu.group, -FIT.edge, FIT.pageY, back, 1, poleL, FIT.tabletL));
   } else if (take > 0) {
     // Her right hand round the bowl the way you would shake a hand: the fingers in line with her forearm, so the wrist stays straight.
     const bowl = new Vector3(0, FIT.bowlY, 0).add(glassAt);
@@ -337,7 +308,7 @@ function stageGuest(p: Person, s: number, menu: { group: Object3D; left: Object3
 }
 
 /** Poses the guest and the bartender for second `s` (after their recorded movement). */
-export function stagePeople(cast: Cast, s: number, time: number, o: { bottle: { palm: Vector3; rotation: Quaternion }; glassAt: Vector3; menu: { group: Group; left: Object3D; open: number; away: boolean } }) {
+export function stagePeople(cast: Cast, s: number, time: number, o: { bottle: { palm: Vector3; rotation: Quaternion }; glassAt: Vector3; menu: { group: Group; away: boolean } }) {
   const guestHead = cast.guest.head.getWorldPosition(new Vector3());
   stageBartender(cast.bartender, s, time, o.bottle, guestHead, o.glassAt);
   const bh = cast.bartender.head.getWorldPosition(new Vector3());

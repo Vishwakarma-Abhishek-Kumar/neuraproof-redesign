@@ -4,6 +4,9 @@ import { PRODUCT } from "../../content/site";
 import { EASE_SILK } from "../../lib/motion";
 import { PhoneMockup } from "./AppUI";
 
+/** Pixels between the phone and its labels. */
+const REACH = 52;
+
 type Side = "left" | "right" | "bottom";
 const SIDE: Record<string, Side> = { name: "left", taste: "left", ribbon: "right", drink: "right", price: "right", spirit: "bottom" };
 // Nudge labels slightly off their targets (as on the original flyer) so lines read as leaders.
@@ -13,7 +16,7 @@ type Point = { target: string; label: string; n: number; side: Side; lx: number;
 
 /**
  * The phone with six annotated features, like the notes on a menu proof. On
- * desktop each label is joined to its feature by a leader line that draws in.
+ * wide screens each label is joined to its feature by a leader line that draws in.
  * On small screens the phone carries numbered markers and the labels become a
  * numbered list (which assistive tech always gets).
  */
@@ -26,7 +29,7 @@ export function CalloutStage() {
     const el = stage.current;
     if (!el) return;
     const measure = () => {
-      if (window.innerWidth < 1024) return setPoints([]);
+      if (window.innerWidth < 1280) return setPoints([]);
       const s = el.getBoundingClientRect();
       const phone = el.querySelector("figure")?.getBoundingClientRect();
       if (!phone) return;
@@ -39,7 +42,8 @@ export function CalloutStage() {
         const anchors: Record<string, [number, number]> = {
           name: [r.l - 6, r.t + r.h * 0.5],
           taste: [r.l - 2, r.t + r.h * 0.35],
-          ribbon: [r.l + r.w * 0.48, r.t + r.h * 0.55],
+          // On its outer edge, clear of its words
+          ribbon: [r.l + r.w * 0.5 + 11, r.t + r.h * 0.5 - 11],
           drink: [p.l + p.w * 0.62, p.t + p.h * 0.6],
           price: [r.r + 8, r.t + r.h * 0.5],
           spirit: [r.l + r.w * 0.4, r.b + 6],
@@ -47,7 +51,7 @@ export function CalloutStage() {
         const [tx, ty] = anchors[c.target];
         const side = SIDE[c.target];
         if (side === "bottom") return [{ ...c, n: i + 1, side, tx, ty, lx: tx + 90, ly: p.b + 58 }];
-        const lx = side === "left" ? p.l - 92 : p.r + 92;
+        const lx = side === "left" ? p.l - REACH : p.r + REACH;
         return [{ ...c, n: i + 1, side, tx, ty, lx, ly: ty + (NUDGE[c.target] ?? 0) }];
       });
       setBox({ w: s.width, h: s.height });
@@ -72,8 +76,8 @@ export function CalloutStage() {
   };
 
   return (
-    <div className="mt-8 md:mt-14 lg:mt-20">
-      <div ref={stage} className="relative mx-auto max-w-5xl py-4 md:py-10 lg:pb-28 lg:pt-14">
+    <div id="how-it-works">
+      <div ref={stage} className="relative xl:pb-24">
         <PhoneMockup />
         {points.length > 0 && (
           <>
@@ -110,8 +114,8 @@ export function CalloutStage() {
               <motion.span
                 key={pt.target}
                 aria-hidden="true"
-                className={`absolute z-20 max-w-[11rem] text-[1.0625rem] font-[600] leading-snug text-bone ${
-                  pt.side === "left" ? "-translate-x-full -translate-y-1/2 text-right" : pt.side === "right" ? "-translate-y-1/2" : "-translate-y-1/2 whitespace-nowrap"
+                className={`absolute z-20 max-w-[8.5rem] text-[0.96875rem] 2xl:max-w-[10rem] 2xl:text-[1.0625rem] font-[600] leading-snug text-bone ${
+                  pt.side === "left" ? "-translate-x-full -translate-y-1/2 text-right" : pt.side === "right" ? "-translate-y-1/2" : "-translate-y-1/2 max-w-none whitespace-nowrap 2xl:max-w-none"
                 }`}
                 style={{ left: pt.lx, top: pt.ly }}
                 initial={{ opacity: 0 }}
@@ -128,7 +132,7 @@ export function CalloutStage() {
       </div>
 
       {/* Accessible list (always present for assistive tech; visible on small screens) */}
-      <ol className="mx-auto mt-8 grid max-w-md gap-x-6 gap-y-3 sm:grid-cols-2 md:mt-10 lg:sr-only">
+      <ol className="mx-auto mt-8 grid max-w-md gap-x-6 gap-y-3 sm:grid-cols-2 md:mt-10 xl:sr-only">
         {PRODUCT.callouts.map((c, i) => (
           <li key={c.target} className="flex items-baseline gap-3 border-b border-line pb-3 font-[550]">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-gold text-[0.7rem] font-[750] text-ink">{i + 1}</span>

@@ -42,9 +42,6 @@ function useActiveSection() {
   return active;
 }
 
-/** The number a link carries in the menu (Contact has no scene of its own). */
-const numberOf = (scene: string) => scene || "06";
-
 /**
  * The navbar. Always on screen (it never hides on scroll: the ride moves the
  * page by itself) and quiet: transparent over the ride, with a soft fade behind
@@ -113,7 +110,8 @@ export function Navbar() {
           </ul>
 
           <div className="pointer-events-auto flex items-center gap-2">
-            <div className="hidden sm:block">
+            {/* Say Hello has its own button in the middle of the page: this one steps aside there. */}
+            <div className={`hidden transition-[opacity,visibility] duration-500 sm:block ${active === "contact" ? "invisible opacity-0" : ""}`}>
               <SayHelloButton variant="nav" />
             </div>
             <button
@@ -201,7 +199,7 @@ function MenuCard({
                         className="group flex items-baseline gap-3 py-3 md:gap-6 md:py-4"
                       >
                         <span aria-hidden="true" className="chapter order-3 w-7 shrink-0 justify-end text-[1rem] text-gold sm:order-none sm:w-10 sm:justify-start md:text-[1.1rem]">
-                          {numberOf(link.scene)}
+                          {link.scene}
                         </span>
                         <span
                           className={`font-display text-[clamp(2rem,6.4vw,4.4rem)] font-[800] uppercase leading-[0.98] transition-colors duration-300 ${

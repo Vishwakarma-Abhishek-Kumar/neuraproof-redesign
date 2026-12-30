@@ -6,7 +6,7 @@ import { FINAL_CTA } from "../content/site";
 import { useFinePointer } from "../hooks/useMediaQuery";
 
 type Variant = "nav" | "solid" | "giant";
-export type ButtonTone = "gold" | "bone";
+export type ButtonTone = "gold" | "bone" | "glass";
 
 const SIZE: Record<Variant, string> = {
   nav: "h-11 gap-2 pl-5 pr-1.5 text-[0.9375rem]",
@@ -21,6 +21,7 @@ const CHIP: Record<Variant, string> = {
 const TONE: Record<ButtonTone, string> = {
   gold: "bg-gold text-ink",
   bone: "bg-bone text-ink",
+  glass: "bg-void/45 text-bone ring-1 ring-inset ring-bone/30 backdrop-blur-md",
 };
 
 /**
@@ -28,7 +29,7 @@ const TONE: Record<ButtonTone, string> = {
  * across it like bar light across a brass rail, and the arrow nudges toward you.
  * The giant version also leans gently toward the pointer.
  */
-export function SayHelloButton({ variant = "solid", tone = "gold", className = "" }: { variant?: Variant; tone?: ButtonTone; className?: string }) {
+export function SayHelloButton({ variant = "solid", tone = "gold", label = FINAL_CTA.action, className = "" }: { variant?: Variant; tone?: ButtonTone; label?: string; className?: string }) {
   const { open } = useContact();
   const reduce = useReducedMotion();
   const fine = useFinePointer();
@@ -65,7 +66,7 @@ export function SayHelloButton({ variant = "solid", tone = "gold", className = "
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 -left-1/2 -z-10 w-1/3 -skew-x-[24deg] bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-0 transition-[transform,opacity] duration-[900ms] ease-[var(--ease-silk)] group-hover:translate-x-[420%] group-hover:opacity-100 group-focus-visible:translate-x-[420%] group-focus-visible:opacity-100 motion-reduce:hidden"
       />
-      <span className="relative whitespace-nowrap">{FINAL_CTA.action}</span>
+      <span className="relative whitespace-nowrap">{label}</span>
       <span
         aria-hidden="true"
         className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-ink text-gold ${CHIP[variant]}`}

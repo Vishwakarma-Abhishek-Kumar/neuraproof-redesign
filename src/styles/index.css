@@ -21,6 +21,8 @@
 
   --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
   --font-display: "Big Shoulders Display Variable", "Big Shoulders Display", "Arial Narrow", sans-serif;
+  /* Adobe Fonts, loaded by lib/handFont.ts */
+  --font-hand: "chauncy-pro", "Big Shoulders Display Variable", "Arial Narrow", sans-serif;
 
   --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-freeze: cubic-bezier(0.65, 0, 0.35, 1);
@@ -28,6 +30,9 @@
 
   --breakpoint-3xl: 112rem;
 }
+
+/* Wide enough, and wider than tall: room for words beside a picture. */
+@custom-variant spread (@media (min-width: 64rem) and (min-aspect-ratio: 6/5));
 
 /* ─── Base ──────────────────────────────────────────────────────────────── */
 @layer base {
@@ -162,6 +167,26 @@
   background-repeat: repeat-x;
   background-position: left center;
   opacity: 0.55;
+}
+
+/* A raised card. Opaque, so the ice cube passes behind it whole. */
+@utility panel {
+  border-radius: 1.75rem;
+  border: 1.5px solid var(--color-line);
+  background: linear-gradient(180deg, rgb(239 232 221 / 0.045), transparent 55%) var(--color-void-2);
+}
+/* The gold line icon on a card, in its own small tile. */
+@utility icon-tile {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 1.1rem;
+  border: 1px solid rgb(242 192 96 / 0.28);
+  background: rgb(242 192 96 / 0.07);
+  color: var(--color-gold);
 }
 
 /* ─── Small print ──────────────────────────────────────────────────────── */

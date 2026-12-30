@@ -103,9 +103,9 @@ export function buildWorld({ lite }: { lite: boolean }) {
     const outside = s < 11 || s > 72;
     street.update({ time, doorOpen: easeInOut(beat(s, BEATS.doorOpen)), lastCall: beat(s, BEATS.lastCall), visible: outside });
 
-    const menuOpen = easeInOut(beat(s, BEATS.menuOpen));
+    const screenOn = easeInOut(beat(s, BEATS.screenOn));
     const menuAway = s > 31;
-    room.update({ room: l.room, menuOpen, menuAway, visible: true });
+    room.update({ room: l.room, screenOn, menuAway, visible: true });
 
     // The bottle, the glass and the pour.
     const b = placeBottle(s, city.chosen);
@@ -123,7 +123,7 @@ export function buildWorld({ lite }: { lite: boolean }) {
     // The people: their own movement, then hands and eyes posed to the moment.
     if (cast) {
       moveCast(cast, dt, camera);
-      stagePeople(cast, s, time, { bottle: held, glassAt, menu: { group: room.menu.group, left: room.menu.left, open: menuOpen, away: menuAway } });
+      stagePeople(cast, s, time, { bottle: held, glassAt, menu: { group: room.menu, away: menuAway } });
     }
 
     const lost = beat(s, [31, 32.5]) * (1 - beat(s, [40.9, 42.5]));

@@ -1,6 +1,7 @@
 /**
- * All site copy lives here, verbatim from the current neuraproof.ai
- * (see docs/content-inventory.md). Components only arrange it.
+ * All site copy lives here, verbatim from the current neuraproof.ai, except
+ * Our Story, Where Things Break, What Your Bar Gains, Fits Your Room, Where We Are and Say Hello, whose copy is newer
+ * (see docs/content-inventory.md, 5.2, 5.4 and 5.5). Components only arrange it.
  * Do not add claims, numbers, features or testimonials that are not in the inventory.
  */
 
@@ -16,19 +17,20 @@ export type SectionId =
   | "hero"
   | "our-story"
   | "where-things-break"
-  | "what-we-are-making"
   | "the-product"
+  | "how-it-works"
+  | "your-room"
   | "where-we-are"
   | "contact";
 
-/** Navigation — the live site's links, plus "The Product" (its "See the Product" pill). `scene` is the reel's scene number. */
+/** Navigation. `scene` is the reel's scene number. */
 export const NAV_LINKS: { id: SectionId; label: string; scene: string; note: string }[] = [
   { id: "our-story", label: "Our Story", scene: "01", note: "We love bars." },
-  { id: "where-things-break", label: "Where Things Break", scene: "02", note: "That is a missed moment." },
-  { id: "what-we-are-making", label: "What We’re Making", scene: "03", note: "Not robotic." },
-  { id: "the-product", label: "The Product", scene: "04", note: "Explore · Guide · Clarify" },
+  { id: "where-things-break", label: "Where Things Break", scene: "02", note: "Then the guest opens the menu." },
+  { id: "the-product", label: "What Your Bar Gains", scene: "03", note: "Less guessing. More confidence." },
+  { id: "your-room", label: "Fits Your Room", scene: "04", note: "Your room. Your rules." },
   { id: "where-we-are", label: "Where We Are", scene: "05", note: "Niles, California" },
-  { id: "contact", label: "Contact", scene: "", note: EMAIL },
+  { id: "contact", label: "Contact", scene: "06", note: EMAIL },
 ];
 
 export const HERO = {
@@ -40,7 +42,7 @@ export const HERO = {
   badge: "We help bars tell their story",
 };
 
-/** The live marquee strip, in order. */
+/** The scrolling strip under Our Story, in order. */
 export const PHILOSOPHY = [
   "Real bars.",
   "Real people.",
@@ -50,27 +52,54 @@ export const PHILOSOPHY = [
   "More discovery.",
   "Better choices.",
   "Less confusion.",
-  "The analog world, elevated.",
-  "We help Bars tell their story.",
 ];
 
 export const STORY = {
   title: "Our Story",
+  brandLine: "We help bars tell their story.",
+  headline: ["The menu that", "answers back."],
+  hook: "Guests ask. Your menu knows.",
+  body: "NeuraProof guides every guest to a drink they’ll love, even when your bartender is three deep.",
+  howCta: "See how it works",
+  helloCta: "Say hello",
+  /** Spoken in the film (see ride/script), not in the section. */
   opening: "We love bars. Not just cocktails. Not just food.",
   openingAccent: "Bars!",
   places: "The places where people meet, talk, laugh, stay too long, and remember the night later.",
-  analog: [
-    "We like the analog world. We like real people, real service, real conversations.",
-    "We are not trying to replace that with screens.",
-    "But we also know software can help when it stays in its lane.",
-  ],
-  building: "That is what we are building.",
-  bridge: "A better bridge between the guest and the drink.",
 };
 
-/** Where Things Break — each entry is one beat of the scroll story. */
 export const PROBLEM = {
   title: "Where Things Break",
+  headline: ["Bars have never been better.", "Then the guest opens the menu."],
+  intro:
+    "Beautiful rooms. Serious cocktail programs. Months of R&D behind every drink. And the guest orders the usual, because it’s the one thing they recognize.",
+  photo: {
+    src: "https://images.unsplash.com/photo-1551024709-8f23befc6f87",
+    alt: "Three cocktails in a row on a wooden bar, garnished with cherry, mint, lime and dragon fruit.",
+  },
+  gaps: [
+    {
+      key: "time",
+      title: "The time gap",
+      text: "A guest stays two hours and gets a few minutes with your bartender. The rest of the time, your bartender is shaking, pouring and closing tabs. The guest has a question, sees how busy it is and doesn’t ask. So the drink you’re proudest of never gets explained, and never gets ordered.",
+      proof: [
+        "Those minutes with your bartender matter:",
+        "63%",
+        "of consumers who already know what they want say a bartender’s recommendation can change their mind.",
+      ],
+    },
+    {
+      key: "menu",
+      title: "The menu gap",
+      text: "Paper can tell your story. It can’t tell it to each guest. A PDF is the same page on a smaller screen, and a website can’t say what’s like a Negroni, but lighter. Keep your printed menu. Give guests something it can’t do.",
+    },
+    {
+      key: "money",
+      title: "The money gap",
+      text: "Your menu doesn’t know which keg needs to move, which bottle is already open or what you’re featuring this week. So it sells everything the same way, every night.",
+    },
+  ],
+  /** Spoken in the film (see ride/script), not in the section. */
   beats: [
     { text: "Bars have never been better.", emphasis: true },
     { text: "Beautiful rooms. Serious cocktail programs. Great food. Thoughtful service. Months of R&D behind every drink." },
@@ -82,30 +111,91 @@ export const PROBLEM = {
   ],
 };
 
-export const MAKING = {
-  title: "What We’re Making",
-  intro: "We are building a better way for guests to find the right drink.",
-  personal: "The experience should still feel personal.",
-  personalAccent: "Not robotic.",
-  audiences: [
-    { key: "guests", who: "Guests", line: "It means less guessing and more confidence." },
-    {
-      key: "staff",
-      who: "Staff",
-      line: "It means less time decoding the menu from scratch, and more time guiding the conversation.",
-    },
-    { key: "bars", who: "Bars", line: "It means more of the program gets seen, understood, and ordered." },
-    { key: "brands", who: "Brands", line: "It creates a clearer path from awareness to actual trial." },
-  ],
+/** What Your Bar Gains: the product, told as what it does for guests, then for the bar. */
+export const GAINS = {
+  title: "What Your Bar Gains",
+  discover: {
+    headline: ["Help guests discover", "what to order"],
+    hook: "Less guessing. More confidence.",
+    text: "Guests see what’s in a drink, what makes it different and why it might be for them.",
+  },
+  waysTitle: ["Three ways to find", "the right drink"],
+  chatbot: ["A general chatbot knows whisky.", "Ask knows which whiskies you’re pouring tonight."],
+  guestProof: { figure: "81%", text: "of diners who had knowingly used AI at a restaurant rated it positively." },
+  team: {
+    headline: ["A menu that works", "as hard as your team"],
+    text: "Your bartenders make the drinks and the memories. NeuraProof handles the questions they don’t have time for.",
+    benefits: [
+      {
+        icon: "conversations",
+        title: "Better conversations",
+        line: "Guests arrive at the bar knowing what interests them, so your team can skip the basics and talk craft.",
+      },
+      {
+        icon: "library",
+        title: "A library that’s ready",
+        line: "Wine, beer, whisky and spirits come with images and descriptions. Send us your list and we’ll do the rest.",
+      },
+      {
+        icon: "overnight",
+        title: "Learns overnight",
+        line: "If Ask doesn’t know, it says so. Then it finds the answer overnight, ready for the next guest.",
+      },
+      {
+        icon: "current",
+        title: "Always current",
+        line: "Change items, prices and availability instantly. Build a menu for one event or one season.",
+      },
+      {
+        icon: "promotion",
+        title: "Promotion Manager",
+        line: "Choose the drinks and the dates. Your feature moves up the menu, then steps back when it’s over.",
+      },
+      {
+        icon: "yield",
+        title: "Yield Manager",
+        line: "Give priority to the keg or bottle that’s already open, while it’s at its best.",
+      },
+    ],
+  },
+  barProof: { figure: "58%", text: "of consumers are likely to pay extra for a better-quality drink." },
+  example: {
+    label: "Example",
+    text: "Say you serve 100 guests a night. If 1 in 10 chooses a drink that costs $4 more, that’s about",
+    figure: "$14,600 a year",
+    after: "in added sales.",
+  },
 } as const;
 
+export const ROOM = {
+  title: "Fits Your Room",
+  headline: ["Your room.", "Your rules."],
+  intro: "NeuraProof stays in the background until a guest wants it.",
+  devices: {
+    title: "On their phone, your tablet or a kiosk",
+    text: "Let guests use their own phone. For a more polished touch, hand them a dedicated tablet or set a kiosk where they wait.",
+  },
+  venues: {
+    title: "At home in serious bars",
+    items: [
+      { name: "Hotel bars", line: "a confident first order for guests who’ve just arrived." },
+      { name: "High-end bars", line: "a deep list, explored instead of skimmed." },
+      { name: "Private and corporate events", line: "a menu made for one night." },
+    ],
+    kiosk: "Run a bottle shop or duty-free store?",
+    kioskAsk: "Ask about our kiosk.",
+  },
+  integrations: {
+    title: "Works with what you have",
+    text: "Integrations are planned for Oracle MICROS Simphony, Toast and Shiji Infrasys, so guests can go from discovering a drink to ordering it.",
+    payments: "Payments stay with you.",
+  },
+} as const;
+
+/** The callouts and the three ways are shared by the film and What Your Bar Gains; the rest is spoken in the film only. */
 export const PRODUCT = {
-  brand: "NeuraProof",
-  tagline: "We help bars tell their story.",
-  pillars: ["Explore", "Guide", "Clarify"],
   title: "Help Guests Discover",
   titleAccent: "What to Order.",
-  lede: "NeuraProof helps guests explore the menu, understand what’s in a drink, and get guided recommendations—while supporting your bar’s hospitality and showcasing your craft.",
   callouts: [
     { target: "name", label: "Clear drink descriptor" },
     { target: "taste", label: "Taste cues at a glance" },
@@ -115,64 +205,33 @@ export const PRODUCT = {
     { target: "spirit", label: "Spirit / category clarity" },
   ],
   values: [
+    { title: "Guide Guests to Drinks They’ll Enjoy" },
     {
-      icon: "guests",
-      title: "Guide Guests to Drinks They’ll Enjoy",
-      line: "Personalized recommendations create confident choices and a better guest experience.",
-    },
-    {
-      icon: "craft",
-      title: "Showcase Your Craft and Menu Story",
-      line: "Highlight your ingredients, techniques, and signature drinks with rich, engaging content.",
-    },
-    {
-      icon: "hospitality",
       title: "Support Hospitality, Not Replace It",
       line: "Give guests the knowledge to start better conversations with your bartenders.",
     },
   ],
-  ways: {
-    title: "Three Ways to Discover",
-    titleAccent: "A Better Drink Experience.",
-    lede: "Give every guest a path to find the right drink—whether they want to browse, refine by preference, or just ask.",
-    items: [
-      {
-        key: "explore",
-        title: "Explore",
-        sub: "Browse the menu",
-        line: "A visual, intuitive way to explore your full menu—from cocktails to whiskey, spirits, wine, and food.",
-      },
-      {
-        key: "tune",
-        title: "Tune",
-        sub: "Refine by taste and style",
-        line: "Narrow choices by style, origin, flavor profile, and more—perfect for both curious guests and seasoned enthusiasts.",
-      },
-      {
-        key: "ask",
-        title: "Ask",
-        sub: "Use natural language",
-        line: "Guests can simply describe what they’re in the mood for and get tailored recommendations in their own words.",
-      },
-    ],
-  },
-  deeper: {
-    title: "Go Deeper Into Every Drink.",
-    lede: "Rich details and ingredient insights turn an interesting menu into an engaging story.",
-  },
-  operate: {
-    title: "Built for the Way Bars Operate.",
-    lede: "Keep your menu fresh, flexible, and in sync with your service.",
-    items: [
-      { icon: "updates", title: "Real-Time Updates", line: "Change items, pricing, and availability instantly." },
-      { icon: "menus", title: "Custom Menus", line: "Create tailored menus for events, tastings, or seasonal offerings." },
-      {
-        icon: "highlight",
-        title: "Highlight Items",
-        line: "Feature specials, signature drinks, or selected items to drive discovery.",
-      },
-    ],
-  },
+  ways: [
+    {
+      key: "explore",
+      title: "Explore",
+      sub: "Browse the menu",
+      line: "Every drink shows what sets it apart in a few plain words, plus its ingredients, its taste and what to pair it with.",
+    },
+    {
+      key: "tune",
+      title: "Tune",
+      sub: "Put their taste first",
+      line: "Guests pick a style, region or flavor, and the best matches move to the top.",
+    },
+    {
+      key: "ask",
+      title: "Ask",
+      sub: "Get a real answer",
+      line: "What is Macallan, and how is it made? Who’s the chef? What goes with the short rib? Ask knows hundreds of topics, and it knows your bar: your signatures, your ingredients, your people.",
+    },
+  ],
+  deeperTitle: "Go Deeper Into Every Drink.",
   signoff: "neuraproof.ai",
 } as const;
 
@@ -182,7 +241,7 @@ export const DEMO = {
   category: "Cocktail",
   tab: "The Classics",
   chips: ["Bright & coastal", "Rich & spirit forward", "Tropical & exotic"],
-  ribbon: "Chief’s Special",
+  ribbon: "Bartender’s Special",
   name: "Apple Bottom Beets",
   description: "Smoky beet citrus spritz",
   tasteCues: ["Sweet", "Herbal"],
@@ -231,14 +290,30 @@ export const DEMO = {
 
 export const LOCATION = {
   title: "Where We Are",
-  origin: { before: "We’re from ", place: "Niles", after: ", a small town in California where Charlie Chaplin once lived." },
-  early: "We are early, but moving fast.",
-  journey: "We have been traveling, listening, testing, and learning from people who care deeply about craft and hospitality.",
-  journeySteps: ["Traveling", "Listening", "Testing", "Learning"],
-  launching: "We are launching with a small group of world-class bars around the world.",
-  people: "We want to work with people who care about the guest experience and care about the craft.",
+  headline: ["Niles made silent movies.", "We’re making menus talk."],
+  origin: "We’re from Niles, a small town in California where Charlie Chaplin once lived.",
+  love: "We love bars. The places where people meet, talk, laugh, stay too long and remember the night later. We like real people and real service, and we think software should stay in its lane.",
+  early: "We’re early, but moving fast. We’ve been traveling, listening, testing and learning from people who care deeply about craft.",
+  launching: "Now we’re launching with a small group of world-class bars.",
+  /** Under the headline, in black and white. */
+  photo: {
+    src: "/images/niles-1280.webp",
+    srcSet: "/images/niles-800.webp 800w, /images/niles-1280.webp 1280w",
+    alt: "The Niles Town sign, with the old railway station, a palm tree and the hills behind it",
+    width: 1280,
+    height: 934,
+  },
 };
 
+export const HELLO = {
+  title: "Say Hello",
+  headline: ["Ready for a menu", "that answers back?"],
+  proof: { before: "Your guests already ask AI where to go: ", stat: "22%", after: " of US consumers have used it to help choose a restaurant. Give them something worth asking when they arrive." },
+  start: "Start with one bar and one menu. Send us yours, and we’ll show you what it can do.",
+  action: "Say hello",
+};
+
+/** The film's last sign, and the wording of the Say Hello buttons. */
 export const FINAL_CTA = {
   lines: ["Are you ready", "to tell your"],
   accent: "STORY?",
@@ -246,7 +321,6 @@ export const FINAL_CTA = {
 };
 
 export const CONTACT = {
-  heading: "Say hello. Cheers.",
   modalTitle: "Say Hello",
   modalSub: "Tell us about your bar. We’d love to connect.",
   fields: {

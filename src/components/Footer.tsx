@@ -1,40 +1,22 @@
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { COMPANY, CONTACT, EMAIL, NAV_LINKS, PRODUCT } from "../content/site";
-import { EASE_SILK, VIEWPORT, fadeUp, staggerParent } from "../lib/motion";
-import { Rise } from "./AnimatedText";
+import { COMPANY, NAV_LINKS, PRODUCT, STORY } from "../content/site";
+import { fadeUp, staggerParent } from "../lib/motion";
 import { BottleMark } from "./Chapter";
 import { Logo } from "./Logo";
-import { SayHelloButton } from "./SayHelloButton";
 import { goTo } from "./Navbar";
 
-/** The back page of the menu: the sign-off, an index of the chapters with leaders, and the wordmark in a gold outline. */
+/** The back page of the menu: an index of the chapters with leaders, and the wordmark in a gold outline. */
 export function Footer() {
   const reduce = useReducedMotion();
   const year = new Date().getFullYear();
   return (
-    <footer id="contact" aria-labelledby="footer-title" className="relative isolate overflow-x-clip border-t border-gold/25 bg-void-2 pt-[clamp(3.5rem,9vw,8rem)] text-bone">
+    <footer className="relative isolate overflow-x-clip border-t border-gold/25 bg-void-2 pt-[clamp(3.5rem,9vw,8rem)] text-bone">
       <div className="container-page">
         <div className="grid gap-12 md:gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
             <Logo tone="gold" className="h-8 md:h-10" />
-            <Rise as="h2" id="footer-title" className="display-lg mt-8 md:mt-10" parts={[CONTACT.heading]} />
-            <motion.div
-              className="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8 md:mt-10"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT}
-              transition={{ duration: 0.9, ease: EASE_SILK, delay: 0.3 }}
-            >
-              <SayHelloButton variant="solid" />
-              <a
-                href={`mailto:${EMAIL}`}
-                className="group inline-flex items-center gap-1.5 text-lg font-[600] underline decoration-bone/25 decoration-1 underline-offset-[6px] transition-colors hover:text-gold hover:decoration-gold"
-              >
-                {EMAIL}
-                <ArrowUpRight aria-hidden="true" className="size-4 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" strokeWidth={2} />
-              </a>
-            </motion.div>
+            <p className="display-md mt-7 max-w-[11ch] md:mt-9">{STORY.brandLine}</p>
           </div>
 
           {/* The index: each chapter a line, a dotted leader out to its number */}
@@ -46,7 +28,7 @@ export function Footer() {
               whileInView="show"
               viewport={{ once: true, amount: 0.25 }}
             >
-              {NAV_LINKS.filter((l) => l.id !== "contact").map((l, i) => (
+              {NAV_LINKS.map((l, i) => (
                 <motion.li key={l.id} className="border-b border-line" variants={fadeUp} custom={i}>
                   <a
                     href={`#${l.id}`}

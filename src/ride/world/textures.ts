@@ -1,9 +1,10 @@
 /**
  * Every texture in the ride is painted here, on canvases, at load time: no
- * image files. Bottle labels, neon signs, brick, wood, the menu, distant
- * windows and the soft glows that stand in for light.
+ * image files (but for the drink on the tablet). Bottle labels, neon signs,
+ * brick, wood, distant windows and the soft glows that stand in for light.
  */
 import { CanvasTexture, ClampToEdgeWrapping, LinearMipmapLinearFilter, RepeatWrapping, SRGBColorSpace, type Texture } from "three";
+import { DEMO } from "../../content/site";
 
 const DISPLAY = '"Big Shoulders Display Variable", "Big Shoulders Display", "Arial Narrow", sans-serif';
 const SANS = '"Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif';
@@ -300,64 +301,155 @@ export function windowsTexture(seed = 11) {
   return texture(c, { repeat: true });
 }
 
-/* ── The menu: dense, small, hard to read ────────────────────────────── */
+/* ── The menu: the NeuraProof app, on the guest's tablet ─────────────── */
 
-/** A page of the menu: the cocktails on the right (page 0), the spirits on the left (page 1). */
-export function menuTexture(page: 0 | 1 = 0) {
-  const W = 512;
-  const H = 720;
-  const { c, ctx } = canvas(W, H);
-  const r = rng(page ? 37 : 21);
-  ctx.fillStyle = "#efe6d2";
-  ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "#2a1b12";
-  ctx.textAlign = "center";
-  ctx.font = `800 ${page ? 36 : 44}px ${DISPLAY}`;
-  ctx.fillText(page ? "BY THE GLASS" : "THE NIGHT SHELF", W / 2, 62);
-  ctx.font = `italic 18px ${SERIF}`;
-  ctx.fillText(page ? "agave · whisky · rum · amari" : "cocktails · spirits · small plates", W / 2, 90);
-  ctx.textAlign = "left";
-  const words = ["amaro", "shrub", "orgeat", "falernum", "tincture", "fino", "oleo", "chartreuse", "verjus", "tepache", "pandan", "yuzu", "tonka", "smoked", "clarified", "fat-washed", "aquavit", "génépi", "sotol", "kombu"];
-  let y = 128;
-  while (y < H - 20) {
-    ctx.font = `700 15px ${SANS}`;
-    const name = words[Math.floor(r() * words.length)] + " " + words[Math.floor(r() * words.length)];
-    ctx.fillText(name.toUpperCase(), 32, y);
-    ctx.textAlign = "right";
-    ctx.fillText(String(14 + Math.floor(r() * 12)), W - 32, y);
+/** The app open on the demo drink, as in components/product/AppUI. Drawn at once; its photo comes in when it has loaded. */
+export function tabletTexture() {
+  const W = 480;
+  const H = 640;
+  const K = 2;
+  const { c, ctx } = canvas(W * K, H * K);
+  const t = texture(c);
+  t.anisotropy = 8;
+  const font = (weight: number, px: number) => (ctx.font = `${weight} ${px}px ${SANS}`);
+  const line = (d: string, x: number, y: number, size: number, color: string, width = 1.8) => {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(size / 24, size / 24);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = ctx.lineJoin = "round";
+    ctx.stroke(new Path2D(d));
+    ctx.restore();
+  };
+  const pill = (x: number, y: number, w: number, h: number, r: number) => {
+    ctx.beginPath();
+    ctx.roundRect(x, y, w, h, r);
+  };
+
+  function draw(photo?: HTMLImageElement) {
+    ctx.setTransform(K, 0, 0, K, 0, 0);
+    ctx.fillStyle = "#07090d";
+    ctx.fillRect(0, 0, W, H);
+    ctx.textBaseline = "middle";
     ctx.textAlign = "left";
-    ctx.font = `italic 12px ${SERIF}`;
-    let line = "";
-    for (let i = 0; i < 9; i++) line += words[Math.floor(r() * words.length)] + (i < 8 ? ", " : "");
-    ctx.fillText(line, 32, y + 16);
-    y += 40;
-  }
-  return texture(c);
-}
 
-/** The menu's cover: dark leather, the bar's name in gold. */
-export function menuCoverTexture() {
-  const W = 256;
-  const H = 360;
-  const { c, ctx } = canvas(W, H);
-  ctx.fillStyle = "#2b1810";
-  ctx.fillRect(0, 0, W, H);
-  const r = rng(5);
-  for (let i = 0; i < 900; i++) {
-    ctx.fillStyle = `rgba(${r() < 0.5 ? "0,0,0" : "255,220,180"},${0.03 + r() * 0.04})`;
-    ctx.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2);
+    // The bar: mark, name, menu.
+    line("M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z M8 10l4 5.5L16 10", 24, 18, 26, "#F2C060", 2);
+    line("M4 6h16 M4 12h16 M4 18h16", W - 50, 19, 26, "#E8ECF4");
+    ctx.fillStyle = "#E8ECF4";
+    ctx.textAlign = "center";
+    font(500, 19);
+    ctx.fillText(DEMO.appName, W / 2, 32);
+
+    // Category and tab.
+    ctx.textAlign = "left";
+    ctx.strokeStyle = "#2F6BFF";
+    ctx.lineWidth = 1.8;
+    pill(22, 60, 134, 42, 21);
+    ctx.stroke();
+    ctx.fillStyle = "#6E9BFF";
+    font(600, 18);
+    ctx.fillText(DEMO.category, 40, 82);
+    line("m6 9 6 6 6-6", 128, 74, 15, "#6E9BFF", 2.6);
+    ctx.fillStyle = "rgba(255,255,255,0.2)";
+    ctx.fillRect(172, 66, 1.5, 30);
+    ctx.fillStyle = "#6E9BFF";
+    font(500, 17);
+    ctx.fillText(DEMO.tab, 190, 79);
+    ctx.fillStyle = "#2F6BFF";
+    ctx.fillRect(190, 94, ctx.measureText(DEMO.tab).width, 2.4);
+
+    // Moods.
+    ctx.fillStyle = "rgba(255,255,255,0.15)";
+    ctx.fillRect(0, 114, W, 1);
+    font(500, 14.5);
+    let x = 22;
+    for (const chip of DEMO.chips) {
+      const w = ctx.measureText(chip).width + 24;
+      ctx.strokeStyle = "rgba(255,255,255,0.45)";
+      ctx.lineWidth = 1.2;
+      pill(x, 125, w, 31, 15.5);
+      ctx.stroke();
+      ctx.fillStyle = "#E8ECF4";
+      ctx.fillText(chip, x + 12, 141.5);
+      x += w + 8;
+    }
+
+    // Tune, Ask.
+    font(600, 18);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("Tune", 176, 181);
+    ctx.fillText("Ask", 287, 181);
+    ctx.fillStyle = "rgba(255,255,255,0.2)";
+    ctx.fillRect(238, 171, 1.5, 20);
+    line("M3 5h9 M17 5h4 M3 12h4 M12 12h9 M3 19h9 M17 19h4 M14.5 3v4 M9.5 10v4 M14.5 17v4", 148, 170, 20, "#3B6BFF", 2.2);
+    line("M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z M19 2v5 M16.5 4.5h5", 258, 170, 21, "#3B6BFF", 2);
+
+    // The drink.
+    const cx = 14;
+    const cy = 204;
+    const cw = W - 28;
+    const ch = H - cy - 14;
+    ctx.save();
+    pill(cx, cy, cw, ch, 24);
+    ctx.clip();
+    ctx.fillStyle = "#1c100c";
+    ctx.fillRect(cx, cy, cw, ch);
+    if (photo) {
+      const k = Math.max(cw / photo.naturalWidth, ch / photo.naturalHeight);
+      const w = photo.naturalWidth * k;
+      const h = photo.naturalHeight * k;
+      ctx.drawImage(photo, cx + (cw - w) / 2, cy + (ch - h) / 2, w, h);
+    }
+    const shade = ctx.createLinearGradient(0, cy, 0, cy + ch);
+    shade.addColorStop(0, "rgba(0,0,0,0.55)");
+    shade.addColorStop(0.28, "rgba(0,0,0,0)");
+    shade.addColorStop(0.7, "rgba(0,0,0,0)");
+    shade.addColorStop(1, "rgba(0,0,0,0.6)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(cx, cy, cw, ch);
+
+    // The ribbon, across the corner.
+    ctx.save();
+    ctx.translate(cx + cw - 56, cy + 56);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillStyle = "#E9B24D";
+    ctx.fillRect(-120, -14, 240, 28);
+    ctx.fillStyle = "#ffffff";
+    ctx.textAlign = "center";
+    font(800, 11.5);
+    ctx.fillText(DEMO.ribbon.toUpperCase(), 0, 0.5);
+    ctx.restore();
+
+    ctx.fillStyle = "#ffffff";
+    font(650, 27);
+    ctx.fillText(DEMO.name, cx + 24, cy + 38);
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    font(500, 18.5);
+    ctx.fillText(DEMO.description, cx + 24, cy + 68);
+    line("M12 20.5 4 12.6A5 5 0 0 1 12 6.6a5 5 0 0 1 8 6Z", cx + cw - 58, cy + ch * 0.56, 34, "#ffffff", 1.6);
+
+    const foot = cy + ch - 30;
+    ctx.fillStyle = "#F2C060";
+    ctx.fillRect(cx + 24, foot - 82, 2.5, 54);
+    ctx.fillStyle = "#ffffff";
+    font(500, 18.5);
+    DEMO.tasteCues.forEach((cue, i) => ctx.fillText(cue, cx + 38, foot - 68 + 27 * i));
+    font(750, 19);
+    ctx.fillText(DEMO.spirit.toUpperCase(), cx + 24, foot);
+    ctx.textAlign = "right";
+    font(650, 23);
+    ctx.fillText(DEMO.price, cx + cw - 24, foot);
+    ctx.restore();
+    t.needsUpdate = true;
   }
-  ctx.strokeStyle = "#b8893e";
-  ctx.lineWidth = 2;
-  ctx.strokeRect(14, 14, W - 28, H - 28);
-  ctx.fillStyle = "#d9a54f";
-  ctx.textAlign = "center";
-  ctx.font = `800 30px ${DISPLAY}`;
-  ctx.fillText("THE NIGHT", W / 2, 150);
-  ctx.fillText("SHELF", W / 2, 184);
-  ctx.font = `italic 13px ${SERIF}`;
-  ctx.fillText("est. after dark", W / 2, 214);
-  return texture(c);
+
+  draw();
+  const photo = new Image();
+  photo.onload = () => draw(photo);
+  photo.src = DEMO.photo;
+  return t;
 }
 
 /* ── The back wall: the city's sky ───────────────────────────────────── */

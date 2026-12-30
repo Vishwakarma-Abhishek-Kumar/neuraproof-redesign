@@ -94,7 +94,7 @@ function CueView({ cue, i }: { cue: Cue; i: number }) {
       return (
         <div {...common}>
           <ol className="cue-ways">
-            {PRODUCT.ways.items.map((w, k) => (
+            {PRODUCT.ways.map((w, k) => (
               <li key={w.key} data-way={k}>
                 <span className="n">0{k + 1}</span>
                 <span className="t">{w.title}</span>
@@ -123,7 +123,7 @@ function CueView({ cue, i }: { cue: Cue; i: number }) {
       return (
         <div {...common}>
           <div className="cue-drink">
-            <p className="eyebrow">{PRODUCT.deeper.title}</p>
+            <p className="eyebrow">{PRODUCT.deeperTitle}</p>
             <div className="card">
               <span className="ribbon">{DEMO.ribbon}</span>
               <p className="name">{DEMO.name}</p>
@@ -414,9 +414,12 @@ export function Ride() {
         <h1 id="ride-title" className="sr-only">
           {HERO.lines[0]} {HERO.lines[1]} {HERO.accent}.
         </h1>
-        <a href="#our-story" className="ride-skip" onClick={(e) => (e.preventDefault(), goTo("our-story", !reduce))}>
-          Skip the ride
-        </a>
+        {/* Straight there: a glide would race through the whole film. */}
+        {!failed && (
+          <a href="#our-story" className="ride-skip" data-ended={ended ? "" : undefined} onClick={(e) => (e.preventDefault(), goTo("our-story", false))}>
+            Skip to content <ArrowDown aria-hidden="true" className="size-4" strokeWidth={2.25} />
+          </a>
+        )}
 
         <div className="ride-cues" aria-hidden="true">
           {CUES.map((c, i) => (

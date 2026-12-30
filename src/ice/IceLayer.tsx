@@ -1,7 +1,8 @@
 /**
  * The ice cube's layer: fixed under the page's content, below the hero. The
  * sections below the hero have no background of their own, so the cube shows
- * between their words; the words are always on top.
+ * between their words; the words are always on top. (Our Story is the
+ * exception: its photo is opaque, and the cube rolls in once it has gone by.)
  *
  * Nothing loads until every section is in (the anchors have to be there). Then,
  * in idle time while the visitor is still in the hero, the scene is built and
@@ -41,7 +42,7 @@ export function IceLayer() {
     const lite = isLite();
     const track = createTrack();
     const near = new Set<Element>();
-    const hero = document.getElementById("hero");
+    const cover = document.querySelector("[data-ice-cover]") ?? document.getElementById("hero");
     el.style.visibility = "hidden";
     // If frames run slow for a while, draw at fewer pixels: smooth beats sharp.
     // The cube is drawn finer than the screen (its edges are traced, not smoothed); if it must, it gives up only
@@ -56,8 +57,8 @@ export function IceLayer() {
       drawn = "";
     }
 
-    /** How much of the screen, from the top, the hero still covers (it is opaque: nothing under it shows). */
-    const covered = (h: number) => (hero ? Math.min(h, Math.max(0, Math.ceil(hero.getBoundingClientRect().bottom))) : 0);
+    /** How much of the screen, from the top, the hero and the photo panel under it still cover (they are opaque: nothing under them shows). */
+    const covered = (h: number) => (cover ? Math.min(h, Math.max(0, Math.ceil(cover.getBoundingClientRect().bottom))) : 0);
 
     function loop(now: number) {
       raf = 0;

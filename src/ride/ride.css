@@ -48,22 +48,50 @@
     linear-gradient(to top, rgb(5 4 3 / 0.78), transparent 34%);
 }
 
+/* Bottom right, level with the film bar; above the bar where there is no room beside it. */
 .ride-skip {
   position: absolute;
-  left: 1rem;
-  top: 5.5rem;
+  right: clamp(1.25rem, 4.5vw, 4.5rem);
+  bottom: calc(max(1.1rem, env(safe-area-inset-bottom)) + 0.35rem);
   z-index: 6;
-  padding: 0.6rem 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.9rem;
+  padding-inline: 1.15rem 1rem;
   border-radius: 999px;
-  background: var(--color-bone);
-  color: var(--color-ink);
-  font-weight: 650;
-  transform: translateY(-200%);
-  opacity: 0;
+  border: 1px solid rgb(239 232 221 / 0.28);
+  background: rgb(8 7 6 / 0.62);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--color-bone);
+  font-size: 0.9375rem;
+  font-weight: 620;
+  white-space: nowrap;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
 }
-.ride-skip:focus-visible {
-  transform: none;
-  opacity: 1;
+.ride-skip:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold);
+}
+.ride-skip svg {
+  transition: transform 0.4s var(--ease-silk);
+}
+.ride-skip:hover svg {
+  transform: translateY(2px);
+}
+@media (max-width: 1130px) {
+  .ride-skip {
+    right: 1rem;
+    bottom: calc(max(1.1rem, env(safe-area-inset-bottom)) + 4.4rem);
+    height: 2.75rem;
+  }
+  /* The closing buttons take this place at the end. */
+  .ride-skip[data-ended] {
+    visibility: hidden;
+  }
 }
 
 /* ─── Words on screen ──────────────────────────────────────────────────── */

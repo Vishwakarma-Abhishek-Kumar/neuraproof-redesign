@@ -1,13 +1,15 @@
 import { motion } from "framer-motion";
+import { useEffect } from "react";
 import { LOCATION } from "../content/site";
 import { EASE_SILK, VIEWPORT, fadeUp, staggerParent } from "../lib/motion";
 import { ChapterHead } from "../components/Chapter";
-import { Rise } from "../components/AnimatedText";
+import { loadHandFont } from "../lib/handFont";
 
 /** One bottle of the skyline: where it stands, how wide and tall, how long its neck, and whether it is lit. */
 type Bottle = { x: number; w: number; h: number; neck: number; lit?: "gold" | "amber" | "beet" };
 
 // The back-bar again, from the ride: a row of bottles that reads as a small town's skyline at night.
+// The right end of the line is left clear: the ice cube comes to rest there (see ice/beats).
 const SKYLINE: Bottle[] = [
   { x: 0, w: 26, h: 70, neck: 0.42 },
   { x: 32, w: 34, h: 104, neck: 0.3, lit: "amber" },
@@ -22,10 +24,6 @@ const SKYLINE: Bottle[] = [
   { x: 374, w: 22, h: 120, neck: 0.48, lit: "gold" },
   { x: 402, w: 40, h: 84, neck: 0.24 },
   { x: 448, w: 30, h: 142, neck: 0.44 },
-  { x: 484, w: 36, h: 100, neck: 0.3, lit: "amber" },
-  { x: 526, w: 24, h: 126, neck: 0.5 },
-  { x: 556, w: 42, h: 74, neck: 0.22 },
-  { x: 604, w: 28, h: 112, neck: 0.4 },
 ];
 const BASE = 172;
 const WIDTH = 632;
@@ -84,71 +82,64 @@ function Skyline() {
 }
 
 /**
- * 05 · Where We Are. Where it started, a small skyline of bottles on the bar,
- * the journey set like a tasting flight with leaders between the stops, and
- * the closing notes.
+ * 05 · Where We Are. Centred and narrow: the headline in the brand's hand
+ * lettering, the Niles town sign in black and white, a few
+ * lines about us, and a small skyline of bottles on the bar to close.
  */
 export function LocationSection() {
-  const steps = LOCATION.journeySteps;
+  useEffect(loadHandFont, []);
+  const { headline, photo } = LOCATION;
   return (
-    <section id="where-we-are" aria-labelledby="where-title" className="relative isolate pt-[clamp(3rem,8vw,7rem)] text-bone">
+    <section id="where-we-are" aria-labelledby="where-title" className="relative isolate pb-[clamp(3.5rem,10vw,9rem)] pt-[clamp(3rem,8vw,7rem)] text-bone">
       <div className="container-page">
         <ChapterHead n="05" title={LOCATION.title} id="where-title" />
 
-        {/* Where it started */}
-        <div className="mt-10 grid gap-10 md:mt-16 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <motion.p className="display-md max-w-[17ch] lg:col-span-7" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
-            {LOCATION.origin.before}
-            <span className="text-gold">{LOCATION.origin.place}</span>
-            {LOCATION.origin.after}
-          </motion.p>
-          <div className="lg:col-span-5 lg:pb-3">
-            <Skyline />
-          </div>
-        </div>
+        <motion.h3
+          className="mt-14 text-balance text-center font-hand text-[clamp(2.6rem,6.4vw,7rem)] leading-[1.06] md:mt-24"
+          variants={staggerParent(0.25)}
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT}
+        >
+          <motion.span className="block" variants={fadeUp}>
+            {headline[0]}
+          </motion.span>{" "}
+          <motion.span className="block text-gold" variants={fadeUp}>
+            {headline[1]}
+          </motion.span>
+        </motion.h3>
 
-        {/* Early, and moving */}
-        <div className="mt-16 grid gap-6 md:mt-28 lg:grid-cols-12 lg:gap-8">
-          <Rise className="display-lg lg:col-span-7" parts={[LOCATION.early]} />
-          <motion.p
-            className="lead max-w-[34ch] text-fog lg:col-span-5 lg:self-end lg:pb-3"
-            variants={fadeUp}
-            custom={1}
-            initial="hidden"
-            whileInView="show"
-            viewport={VIEWPORT}
-          >
-            {LOCATION.journey}
-          </motion.p>
-        </div>
+        <motion.img
+          {...photo}
+          sizes="(min-width: 60rem) 52rem, 92vw"
+          loading="lazy"
+          decoding="async"
+          className="mx-auto mt-12 h-auto w-full max-w-[52rem] rounded-[1.5rem] ring-1 ring-bone/10 md:mt-16"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.2 }}
+        />
 
-        {/* The journey, as a flight: four stops joined by leaders. The words are in the line above, so this is decoration. */}
-        <motion.ol
-          aria-hidden="true"
-          className="mt-12 flex flex-col gap-4 border-y border-line py-6 md:mt-16 lg:flex-row lg:items-baseline lg:gap-5 lg:py-8"
+        <motion.div
+          className="mx-auto mt-10 max-w-[38rem] space-y-6 text-pretty text-center text-[1.0625rem] leading-relaxed text-fog md:mt-14 md:text-[1.1875rem]"
           variants={staggerParent(0.12)}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
-          {steps.map((s, i) => (
-            <motion.li key={s} className="flex flex-1 items-baseline gap-3 lg:gap-4" variants={fadeUp} custom={i}>
-              <span className="font-display text-[clamp(1.8rem,2.6vw,2.6rem)] font-[800] leading-none">{s}</span>
-              <span className={`leader text-[1.4rem] text-gold ${i === steps.length - 1 ? "lg:hidden" : ""}`} />
-              <span className="chapter shrink-0 text-[1rem] tabular-nums text-gold lg:order-first">0{i + 1}</span>
-            </motion.li>
-          ))}
-        </motion.ol>
-      </div>
+          <motion.p className="font-[600] text-bone" variants={fadeUp}>
+            {LOCATION.origin}
+          </motion.p>
+          <motion.p variants={fadeUp}>{LOCATION.love}</motion.p>
+          <motion.p variants={fadeUp}>
+            {LOCATION.early} <strong className="font-[600] text-bone">{LOCATION.launching}</strong>
+          </motion.p>
+        </motion.div>
 
-      {/* The closing notes */}
-      <div className="container-page grid gap-5 pb-[clamp(3.5rem,10vw,9rem)] pt-10 md:grid-cols-2 md:gap-10 md:pt-14">
-        <motion.p className="lead font-[600]" variants={fadeUp} initial="hidden" whileInView="show" viewport={VIEWPORT}>
-          {LOCATION.launching}
-        </motion.p>
-        <motion.p className="lead text-fog" variants={fadeUp} custom={1} initial="hidden" whileInView="show" viewport={VIEWPORT}>
-          {LOCATION.people}
-        </motion.p>
+        <div className="mx-auto mt-16 max-w-[44rem] md:mt-24">
+          <Skyline />
+        </div>
       </div>
     </section>
   );
