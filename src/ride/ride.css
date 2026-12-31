@@ -269,8 +269,8 @@
   width: min(26rem, 84vw);
   padding: 1.4rem 1.4rem 1.2rem;
   border-radius: 1.4rem;
-  background: rgb(7 9 14 / 0.72);
-  border: 1px solid rgb(91 147 255 / 0.35);
+  background: rgb(20 16 12 / 0.76);
+  border: 1px solid rgb(230 181 101 / 0.4);
   backdrop-filter: blur(14px);
   text-shadow: none;
   opacity: 0;
@@ -304,8 +304,8 @@
   padding: 0.8rem 0.9rem;
   border-radius: 0.7rem;
   border: 1px solid var(--color-app-deep);
-  background: rgb(10 18 40 / 0.85);
-  color: #e8ecf4;
+  background: rgb(53 44 37 / 0.9);
+  color: #f3ece1;
   font-size: 0.95rem;
   text-align: left;
 }
@@ -350,11 +350,11 @@
   width: min(21rem, 80vw);
   padding: 1.2rem 1.2rem 1rem;
   border-radius: 1.2rem;
-  background: rgb(7 9 14 / 0.75);
+  background: rgb(20 16 12 / 0.78);
   border: 1px solid rgb(255 255 255 / 0.12);
   backdrop-filter: blur(14px);
   text-shadow: none;
-  color: #e8ecf4;
+  color: #f3ece1;
 }
 .cue-drink .ribbon {
   position: absolute;
@@ -378,7 +378,7 @@
 .cue-drink .desc {
   margin-top: 0.1rem;
   font-style: italic;
-  color: rgb(232 236 244 / 0.8);
+  color: rgb(243 236 225 / 0.8);
 }
 .cue-drink .meta {
   display: flex;

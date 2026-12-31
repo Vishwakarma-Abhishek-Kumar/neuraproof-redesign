@@ -3,7 +3,7 @@ import { DEMO } from "../../content/site";
 
 /**
  * Faithful re-creations of the NeuraProof app screens shown on the live site.
- * They keep the app's own (blue) interface colours so the product is depicted
+ * They wear the app's newer warm black and gold theme, so the product is depicted
  * as it is — the editorial frame around them changes, the app does not.
  */
 
@@ -20,11 +20,11 @@ export function AppMark({ className = "size-6" }: { className?: string }) {
 export function AppTabs() {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-app-deep px-3.5 py-1.5 text-[0.9rem] font-semibold text-app">
+      <span className="inline-flex items-center gap-1.5 rounded-full border-[1.5px] border-[#e6b565] px-3.5 py-1.5 text-[0.9rem] font-semibold text-[#d9b06a]">
         {DEMO.category} <ChevronDown aria-hidden="true" className="size-3" strokeWidth={2.5} />
       </span>
       <span aria-hidden="true" className="h-6 w-px bg-white/20" />
-      <span className="border-b-2 border-app-deep pb-0.5 text-[0.82rem] font-medium text-app">{DEMO.tab}</span>
+      <span className="border-b-2 border-[#e6b565] pb-0.5 text-[0.82rem] font-medium text-[#d9b06a]">{DEMO.tab}</span>
     </div>
   );
 }
@@ -33,7 +33,7 @@ export function AppChips({ className = "" }: { className?: string }) {
   return (
     <div className={`flex gap-1.5 overflow-hidden whitespace-nowrap [mask-image:linear-gradient(90deg,#000_72%,transparent)] ${className}`}>
       {DEMO.chips.map((c) => (
-        <span key={c} className="shrink-0 rounded-full border border-white/45 px-2.5 py-1 text-[0.7rem] text-[#E8ECF4]">
+        <span key={c} className="shrink-0 rounded-full border border-white/45 px-2.5 py-1 text-[0.7rem] text-[#f3ece1]">
           {c}
         </span>
       ))}
@@ -60,7 +60,7 @@ function Marker({ n }: { n: number }) {
  */
 export function AppScreen({ fill = false, markers = false }: { fill?: boolean; markers?: boolean }) {
   return (
-    <div className={`bg-[#07090d] font-sans text-[#E8ECF4] ${fill ? "flex h-full flex-col" : "overflow-hidden rounded-[2.2rem]"}`}>
+    <div className={`bg-[#14100c] font-sans text-[#f3ece1] ${fill ? "flex h-full flex-col" : "overflow-hidden rounded-[2.2rem]"}`}>
       <div className="flex items-center justify-between px-5 pb-3 pt-4 text-[0.95rem]">
         <AppMark className="h-6 w-5" />
         <span>{DEMO.appName}</span>
@@ -72,11 +72,11 @@ export function AppScreen({ fill = false, markers = false }: { fill?: boolean; m
       <AppChips className="border-t border-white/15 px-4 py-2.5" />
       <div className="flex items-center justify-center gap-5 pb-3 pt-1 text-[0.9rem] font-semibold text-white">
         <span className="inline-flex items-center gap-2">
-          <SlidersHorizontal aria-hidden="true" className="size-4 text-[#3B6BFF]" /> Tune
+          <SlidersHorizontal aria-hidden="true" className="size-4 text-[#e6b565]" /> Tune
         </span>
         <span aria-hidden="true" className="h-4 w-px bg-white/20" />
         <span className="inline-flex items-center gap-2">
-          <Sparkles aria-hidden="true" className="size-4 text-[#3B6BFF]" /> Ask
+          <Sparkles aria-hidden="true" className="size-4 text-[#e6b565]" /> Ask
         </span>
       </div>
 
@@ -151,7 +151,7 @@ export function AppScreen({ fill = false, markers = false }: { fill?: boolean; m
 export function PhoneMockup() {
   return (
     <figure
-      className="relative z-[1] mx-auto w-[min(18.5rem,100%)] rounded-[2.9rem] bg-void-2 p-[11px] shadow-[0_0_0_1.5px_rgb(239_232_221/0.16),0_60px_90px_-40px_rgb(0_0_0/0.8)] sm:w-[20.5rem] xl:w-[18.5rem] 2xl:w-[20.5rem]"
+      className="relative z-[1] mx-auto w-[18.5rem] max-tab:[zoom:0.84] rounded-[2.9rem] bg-void-2 p-[11px] shadow-[0_0_0_1.5px_rgb(239_232_221/0.16),0_60px_90px_-40px_rgb(0_0_0/0.8)] tab:w-[20.5rem] xl:w-[18.5rem] 2xl:w-[20.5rem]"
       aria-label={`NeuraProof menu app showing the ${DEMO.name} cocktail`}
     >
       <AppScreen markers />

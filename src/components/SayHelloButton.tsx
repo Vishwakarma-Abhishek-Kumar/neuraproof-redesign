@@ -9,12 +9,12 @@ type Variant = "nav" | "solid" | "giant";
 export type ButtonTone = "gold" | "bone" | "glass";
 
 const SIZE: Record<Variant, string> = {
-  nav: "h-11 gap-2 pl-5 pr-1.5 text-[0.9375rem]",
+  nav: "h-12 gap-2 px-5 text-[0.9375rem] xl:pr-2",
   solid: "h-14 gap-3 pl-7 pr-2 text-[1.0625rem]",
   giant: "h-20 gap-4 pl-10 pr-3 text-[1.35rem] md:h-24 md:pl-12 md:text-[1.6rem]",
 };
 const CHIP: Record<Variant, string> = {
-  nav: "size-8",
+  nav: "size-8 max-xl:hidden",
   solid: "size-10",
   giant: "size-14 md:size-[4.5rem]",
 };

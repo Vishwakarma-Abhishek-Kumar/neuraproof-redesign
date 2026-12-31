@@ -329,35 +329,35 @@ export function tabletTexture() {
 
   function draw(photo?: HTMLImageElement) {
     ctx.setTransform(K, 0, 0, K, 0, 0);
-    ctx.fillStyle = "#07090d";
+    ctx.fillStyle = "#14100c";
     ctx.fillRect(0, 0, W, H);
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
 
     // The bar: mark, name, menu.
     line("M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z M8 10l4 5.5L16 10", 24, 18, 26, "#F2C060", 2);
-    line("M4 6h16 M4 12h16 M4 18h16", W - 50, 19, 26, "#E8ECF4");
-    ctx.fillStyle = "#E8ECF4";
+    line("M4 6h16 M4 12h16 M4 18h16", W - 50, 19, 26, "#f3ece1");
+    ctx.fillStyle = "#f3ece1";
     ctx.textAlign = "center";
     font(500, 19);
     ctx.fillText(DEMO.appName, W / 2, 32);
 
     // Category and tab.
     ctx.textAlign = "left";
-    ctx.strokeStyle = "#2F6BFF";
+    ctx.strokeStyle = "#e6b565";
     ctx.lineWidth = 1.8;
     pill(22, 60, 134, 42, 21);
     ctx.stroke();
-    ctx.fillStyle = "#6E9BFF";
+    ctx.fillStyle = "#d9b06a";
     font(600, 18);
     ctx.fillText(DEMO.category, 40, 82);
-    line("m6 9 6 6 6-6", 128, 74, 15, "#6E9BFF", 2.6);
+    line("m6 9 6 6 6-6", 128, 74, 15, "#d9b06a", 2.6);
     ctx.fillStyle = "rgba(255,255,255,0.2)";
     ctx.fillRect(172, 66, 1.5, 30);
-    ctx.fillStyle = "#6E9BFF";
+    ctx.fillStyle = "#d9b06a";
     font(500, 17);
     ctx.fillText(DEMO.tab, 190, 79);
-    ctx.fillStyle = "#2F6BFF";
+    ctx.fillStyle = "#e6b565";
     ctx.fillRect(190, 94, ctx.measureText(DEMO.tab).width, 2.4);
 
     // Moods.
@@ -371,7 +371,7 @@ export function tabletTexture() {
       ctx.lineWidth = 1.2;
       pill(x, 125, w, 31, 15.5);
       ctx.stroke();
-      ctx.fillStyle = "#E8ECF4";
+      ctx.fillStyle = "#f3ece1";
       ctx.fillText(chip, x + 12, 141.5);
       x += w + 8;
     }
@@ -383,8 +383,8 @@ export function tabletTexture() {
     ctx.fillText("Ask", 287, 181);
     ctx.fillStyle = "rgba(255,255,255,0.2)";
     ctx.fillRect(238, 171, 1.5, 20);
-    line("M3 5h9 M17 5h4 M3 12h4 M12 12h9 M3 19h9 M17 19h4 M14.5 3v4 M9.5 10v4 M14.5 17v4", 148, 170, 20, "#3B6BFF", 2.2);
-    line("M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z M19 2v5 M16.5 4.5h5", 258, 170, 21, "#3B6BFF", 2);
+    line("M3 5h9 M17 5h4 M3 12h4 M12 12h9 M3 19h9 M17 19h4 M14.5 3v4 M9.5 10v4 M14.5 17v4", 148, 170, 20, "#e6b565", 2.2);
+    line("M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z M19 2v5 M16.5 4.5h5", 258, 170, 21, "#e6b565", 2);
 
     // The drink.
     const cx = 14;

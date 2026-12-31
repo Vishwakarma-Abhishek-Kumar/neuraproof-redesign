@@ -1,8 +1,8 @@
 /**
  * The ice cube's layer: fixed under the page's content, below the hero. The
  * sections below the hero have no background of their own, so the cube shows
- * between their words; the words are always on top. (Our Story is the
- * exception: its photo is opaque, and the cube rolls in once it has gone by.)
+ * between their words; the words are always on top. (The photo that opens
+ * The Mix is the exception: it is opaque, and the cube keeps aside while it goes by.)
  *
  * Nothing loads until every section is in (the anchors have to be there). Then,
  * in idle time while the visitor is still in the hero, the scene is built and
@@ -25,6 +25,8 @@ const idle = () =>
     typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(() => done(), { timeout: 1500 }) : setTimeout(done, 200),
   );
 
+const clampTo = (h: number, x: number) => Math.min(h, Math.max(0, x));
+
 export function IceLayer() {
   const host = useRef<HTMLDivElement>(null);
   const all = useAllMounted();
@@ -42,7 +44,8 @@ export function IceLayer() {
     const lite = isLite();
     const track = createTrack();
     const near = new Set<Element>();
-    const cover = document.querySelector("[data-ice-cover]") ?? document.getElementById("hero");
+    const hero = document.getElementById("hero");
+    const photo = document.querySelector("[data-ice-cover]");
     el.style.visibility = "hidden";
     // If frames run slow for a while, draw at fewer pixels: smooth beats sharp.
     // The cube is drawn finer than the screen (its edges are traced, not smoothed); if it must, it gives up only
@@ -57,8 +60,12 @@ export function IceLayer() {
       drawn = "";
     }
 
-    /** How much of the screen, from the top, the hero and the photo panel under it still cover (they are opaque: nothing under them shows). */
-    const covered = (h: number) => (cover ? Math.min(h, Math.max(0, Math.ceil(cover.getBoundingClientRect().bottom))) : 0);
+    /** How much of the screen, from the top, is covered by something opaque: the hero, as it leaves, or the photo in The Mix when it fills the screen. */
+    const covered = (h: number) => {
+      const p = photo?.getBoundingClientRect();
+      if (p && p.top <= 0 && p.bottom > 0) return Math.min(h, Math.ceil(p.bottom));
+      return hero ? clampTo(h, Math.ceil(hero.getBoundingClientRect().bottom)) : 0;
+    };
 
     function loop(now: number) {
       raf = 0;

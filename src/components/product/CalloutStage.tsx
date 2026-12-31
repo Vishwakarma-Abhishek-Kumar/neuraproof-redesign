@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { PRODUCT } from "../../content/site";
 import { EASE_SILK } from "../../lib/motion";
+import { Fade } from "../Fade";
 import { PhoneMockup } from "./AppUI";
 
 /** Pixels between the phone and its labels. */
@@ -18,7 +19,8 @@ type Point = { target: string; label: string; n: number; side: Side; lx: number;
  * The phone with six annotated features, like the notes on a menu proof. On
  * wide screens each label is joined to its feature by a leader line that draws in.
  * On small screens the phone carries numbered markers and the labels become a
- * numbered list (which assistive tech always gets).
+ * short numbered list (which assistive tech always gets); on phones the two
+ * share one frame, sized to be seen together.
  */
 export function CalloutStage() {
   const stage = useRef<HTMLDivElement>(null);
@@ -76,9 +78,11 @@ export function CalloutStage() {
   };
 
   return (
-    <div id="how-it-works">
+    <div id="how-it-works" className="max-tab:rounded-[1.75rem] max-tab:border-[1.5px] max-tab:border-line max-tab:px-4 max-tab:py-5">
       <div ref={stage} className="relative xl:pb-24">
-        <PhoneMockup />
+        <Fade>
+          <PhoneMockup />
+        </Fade>
         {points.length > 0 && (
           <>
             <svg aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-visible" width={box.w} height={box.h}>
@@ -93,7 +97,7 @@ export function CalloutStage() {
                     initial={{ pathLength: 0, opacity: 0 }}
                     whileInView={{ pathLength: 1, opacity: 1 }}
                     viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 1.1, ease: EASE_SILK, delay: 0.9 + i * 0.12 }}
+                    transition={{ duration: 1.1, ease: EASE_SILK, delay: 0.2 + i * 0.12 }}
                   />
                   <motion.circle
                     cx={pt.tx}
@@ -105,36 +109,32 @@ export function CalloutStage() {
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
                     viewport={{ once: true, amount: 0.4 }}
-                    transition={{ duration: 0.5, delay: 1.7 + i * 0.12 }}
+                    transition={{ duration: 0.5, delay: 1 + i * 0.12 }}
                   />
                 </g>
               ))}
             </svg>
-            {points.map((pt, i) => (
-              <motion.span
+            {points.map((pt) => (
+              <span
                 key={pt.target}
                 aria-hidden="true"
                 className={`absolute z-20 max-w-[8.5rem] text-[0.96875rem] 2xl:max-w-[10rem] 2xl:text-[1.0625rem] font-[600] leading-snug text-bone ${
                   pt.side === "left" ? "-translate-x-full -translate-y-1/2 text-right" : pt.side === "right" ? "-translate-y-1/2" : "-translate-y-1/2 max-w-none whitespace-nowrap 2xl:max-w-none"
                 }`}
                 style={{ left: pt.lx, top: pt.ly }}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{ duration: 0.8, delay: 1.5 + i * 0.12 }}
               >
                 <span className="mr-2 inline-flex size-6 items-center justify-center rounded-full bg-gold align-[0.1em] text-[0.7rem] font-[750] text-ink">{pt.n}</span>
                 {pt.label}
-              </motion.span>
+              </span>
             ))}
           </>
         )}
       </div>
 
       {/* Accessible list (always present for assistive tech; visible on small screens) */}
-      <ol className="mx-auto mt-8 grid max-w-md gap-x-6 gap-y-3 sm:grid-cols-2 md:mt-10 xl:sr-only">
+      <ol className="mx-auto mt-5 grid max-w-md grid-cols-2 gap-x-4 gap-y-2.5 tab:mt-8 tab:gap-x-6 xl:sr-only">
         {PRODUCT.callouts.map((c, i) => (
-          <li key={c.target} className="flex items-baseline gap-3 border-b border-line pb-3 font-[550]">
+          <li key={c.target} className="flex items-start gap-2.5 text-[0.875rem] font-[550] leading-snug tab:border-b tab:border-line tab:pb-3 tab:text-base">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-gold text-[0.7rem] font-[750] text-ink">{i + 1}</span>
             {c.label}
           </li>

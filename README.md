@@ -79,13 +79,13 @@ form answers "EmailJS credentials are not configured" (the live site's wording) 
   rain, fewer lights, fewer people (with lighter models), no bloom, lower resolution.
 - **The ice cube** (`src/ice/`). Below the film, one ice cube from the film's drink travels the
   page. `IceLayer.tsx` is a fixed canvas under the content (the sections have no background of
-  their own, so the cube shows between the words; the words are always on top; Our Story's photo is
+  their own, so the cube shows between the words; the words are always on top; the photo that opens The Mix is
   opaque, so there it travels unseen and comes out from under the photo's lower edge). `beats.ts` is
   its script: six stops, each pinned to an element marked `data-ice="…"` (or found by selector),
   and a lane at the side of the screen between them; it rolls off the side when content comes up that
-  lane, so it never passes under a card or a line of text. It is lifted out of the drink (Our Story),
-  lands corner first on the broken line and cracks (Where Things Break), catches the phone's cool
-  light and then rests by the second heading (What Your Bar Gains), melts on the skyline (Where We Are),
+  lane, so it never passes under a card or a line of text. It comes in from the film's drink (On the Rocks),
+  lands corner first on the broken line and cracks (at the foot of On the Rocks), catches the phone's cool
+  light and then rests by the second heading (The Mix), melts on the skyline (Behind the Bar),
   and drops into a fresh drink by Say Hello. `cube.ts` draws it: a rounded cube traced through
   in the shader (refraction, total internal reflection, trapped bubbles, a milky core, the crack),
   with bright rounded edges, frost, wet drops, rivulets and a meltwater sheen on top. Where it

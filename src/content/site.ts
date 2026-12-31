@@ -1,7 +1,6 @@
 /**
- * All site copy lives here, verbatim from the current neuraproof.ai, except
- * Our Story, Where Things Break, What Your Bar Gains, Fits Your Room, Where We Are and Say Hello, whose copy is newer
- * (see docs/content-inventory.md, 5.2, 5.4 and 5.5). Components only arrange it.
+ * All site copy lives here. The hero and the film are from the current neuraproof.ai; the sections
+ * below them are the client's December 2026 copy (see docs/content-inventory.md). Components only arrange it.
  * Do not add claims, numbers, features or testimonials that are not in the inventory.
  */
 
@@ -13,36 +12,36 @@ export const COMPANY = {
   url: "https://www.neuraproof.ai",
 };
 
-export type SectionId =
-  | "hero"
-  | "our-story"
-  | "where-things-break"
-  | "the-product"
-  | "how-it-works"
-  | "your-room"
-  | "where-we-are"
-  | "contact";
+export type SectionId = "hero" | "on-the-rocks" | "the-mix" | "how-it-works" | "the-house" | "behind-the-bar" | "contact";
 
-/** Navigation. `scene` is the reel's scene number. */
-export const NAV_LINKS: { id: SectionId; label: string; scene: string; note: string }[] = [
-  { id: "our-story", label: "Our Story", scene: "01", note: "We love bars." },
-  { id: "where-things-break", label: "Where Things Break", scene: "02", note: "Then the guest opens the menu." },
-  { id: "the-product", label: "What Your Bar Gains", scene: "03", note: "Less guessing. More confidence." },
-  { id: "your-room", label: "Fits Your Room", scene: "04", note: "Your room. Your rules." },
-  { id: "where-we-are", label: "Where We Are", scene: "05", note: "Niles, California" },
-  { id: "contact", label: "Contact", scene: "06", note: EMAIL },
+/** The menu, the section labels and the footer: one set of names. `sub` is the plain-words second line. */
+export const NAV_LINKS: { id: SectionId; label: string; sub: string; n: string }[] = [
+  { id: "on-the-rocks", label: "On the Rocks", sub: "The problem", n: "01" },
+  { id: "the-mix", label: "The Mix", sub: "The solution", n: "02" },
+  { id: "the-house", label: "The House", sub: "Your setup", n: "03" },
+  { id: "behind-the-bar", label: "Behind the Bar", sub: "Our story", n: "04" },
 ];
+
+/** Links from before the sections were renamed still land in the right place. */
+export const OLD_IDS: Record<string, SectionId> = {
+  "our-story": "the-mix",
+  "where-things-break": "on-the-rocks",
+  "what-we-are-making": "how-it-works",
+  "the-product": "how-it-works",
+  "your-room": "the-house",
+  "where-we-are": "behind-the-bar",
+};
 
 export const HERO = {
   eyebrow: "Real bars. Real people. Real conversations.",
   lines: ["We help Bars", "tell their"],
   accent: "STORY",
   support: "Not replacing the bartender. Supporting the craft.",
-  primaryCta: { label: "See how it works", href: "#the-product" },
+  primaryCta: { label: "See how it works", href: "#how-it-works" },
   badge: "We help bars tell their story",
 };
 
-/** The scrolling strip under Our Story, in order. */
+/** The scrolling strip after The Mix, in order. */
 export const PHILOSOPHY = [
   "Real bars.",
   "Real people.",
@@ -55,43 +54,38 @@ export const PHILOSOPHY = [
 ];
 
 export const STORY = {
-  title: "Our Story",
   brandLine: "We help bars tell their story.",
   headline: ["The menu that", "answers back."],
   hook: "Guests ask. Your menu knows.",
   body: "NeuraProof guides every guest to a drink they’ll love, even when your bartender is three deep.",
-  howCta: "See how it works",
-  helloCta: "Say hello",
+  keep: "Keep your printed menu. Give guests something it can’t do.",
   /** Spoken in the film (see ride/script), not in the section. */
   opening: "We love bars. Not just cocktails. Not just food.",
   openingAccent: "Bars!",
   places: "The places where people meet, talk, laugh, stay too long, and remember the night later.",
 };
 
+/** A finding: its figure, what it says, our own gloss on it (in brackets, set quieter), and where it is from. */
+export type Stat = { figure: string; text: string; aside: string; source: { name: string; href?: string } };
+
 export const PROBLEM = {
-  title: "Where Things Break",
   headline: ["Bars have never been better.", "Then the guest opens the menu."],
   intro:
     "Beautiful rooms. Serious cocktail programs. Months of R&D behind every drink. And the guest orders the usual, because it’s the one thing they recognize.",
   photo: {
-    src: "https://images.unsplash.com/photo-1551024709-8f23befc6f87",
-    alt: "Three cocktails in a row on a wooden bar, garnished with cherry, mint, lime and dragon fruit.",
+    src: "/images/three-menus",
+    alt: "Three open paper menus on a dark wooden bar: a leather-bound cocktail book, a single cream card and a long drinks list.",
   },
   gaps: [
     {
       key: "time",
-      title: "The time gap",
-      text: "A guest stays two hours and gets a few minutes with your bartender. The rest of the time, your bartender is shaking, pouring and closing tabs. The guest has a question, sees how busy it is and doesn’t ask. So the drink you’re proudest of never gets explained, and never gets ordered.",
-      proof: [
-        "Those minutes with your bartender matter:",
-        "63%",
-        "of consumers who already know what they want say a bartender’s recommendation can change their mind.",
-      ],
+      title: "The engagement gap",
+      text: "A guest stays two hours and gets a few minutes with your bartender. When a question comes up, they see how busy it is and don’t ask. So the drink you’re proudest of never gets explained, and never gets ordered.",
     },
     {
       key: "menu",
-      title: "The menu gap",
-      text: "Paper can tell your story. It can’t tell it to each guest. A PDF is the same page on a smaller screen, and a website can’t say what’s like a Negroni, but lighter. Keep your printed menu. Give guests something it can’t do.",
+      title: "The discovery gap",
+      text: "Paper menus and PDFs show your drinks, but they don’t help guests discover what they’ll love. A PDF on a phone is still the same static menu. It can’t answer “What’s like a Negroni, but lighter?” or recommend a drink based on their taste. Guests are left browsing instead of discovering.",
     },
     {
       key: "money",
@@ -99,6 +93,24 @@ export const PROBLEM = {
       text: "Your menu doesn’t know which keg needs to move, which bottle is already open or what you’re featuring this week. So it sells everything the same way, every night.",
     },
   ],
+  opportunity: {
+    title: "The opportunity",
+    text: "NeuraProof turns drink discovery into guest engagement—and guest engagement into greater profitability.",
+    stats: [
+      {
+        figure: "63%",
+        text: "of consumers who already know what they want say a bartender’s recommendation can change their mind",
+        aside: "[demonstrating how recommendations can influence guest choices and drive sales].",
+        source: { name: "CGA by NIQ, 2025" },
+      },
+      {
+        figure: "22%",
+        text: "of US consumers have used AI to help choose a restaurant",
+        aside: "[AI gets them there. NeuraProof helps them discover what to drink.]",
+        source: { name: "DoorDash, 2026" },
+      },
+    ] as Stat[],
+  },
   /** Spoken in the film (see ride/script), not in the section. */
   beats: [
     { text: "Bars have never been better.", emphasis: true },
@@ -111,9 +123,8 @@ export const PROBLEM = {
   ],
 };
 
-/** What Your Bar Gains: the product, told as what it does for guests, then for the bar. */
+/** The Mix, after its opening (STORY): what the product does for guests, then for the bar. */
 export const GAINS = {
-  title: "What Your Bar Gains",
   discover: {
     headline: ["Help guests discover", "what to order"],
     hook: "Less guessing. More confidence.",
@@ -121,7 +132,12 @@ export const GAINS = {
   },
   waysTitle: ["Three ways to find", "the right drink"],
   chatbot: ["A general chatbot knows whisky.", "Ask knows which whiskies you’re pouring tonight."],
-  guestProof: { figure: "81%", text: "of diners who had knowingly used AI at a restaurant rated it positively." },
+  guestProof: {
+    figure: "81%",
+    text: "of diners who had knowingly used AI at a restaurant rated it positively",
+    aside: "[supporting AI-powered drink discovery]",
+    source: { name: "Toast, 2026", href: "https://pos.toasttab.com/es-us/blog/data/do-restaurant-guests-trust-ai" },
+  } as Stat,
   team: {
     headline: ["A menu that works", "as hard as your team"],
     text: "Your bartenders make the drinks and the memories. NeuraProof handles the questions they don’t have time for.",
@@ -139,38 +155,43 @@ export const GAINS = {
       {
         icon: "overnight",
         title: "Learns overnight",
-        line: "If Ask doesn’t know, it says so. Then it finds the answer overnight, ready for the next guest.",
+        line: "If Ask doesn’t know an answer, it says so. Then it finds the answer overnight, ready for the next guest.",
+      },
+      {
+        icon: "promotion",
+        title: "Feature what you want",
+        line: "Choose the drinks and the dates. Your feature moves up the menu, then steps back when it’s over.",
+      },
+      {
+        icon: "yield",
+        title: "Pour what’s open",
+        line: "Give priority to the keg or bottle that’s already open, while it’s at its best.",
       },
       {
         icon: "current",
         title: "Always current",
         line: "Change items, prices and availability instantly. Build a menu for one event or one season.",
       },
-      {
-        icon: "promotion",
-        title: "Promotion Manager",
-        line: "Choose the drinks and the dates. Your feature moves up the menu, then steps back when it’s over.",
-      },
-      {
-        icon: "yield",
-        title: "Yield Manager",
-        line: "Give priority to the keg or bottle that’s already open, while it’s at its best.",
-      },
     ],
   },
-  barProof: { figure: "58%", text: "of consumers are likely to pay extra for a better-quality drink." },
+  barProof: {
+    figure: "58%",
+    text: "of consumers are willing to pay more for a better-quality drink",
+    aside: "[that hits the right note].",
+    source: { name: "NIQ, 2026", href: "https://www.thedrinksbusiness.com/2026/05/why-bartenders-still-hold-the-keys-to-on-premise-success/" },
+  } as Stat,
   example: {
-    label: "Example",
-    text: "Say you serve 100 guests a night. If 1 in 10 chooses a drink that costs $4 more, that’s about",
-    figure: "$14,600 a year",
-    after: "in added sales.",
+    title: "Turn drink discovery into higher-value sales",
+    text: "When guests discover a drink that better matches their taste, they’re more likely to trade up. If just 10 out of 100 nightly guests choose a drink priced $4 higher, that’s",
+    figure: "$14,600 in additional annual sales.",
   },
 } as const;
 
 export const ROOM = {
-  title: "Fits Your Room",
   headline: ["Your room.", "Your rules."],
   intro: "NeuraProof stays in the background until a guest wants it.",
+  /** Under each device on phones, where they are shown one at a time. */
+  captions: ["On their phone", "On your tablet", "On a kiosk"],
   devices: {
     title: "On their phone, your tablet or a kiosk",
     text: "Let guests use their own phone. For a more polished touch, hand them a dedicated tablet or set a kiosk where they wait.",
@@ -183,16 +204,17 @@ export const ROOM = {
       { name: "Private and corporate events", line: "a menu made for one night." },
     ],
     kiosk: "Run a bottle shop or duty-free store?",
-    kioskAsk: "Ask about our kiosk.",
+    kioskAsk: "Let’s talk.",
   },
   integrations: {
-    title: "Works with what you have",
-    text: "Integrations are planned for Oracle MICROS Simphony, Toast and Shiji Infrasys, so guests can go from discovering a drink to ordering it.",
+    title: "Connects to your POS",
+    tag: "Coming soon",
+    text: "We’re planning integrations with Oracle MICROS Simphony, Toast and Shiji Infrasys, so guests can go from discovering a drink to ordering it.",
     payments: "Payments stay with you.",
   },
 } as const;
 
-/** The callouts and the three ways are shared by the film and What Your Bar Gains; the rest is spoken in the film only. */
+/** The callouts and the three ways are shared by the film and The Mix; the rest is spoken in the film only. */
 export const PRODUCT = {
   title: "Help Guests Discover",
   titleAccent: "What to Order.",
@@ -228,7 +250,7 @@ export const PRODUCT = {
       key: "ask",
       title: "Ask",
       sub: "Get a real answer",
-      line: "What is Macallan, and how is it made? Who’s the chef? What goes with the short rib? Ask knows hundreds of topics, and it knows your bar: your signatures, your ingredients, your people.",
+      line: "What is Macallan, and how is it made? Who’s the chef? What goes with the short rib? With Ask, guests get answers on hundreds of topics, and it knows your bar: your signatures, your ingredients, your people.",
     },
   ],
   deeperTitle: "Go Deeper Into Every Drink.",
@@ -263,6 +285,9 @@ export const DEMO = {
     image: "/product/beet-shrub.png",
     text: "A shrub is a fruit, sugar, and vinegar syrup that adds juicy sweetness and bright tang.",
   },
+  /** Drafted from the ingredients and taste above, not client copy: to be confirmed. */
+  howItsMade: "Shaken with citrus and beet shrub, then topped with soda.",
+  whyThisDrink: "Smoky mezcal meets sweet beet, with bright citrus and a herbal finish.",
   /** Filled segments out of 3. */
   tasteProfile: [
     ["Sweet", 3],
@@ -274,27 +299,55 @@ export const DEMO = {
     ["Aromatic", 2],
     ["Herbal", 2],
   ] as [string, number][],
+  /** The app's Tune screen for whisky. `picks`: the choices it steps through, one from each group. */
   tune: {
-    title: "Tune the menu",
+    title: "Tune the whisky list your way",
     groups: [
-      { label: "Style", options: ["Bourbon", "Rye", "Single Malt"], selected: "Single Malt" },
-      { label: "Region", options: ["Islay", "Kentucky", "Lowlands"], selected: "Islay" },
+      { label: "Style", options: ["Single Malt", "Bourbon", "Rye", "Blended", "World"] },
+      { label: "Country", options: ["Scotland", "USA", "Japan", "Ireland", "India", "Taiwan"] },
+      { label: "Age", options: ["≤10", "12", "15", "18+"] },
+      { label: "Approachability", options: ["Easy to Drink", "A Little Bolder", "Slow Sipper"] },
+      { label: "Smoke", options: ["No smoke", "Light smoke", "Big smoke"] },
+      { label: "Body", options: ["Light", "Medium", "Full"] },
+    ],
+    picks: [
+      ["Single Malt", "Scotland", "12", "A Little Bolder", "Big smoke", "Full"],
+      ["Bourbon", "USA", "≤10", "Easy to Drink", "No smoke", "Medium"],
+      ["World", "Japan", "15", "Slow Sipper", "Light smoke", "Light"],
+    ],
+    hint: ["Tap Done to see", "best matches first"],
+  },
+  /** The kiosk's screen: Explore, on whisky. Sample drinks for the picture only. */
+  whisky: {
+    category: "Whisky",
+    tab: "Single Malt",
+    chips: ["Smoky", "Sherried", "Light & floral", "Rich & spiced"],
+    list: [
+      { name: "The Macallan 12", from: "Speyside, Scotland", taste: "Sherry oak, dried fruit", spirit: "Single malt", tint: "#a5521f", liked: true },
+      { name: "Lagavulin 16", from: "Islay, Scotland", taste: "Peat smoke, sea salt", spirit: "Single malt", tint: "#b9772a", liked: false },
+      { name: "Buffalo Trace", from: "Kentucky, USA", taste: "Vanilla, caramel", spirit: "Bourbon", tint: "#c06a24", liked: true },
+      { name: "Redbreast 12", from: "Cork, Ireland", taste: "Spice, toasted nuts", spirit: "Pot still", tint: "#c98a3a", liked: false },
+      { name: "Nikka From the Barrel", from: "Japan", taste: "Orchard fruit, oak", spirit: "Blended", tint: "#b5642a", liked: true },
+      { name: "Rittenhouse Rye", from: "Kentucky, USA", taste: "Baking spice, cocoa", spirit: "Rye", tint: "#9c4a1c", liked: false },
     ],
   },
   ask: {
     title: ["Not sure", "what to drink?"],
     hint: "Try asking",
     query: "Something smoky with mezcal or bourbon",
+    /** The app's Ask screen: what it suggests, and its empty box. */
+    prompts: ["Refreshing citrus cocktail with gin or tequila", "Something smoky with mezcal or bourbon", "Sweet & fruity drink that’s easy to sip"],
+    placeholder: "Start a new Ask...",
   },
 };
 
 export const LOCATION = {
-  title: "Where We Are",
   headline: ["Niles made silent movies.", "We’re making menus talk."],
-  origin: "We’re from Niles, a small town in California where Charlie Chaplin once lived.",
-  love: "We love bars. The places where people meet, talk, laugh, stay too long and remember the night later. We like real people and real service, and we think software should stay in its lane.",
-  early: "We’re early, but moving fast. We’ve been traveling, listening, testing and learning from people who care deeply about craft.",
-  launching: "Now we’re launching with a small group of world-class bars.",
+  text: [
+    "We’re from Niles, the small California town where Charlie Chaplin once lived, and filmed The Tramp in 1915.",
+    "We love bars. The places where people meet, talk, laugh, stay too long and remember the night later. We like real people and real service, and we think software should stay in its lane.",
+    "We’re early, but moving fast. We’ve been traveling, listening, testing and learning from people who care deeply about craft. Now we’re launching with a small group of bars, and we’d love yours to be one of them.",
+  ],
   /** Under the headline, in black and white. */
   photo: {
     src: "/images/niles-1280.webp",
@@ -306,11 +359,8 @@ export const LOCATION = {
 };
 
 export const HELLO = {
-  title: "Say Hello",
   headline: ["Ready for a menu", "that answers back?"],
-  proof: { before: "Your guests already ask AI where to go: ", stat: "22%", after: " of US consumers have used it to help choose a restaurant. Give them something worth asking when they arrive." },
-  start: "Start with one bar and one menu. Send us yours, and we’ll show you what it can do.",
-  action: "Say hello",
+  text: "Send us your menu. We’ll show you what it can do.",
 };
 
 /** The film's last sign, and the wording of the Say Hello buttons. */

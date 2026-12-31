@@ -38,7 +38,7 @@ export function Footer() {
                     <span>{l.label}</span>
                     <span aria-hidden="true" className="leader text-[1.1rem] text-gold" />
                     <span aria-hidden="true" className="chapter shrink-0 text-[1rem] tabular-nums text-gold">
-                      {l.scene}
+                      {l.n}
                     </span>
                   </a>
                 </motion.li>

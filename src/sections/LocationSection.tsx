@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { useEffect } from "react";
 import { LOCATION } from "../content/site";
-import { EASE_SILK, VIEWPORT, fadeUp, staggerParent } from "../lib/motion";
+import { EASE_SILK, staggerParent } from "../lib/motion";
 import { ChapterHead } from "../components/Chapter";
+import { Fade } from "../components/Fade";
 import { loadHandFont } from "../lib/handFont";
 
 /** One bottle of the skyline: where it stands, how wide and tall, how long its neck, and whether it is lit. */
@@ -82,62 +83,33 @@ function Skyline() {
 }
 
 /**
- * 05 · Where We Are. Centred and narrow: the headline in the brand's hand
- * lettering, the Niles town sign in black and white, a few
- * lines about us, and a small skyline of bottles on the bar to close.
+ * 04 · Behind the Bar. Centred and narrow: the headline in the brand's hand
+ * lettering (used nowhere else), the Niles town sign in black and white, a few
+ * lines about us, and a small skyline of bottles on the bar, leading into the close.
  */
 export function LocationSection() {
   useEffect(loadHandFont, []);
-  const { headline, photo } = LOCATION;
+  const { headline, photo, text } = LOCATION;
   return (
-    <section id="where-we-are" aria-labelledby="where-title" className="relative isolate pb-[clamp(3.5rem,10vw,9rem)] pt-[clamp(3rem,8vw,7rem)] text-bone">
+    <section id="behind-the-bar" aria-labelledby="behind-title" className="relative isolate pb-[clamp(2.3rem,6.7vw,6rem)] pt-[clamp(2rem,5.3vw,4.7rem)] text-bone">
       <div className="container-page">
-        <ChapterHead n="05" title={LOCATION.title} id="where-title" />
+        <ChapterHead of="behind-the-bar" id="behind-title" />
 
-        <motion.h3
-          className="mt-14 text-balance text-center font-hand text-[clamp(2.6rem,6.4vw,7rem)] leading-[1.06] md:mt-24"
-          variants={staggerParent(0.25)}
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT}
-        >
-          <motion.span className="block" variants={fadeUp}>
-            {headline[0]}
-          </motion.span>{" "}
-          <motion.span className="block text-gold" variants={fadeUp}>
-            {headline[1]}
-          </motion.span>
-        </motion.h3>
+        <h3 className="mt-10 text-balance text-center font-hand text-[clamp(2.6rem,6.4vw,7rem)] leading-[1.06] md:mt-16">
+          <span className="block">{headline[0]}</span> <span className="block text-gold">{headline[1]}</span>
+        </h3>
 
-        <motion.img
-          {...photo}
-          sizes="(min-width: 60rem) 52rem, 92vw"
-          loading="lazy"
-          decoding="async"
-          className="mx-auto mt-12 h-auto w-full max-w-[52rem] rounded-[1.5rem] ring-1 ring-bone/10 md:mt-16"
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-        />
+        <Fade className="mx-auto mt-10 max-w-[52rem] md:mt-12">
+          <img {...photo} sizes="(min-width: 60rem) 52rem, 92vw" loading="lazy" decoding="async" className="h-auto w-full rounded-[1.5rem] ring-1 ring-bone/10" />
+        </Fade>
 
-        <motion.div
-          className="mx-auto mt-10 max-w-[38rem] space-y-6 text-pretty text-center text-[1.0625rem] leading-relaxed text-fog md:mt-14 md:text-[1.1875rem]"
-          variants={staggerParent(0.12)}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <motion.p className="font-[600] text-bone" variants={fadeUp}>
-            {LOCATION.origin}
-          </motion.p>
-          <motion.p variants={fadeUp}>{LOCATION.love}</motion.p>
-          <motion.p variants={fadeUp}>
-            {LOCATION.early} <strong className="font-[600] text-bone">{LOCATION.launching}</strong>
-          </motion.p>
-        </motion.div>
+        <div className="mx-auto mt-9 max-w-[39rem] space-y-6 text-pretty text-center text-[1.125rem] leading-relaxed text-mist md:mt-12 tab:text-[1.25rem]">
+          {text.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
 
-        <div className="mx-auto mt-16 max-w-[44rem] md:mt-24">
+        <div className="mx-auto mt-12 max-w-[44rem] md:mt-16">
           <Skyline />
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { MotionConfig } from "framer-motion";
+import { OLD_IDS } from "./content/site";
 import { mountedPieces, startMounting, useMountedCount, type Piece } from "./lib/mount";
 import { startSmoothScroll } from "./lib/smooth";
 import { ContactProvider } from "./components/ContactContext";
@@ -14,10 +15,9 @@ import { IceLayer } from "./ice/IceLayer";
  * first render: see lib/mount.
  */
 const BELOW: Piece[] = [
-  () => import("./sections/Story").then((m) => m.Story),
-  () => import("./components/Marquee").then((m) => m.Marquee),
   () => import("./sections/Problem").then((m) => m.Problem),
-  () => import("./sections/Product").then((m) => m.Product),
+  () => import("./sections/Mix").then((m) => m.Mix),
+  () => import("./components/Marquee").then((m) => m.Marquee),
   () => import("./sections/Room").then((m) => m.Room),
   () => import("./sections/LocationSection").then((m) => m.LocationSection),
   () => import("./sections/FinalCTA").then((m) => m.FinalCTA),
@@ -25,11 +25,10 @@ const BELOW: Piece[] = [
 ];
 const SECTIONS = BELOW.length - 1;
 
-/** A deep link (/#the-product or /?section=the-product), read once. */
+/** A deep link (/#the-mix or /?section=the-mix), read once. */
 const deepLink = () => {
   const id = location.hash.slice(1) || new URLSearchParams(location.search).get("section");
-  // What We're Making is now part of What Your Bar Gains: old links to it land there.
-  return id === "what-we-are-making" ? "the-product" : id;
+  return id && (OLD_IDS[id] ?? id);
 };
 
 export default function App() {

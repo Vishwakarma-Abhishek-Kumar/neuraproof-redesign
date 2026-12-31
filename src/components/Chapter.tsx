@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { EASE_SILK, VIEWPORT } from "../lib/motion";
+import { NAV_LINKS, type SectionId } from "../content/site";
 
 /**
  * A small bottle in silhouette, with a cut-out label: the site's mark, after the
@@ -25,36 +24,30 @@ export function Ornament({ className = "" }: { className?: string }) {
 }
 
 /**
- * The section heading (h2), set like a heading on a printed menu:
- * the bottle mark, "01 — Our Story", and a hairline drawn out to the right.
- * The outline of the page stays "Our Story", "Where Things Break", …
+ * The section heading (h2), set like a heading on a printed menu: the bottle
+ * mark, "01 — On the Rocks · The problem", and a hairline out to the right.
+ * Number and names come from the menu (NAV_LINKS), so they always match it.
  */
-export function ChapterHead({ n, title, id, className = "" }: { n?: string; title: string; id?: string; className?: string }) {
+export function ChapterHead({ of, id, className = "" }: { of: SectionId; id?: string; className?: string }) {
+  const link = NAV_LINKS.find((l) => l.id === of);
+  if (!link) return null;
   return (
-    <motion.div className={`flex items-center gap-5 md:gap-7 ${className}`} initial="hidden" whileInView="show" viewport={VIEWPORT}>
-      <motion.h2
-        id={id}
-        className="chapter shrink-0 text-[clamp(1.1rem,1.6vw,1.35rem)] text-bone"
-        variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_SILK } } }}
-      >
+    <div className={`flex items-center gap-5 md:gap-7 ${className}`}>
+      <h2 id={id} className="chapter shrink-0 text-[clamp(1.1rem,1.6vw,1.35rem)] text-bone">
         <BottleMark className="h-[1.15em] w-auto text-gold" />
-        {n && (
-          <span aria-hidden="true" className="tabular-nums text-gold">
-            {n}
-          </span>
-        )}
-        {n && (
-          <span aria-hidden="true" className="-mx-1 text-amber">
-            —
-          </span>
-        )}
-        <span>{title}</span>
-      </motion.h2>
-      <motion.span
-        aria-hidden="true"
-        className="h-px flex-1 origin-left bg-line"
-        variants={{ hidden: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 1.4, ease: EASE_SILK, delay: 0.2 } } }}
-      />
-    </motion.div>
+        <span aria-hidden="true" className="tabular-nums text-gold">
+          {link.n}
+        </span>
+        <span aria-hidden="true" className="-mx-1 text-amber">
+          —
+        </span>
+        <span>{link.label}</span>
+        <span className="-ml-1 font-sans text-[0.8em] font-[450] normal-case tracking-normal text-fog">
+          <span aria-hidden="true">· </span>
+          {link.sub}
+        </span>
+      </h2>
+      <span aria-hidden="true" className="h-px flex-1 bg-line" />
+    </div>
   );
 }

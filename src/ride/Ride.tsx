@@ -276,7 +276,7 @@ export function Ride() {
       last = now;
       syncScroll(now);
       pilot.tick(dt, inView);
-      // The sound fades as the film scrolls off the screen (into Our Story) and comes back with it.
+      // The sound fades as the film scrolls off the screen (into On the Rocks) and comes back with it.
       if (soundRef.current) {
         const { top, length } = range();
         const bottom = top + length + st.offsetHeight - window.scrollY;
@@ -416,7 +416,7 @@ export function Ride() {
         </h1>
         {/* Straight there: a glide would race through the whole film. */}
         {!failed && (
-          <a href="#our-story" className="ride-skip" data-ended={ended ? "" : undefined} onClick={(e) => (e.preventDefault(), goTo("our-story", false))}>
+          <a href="#on-the-rocks" className="ride-skip" data-ended={ended ? "" : undefined} onClick={(e) => (e.preventDefault(), goTo("on-the-rocks", false))}>
             Skip to content <ArrowDown aria-hidden="true" className="size-4" strokeWidth={2.25} />
           </a>
         )}
@@ -439,7 +439,7 @@ export function Ride() {
           <p className="ride-end-line">{HERO.support}</p>
           <div className="ride-end-actions">
             <SayHelloButton variant="solid" />
-            <a href={HERO.primaryCta.href} onClick={(e) => (e.preventDefault(), goTo("the-product", !reduce))} className="ride-btn">
+            <a href={HERO.primaryCta.href} onClick={(e) => (e.preventDefault(), goTo("how-it-works", !reduce))} className="ride-btn">
               {HERO.primaryCta.label} <ArrowDown aria-hidden="true" className="size-4" strokeWidth={2} />
             </a>
             {!failed && (

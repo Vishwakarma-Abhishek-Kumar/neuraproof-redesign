@@ -1,15 +1,16 @@
 /**
- * The original NeuraProof logo: the gold artwork on night blocks, and an all-ink
- * version (scripts/brand-assets.mjs) on white, gold and amber blocks.
+ * The NeuraProof logo: the mark and the name in the headline font, in gold, and an all-ink version.
+ * The name is drawn as outlines, so it needs no font (the loading screen shows it before any arrive).
+ * Its letters are 0.78 of the image's height: 36px tall sets them at 28px.
  */
-export function Logo({ tone = "ink", className = "h-[26px] md:h-[30px]" }: { tone?: "gold" | "ink"; className?: string }) {
+export function Logo({ tone = "ink", className = "h-[31px] tab:h-8 xl:h-9" }: { tone?: "gold" | "ink"; className?: string }) {
   return (
     <img
       src={tone === "gold" ? "/brand/logo.svg" : "/brand/logo-ink.svg"}
       alt="NeuraProof"
-      width={445}
+      width={427}
       height={100}
-      className={`aspect-[445/100] w-auto ${className}`}
+      className={`aspect-[427/100] w-auto ${className}`}
     />
   );
 }

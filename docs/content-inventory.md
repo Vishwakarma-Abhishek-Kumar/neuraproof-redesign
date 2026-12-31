@@ -64,6 +64,13 @@ the meaning; whether to keep or fix a typo is noted per item.
 
 ## 5. Content inventory — verbatim, in page order
 
+> **December 2026 update.** The sections under the film now follow the client’s “Updated Requested” copy, in this order:
+> **01 On the Rocks · The problem** (`#on-the-rocks`, was Where Things Break) → **02 The Mix · The solution** (`#the-mix`, was
+> Our Story and What Your Bar Gains) → marquee → **03 The House · Your setup** (`#the-house`, was Fits Your Room) →
+> **04 Behind the Bar · Our story** (`#behind-the-bar`, was Where We Are) → the closing area (`#contact`). The copy is in
+> `src/content/site.ts`; old links to the old section names still work (`OLD_IDS`). What follows is the live site’s copy, for reference.
+> The whiskies on the kiosk screen (`DEMO.whisky`) are sample data for the picture, not client copy.
+
 ### 5.1 Hero `#hero`
 - **H1:** We help Bars tell their **STORY** *(“STORY” in gold, caps)*
 - **CTA:** SEE HOW IT WORKS ↓ → `#the-product`

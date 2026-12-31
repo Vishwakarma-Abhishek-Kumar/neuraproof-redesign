@@ -6,14 +6,15 @@
  * The cube is the one from the film's drink. Six stops, each pinned to
  * something on the page (`data-ice` on the element):
  *
- *   glass    Our Story: it is lifted out of the drink, dripping red.
- *   break    Where Things Break: it falls onto the leader that breaks off
- *            short, lands on a corner, chips and cracks.
- *   phone    What Your Bar Gains: under the headline, in the phone's cool light.
+ *   glass    On the Rocks: it comes in from the side, fresh out of the film's
+ *            drink (the glass itself stands off the screen), dripping red.
+ *   break    At its foot: it falls onto the leader that breaks off short,
+ *            lands on a corner, chips and cracks. Then The Mix's photo goes by.
+ *   phone    The Mix: under the headline, in the phone's cool light.
  *   team     Further down it, by "A menu that works as hard as your team": it
  *            stands and turns, the crack catching light.
- *   skyline  Where We Are: it settles on the skyline's hairline and melts.
- *   cheers   Say Hello: what is left of it drops into a fresh drink.
+ *   skyline  Behind the Bar: it settles on the skyline's hairline and melts.
+ *   cheers   The closing area: what is left of it drops into a fresh drink.
  *
  * Each stop holds while its element crosses a band of the screen; between
  * stops the cube waits in a lane at the side, turning slowly. It never passes
@@ -80,8 +81,6 @@ export const depthFor = (c: Cam, m: number, px: number) => c.d - (m * c.h) / (2 
 /** How tall the glass stands at each end (CSS px). */
 // On phones the last glass is smaller and sits low: the full-width Say Hello button is right above it.
 const glassPx = (c: Cam, last: boolean) => (last ? (c.wide ? 0.32 * c.h : Math.min(0.15 * c.h, 125)) : c.wide ? 0.42 * c.h : Math.min(0.27 * c.h, 220));
-/** The glass's width over its height (rim 0.092 m, 0.205 m tall). */
-const GLASS_W = 0.449;
 
 type Spot = {
   name: string;
@@ -95,16 +94,11 @@ type Spot = {
 
 export const SPOTS: Spot[] = [
   {
-    // The glass stands to the right of the opening lines, centred on them (its foot half its height below
-    // their middle); on a phone, at the side, on their baseline. The anchor is the glass's foot.
+    // Off the right edge, at the top of the first section: the cube comes in from there.
     name: "glass",
+    sel: "#on-the-rocks",
     win: [0.95, 0.42],
-    at: (r, c) => {
-      const px = glassPx(c, false);
-      const half = (px * GLASS_W) / 2;
-      if (!c.wide) return [c.w - half * 1.2, r.bottom + 0.02 * c.h];
-      return [Math.min(r.right + (c.w - r.right) / 2, c.w - half * 1.25), r.top + r.height / 2 + px / 2];
-    },
+    at: (r, c) => [c.w + 2 * glassPx(c, false), r.top + glassPx(c, false)],
   },
   {
     // Just past the end of the dotted line, where it breaks off.
@@ -116,7 +110,7 @@ export const SPOTS: Spot[] = [
     // Wide: in the column to the left of the phone, under the words (there before "See how it works" lands).
     // Otherwise beside the phone if there is room for it, or not at all.
     name: "phone",
-    sel: "#the-product figure",
+    sel: "#how-it-works figure",
     win: [1.15, 0.4],
     at: (r, c) => (c.wide ? [c.w / 2 - 0.35 * Math.min(c.w, 1600), r.top + 0.93 * r.height] : [c.w - r.right > 1.3 * c.cube ? (r.right + c.w) / 2 : c.w + c.cube, r.top + 0.32 * r.height]),
   },
@@ -142,7 +136,7 @@ export const SPOTS: Spot[] = [
 
 /** What the cube keeps clear of (see `measure`). */
 const SOLID =
-  "#main > [data-ice-cover], [data-ice=break] svg, #main > section:not(#hero, [data-ice-cover]) :is(.panel, figure, img, [role=img], h2, h3, p, li, button, a, .bg-line)";
+  "#main [data-ice-cover], [data-ice=break] svg, #main > section:not(#hero) :is(.panel, figure, img, [role=img], h2, h3, p, li, button, a, .bg-line)";
 
 /* ── Small maths ───────────────────────────────────────────────────── */
 
@@ -357,7 +351,7 @@ export function createTrack() {
   }
 
   /**
-   * Everything on the page the cube must not pass under, in page coordinates: the opaque photo of Our Story,
+   * Everything on the page the cube must not pass under, in page coordinates: the opaque photo that opens The Mix,
    * the headings' hairlines and the bottle at the end of the broken line as well as the words, cards and
    * pictures. Measured a few times a second (things rise into place as they appear), not every frame.
    */
